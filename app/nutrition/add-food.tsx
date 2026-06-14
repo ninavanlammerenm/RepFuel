@@ -1,14 +1,15 @@
 import { supabase } from '@/lib/supabase';
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 type FoodResult = {
@@ -84,6 +85,15 @@ export default function AddFoodScreen() {
           returnKeyType="search"
           autoFocus
         />
+        <TouchableOpacity
+          style={styles.barcodeButton}
+          onPress={() => router.push({
+            pathname: '/nutrition/barcode-scanner' as any,
+            params: { meal: mealType },
+          })}
+        >
+          <Ionicons name="barcode-outline" size={24} color="#22C55E" />
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.mealLabel}>Adding to: {mealType}</Text>
@@ -191,6 +201,7 @@ const styles = StyleSheet.create({
   resultDot: { color: '#4B5563' },
   resultPer: { color: '#4B5563' },
   arrow: { color: '#4B5563', fontSize: 22 },
+  barcodeButton: { width: 44, height: 44, backgroundColor: '#1C2333', borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#2D3748' },
   manualButton: { backgroundColor: '#1C2333', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 24, borderWidth: 1, borderColor: '#22C55E' },
   manualButtonBottom: { margin: 16, backgroundColor: '#1C2333', borderRadius: 12, paddingVertical: 14, alignItems: 'center', borderWidth: 1, borderColor: '#2D3748' },
   manualButtonText: { color: '#22C55E', fontWeight: 'bold', fontSize: 14 },

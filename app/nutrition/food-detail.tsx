@@ -2,16 +2,16 @@ import { supabase } from '@/lib/supabase';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-    Alert,
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 const MEAL_OPTIONS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
@@ -49,6 +49,13 @@ export default function FoodDetailScreen() {
   const calcCarbs = Math.round(baseCarbs * factor * 10) / 10;
   const calcFat = Math.round(baseFat * factor * 10) / 10;
 
+  // Live berekening voor manual
+  const manualFactor = (parseFloat(amount) || 100) / 100;
+  const manualCalcCalories = Math.round((parseFloat(manualCalories) || 0) * manualFactor);
+  const manualCalcProtein = Math.round((parseFloat(manualProtein) || 0) * manualFactor * 10) / 10;
+  const manualCalcCarbs = Math.round((parseFloat(manualCarbs) || 0) * manualFactor * 10) / 10;
+  const manualCalcFat = Math.round((parseFloat(manualFat) || 0) * manualFactor * 10) / 10;
+
   const save = async () => {
     if (isManual && !manualName.trim()) {
       Alert.alert('Fill in a food name first!');
@@ -60,15 +67,28 @@ export default function FoodDetailScreen() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
 
+    // Sla op in gedeelde foods database als het handmatig is
+    if (isManual && manualName.trim()) {
+      await supabase.from('foods').insert({
+        name: manualName.trim(),
+        calories: parseFloat(manualCalories) || 0,
+        protein: parseFloat(manualProtein) || 0,
+        carbs: parseFloat(manualCarbs) || 0,
+        fat: parseFloat(manualFat) || 0,
+        added_by: user.id,
+      });
+    }
+
+    // Sla altijd op in nutrition_logs (dagboek)
     const { error } = await supabase.from('nutrition_logs').insert({
       user_id: user.id,
       date: new Date().toISOString().split('T')[0],
       meal_type: selectedMeal,
       food_name: isManual ? manualName : name,
-      calories: isManual ? parseInt(manualCalories) || 0 : calcCalories,
-      protein: isManual ? parseFloat(manualProtein) || 0 : calcProtein,
-      carbs: isManual ? parseFloat(manualCarbs) || 0 : calcCarbs,
-      fat: isManual ? parseFloat(manualFat) || 0 : calcFat,
+      calories: isManual ? manualCalcCalories : calcCalories,
+      protein: isManual ? manualCalcProtein : calcProtein,
+      carbs: isManual ? manualCalcCarbs : calcCarbs,
+      fat: isManual ? manualCalcFat : calcFat,
     });
 
     if (error) {
@@ -96,6 +116,7 @@ export default function FoodDetailScreen() {
         {isManual ? (
           <View style={styles.manualContainer}>
             <Text style={styles.manualTitle}>Add manually</Text>
+            <Text style={styles.manualSubtitle}>Fill in values per 100g</Text>
 
             <View style={styles.inputCard}>
               <Text style={styles.inputLabel}>Food name</Text>
@@ -109,7 +130,7 @@ export default function FoodDetailScreen() {
             </View>
 
             <View style={styles.inputCard}>
-              <Text style={styles.inputLabel}>Calories (kcal)</Text>
+              <Text style={styles.inputLabel}>Calories per 100g (kcal)</Text>
               <TextInput
                 style={styles.input}
                 placeholder="0"
@@ -134,6 +155,45 @@ export default function FoodDetailScreen() {
                 <TextInput style={styles.input} placeholder="0" placeholderTextColor="#4B5563" keyboardType="numeric" value={manualFat} onChangeText={setManualFat} />
               </View>
             </View>
+
+            {/* Hoeveelheid */}
+            <View style={styles.inputCard}>
+              <Text style={styles.inputLabel}>Amount (gram)</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="100"
+                placeholderTextColor="#4B5563"
+                keyboardType="numeric"
+                value={amount}
+                onChangeText={setAmount}
+              />
+            </View>
+
+            {/* Live berekening */}
+            {manualCalories ? (
+              <View style={styles.macrosCard}>
+                <View style={styles.macroItem}>
+                  <Text style={[styles.macroNumber, { color: '#22C55E' }]}>{manualCalcCalories}</Text>
+                  <Text style={styles.macroLabel}>Calories</Text>
+                </View>
+                <View style={styles.macroDivider} />
+                <View style={styles.macroItem}>
+                  <Text style={[styles.macroNumber, { color: '#A78BFA' }]}>{manualCalcCarbs}</Text>
+                  <Text style={styles.macroLabel}>Carbs (g)</Text>
+                </View>
+                <View style={styles.macroDivider} />
+                <View style={styles.macroItem}>
+                  <Text style={[styles.macroNumber, { color: '#34D399' }]}>{manualCalcProtein}</Text>
+                  <Text style={styles.macroLabel}>Protein (g)</Text>
+                </View>
+                <View style={styles.macroDivider} />
+                <View style={styles.macroItem}>
+                  <Text style={[styles.macroNumber, { color: '#FBBF24' }]}>{manualCalcFat}</Text>
+                  <Text style={styles.macroLabel}>Fat (g)</Text>
+                </View>
+              </View>
+            ) : null}
+
           </View>
 
         ) : (
@@ -153,7 +213,7 @@ export default function FoodDetailScreen() {
             <Text style={styles.productName}>{name}</Text>
             {brand ? <Text style={styles.productBrand}>{brand}</Text> : null}
 
-            {/* Macro's groot — RepFuel kleuren */}
+            {/* Macro's groot */}
             <View style={styles.macrosCard}>
               <View style={styles.macroItem}>
                 <Text style={[styles.macroNumber, { color: '#22C55E' }]}>{calcCalories}</Text>
@@ -259,7 +319,8 @@ const styles = StyleSheet.create({
   addButton: { backgroundColor: '#22C55E', borderRadius: 16, paddingVertical: 18, alignItems: 'center' },
   addButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
   manualContainer: { padding: 20 },
-  manualTitle: { fontSize: 22, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
+  manualTitle: { fontSize: 22, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 6 },
+  manualSubtitle: { color: '#6B7280', fontSize: 13, marginBottom: 20 },
   inputCard: { backgroundColor: '#1C2333', borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: '#2D3748' },
   inputLabel: { color: '#6B7280', fontSize: 11, fontWeight: 'bold', letterSpacing: 0.5, marginBottom: 6, textTransform: 'uppercase' },
   input: { color: '#FFFFFF', fontSize: 17, fontWeight: 'bold' },

@@ -1,23 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(curl -s \"https://mcszblorbvhgeitzgdep.supabase.co/rest/v1/foods?limit=3\" -H \"apikey: sb_publishable_Y-48kUQYSDVf9a57jguP1Q_0I3zyIs1\" -H \"Authorization: Bearer sb_publishable_Y-48kUQYSDVf9a57jguP1Q_0I3zyIs1\")",
-      "WebFetch(domain:mcszblorbvhgeitzgdep.supabase.co)",
-      "PowerShell(npx -y @supabase/mcp-server-supabase@latest --help 2>&1)",
-      "PowerShell(npx -y @supabase/mcp-server-supabase@latest --access-token REVOKED 2>&1)",
-      "Read(//c/Users/ninav/AppData/Roaming/Code/User/**)"
+      "Bash(git -C \"c:/Users/ninav/RepFuel\" status)",
+      "Bash(git -C \"c:/Users/ninav/RepFuel\" diff --staged)",
+      "Bash(git -C \"c:/Users/ninav/RepFuel\" add .claude/settings.json .claude/mcp.json)",
+      "Bash(git -C c:/Users/ninav/RepFuel commit -m ' *)",
+      "Bash(git -C \"c:/Users/ninav/RepFuel\" add .claude/settings.json)"
     ]
-  },
-  "enableAllProjectMcpServers": true,
-  "mcpServers": {
-    "supabase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@supabase/mcp-server-supabase@latest",
-        "--access-token",
-        "REVOKED"
-      ]
-    }
   }
 }

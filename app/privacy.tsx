@@ -7,7 +7,7 @@ const CONTACT = 'repfuel.help@gmail.com';
 const SECTIONS = [
   {
     title: 'What we store',
-    text: 'Your account: email address and name. Your password is stored only in encrypted (hashed) form.\n\nYour profile: gender, date of birth, height, weight, body fat percentage (optional), activity level and goal.\n\nWhat you log: workouts, routines, your own exercises, food diary entries and products you add.',
+    text: 'Your account: email address and name. Your password is stored only in encrypted (hashed) form.\n\nYour profile: gender, date of birth, height, weight, body fat percentage (optional), activity level and goal.\n\nWhat you log: workouts, routines, your own exercises, food diary entries, weight entries and products you add.',
   },
   {
     title: 'Why we store it',

@@ -20,3 +20,18 @@ export function weekStreak(dates: string[], now: Date = new Date()): number {
   }
   return streak;
 }
+
+// Langste reeks weken achter elkaar ooit.
+export function longestStreak(dates: string[]): number {
+  const weeks = [...new Set(dates.map((date) => localDate(monday(new Date(date)))))].sort();
+  let best = 0;
+  let run = 0;
+  let expected = '';
+  for (const week of weeks) {
+    run = week === expected ? run + 1 : 1;
+    best = Math.max(best, run);
+    const [year, month, day] = week.split('-').map(Number);
+    expected = localDate(new Date(year, month - 1, day + 7));
+  }
+  return best;
+}

@@ -137,20 +137,20 @@ export default function HomeScreen() {
         <Text style={styles.sectionTitle}>{t('Your progress')}</Text>
 
         <View style={styles.progressCard}>
-          <View style={styles.progressRow}>
+          <TouchableOpacity style={styles.progressRow} onPress={() => router.push('/weight' as any)}>
             <Text style={styles.progressLabel}>{t('Current weight')}</Text>
-            <Text style={styles.progressValue}>{profile?.weight ? `${profile.weight} kg` : '-'}</Text>
-          </View>
+            <Text style={styles.progressValue}>{profile?.weight ? `${profile.weight} kg` : '-'}  ›</Text>
+          </TouchableOpacity>
           <View style={styles.divider} />
-          <View style={styles.progressRow}>
+          <TouchableOpacity style={styles.progressRow} onPress={() => router.push('/calendar' as any)}>
             <Text style={styles.progressLabel}>{t('Workouts this week')}</Text>
-            <Text style={styles.progressValue}>{workoutsThisWeek}</Text>
-          </View>
+            <Text style={styles.progressValue}>{workoutsThisWeek}  ›</Text>
+          </TouchableOpacity>
           <View style={styles.divider} />
-          <View style={styles.progressRow}>
+          <TouchableOpacity style={styles.progressRow} onPress={() => router.push('/achievements' as any)}>
             <Text style={styles.progressLabel}>{t('Streak')}</Text>
-            <Text style={styles.progressValue}>🔥 {streak} {streak === 1 ? t('week') : t('weeks')}</Text>
-          </View>
+            <Text style={styles.progressValue}>🔥 {streak} {streak === 1 ? t('week') : t('weeks')}  ›</Text>
+          </TouchableOpacity>
         </View>
 
       </ScrollView>

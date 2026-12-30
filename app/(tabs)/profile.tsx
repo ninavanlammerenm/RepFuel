@@ -135,6 +135,21 @@ export default function ProfileScreen() {
           ))}
         </View>
 
+        <Text style={styles.sectionTitle}>{t('Progress')}</Text>
+
+        <View style={styles.infoCard}>
+          {[
+            { label: '⚖️ Body weight', route: '/weight' },
+            { label: '📅 Calendar', route: '/calendar' },
+            { label: '🏆 Achievements', route: '/achievements' },
+          ].map((item) => (
+            <TouchableOpacity key={item.route} style={styles.infoRow} onPress={() => router.push(item.route as any)}>
+              <Text style={styles.infoLabel}>{t(item.label)}</Text>
+              <Text style={styles.arrow}>→</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
         <Text style={styles.sectionTitle}>{t('Language')}</Text>
         <LanguagePicker />
 

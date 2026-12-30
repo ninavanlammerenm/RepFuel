@@ -1,3 +1,4 @@
+import { localDate } from '../../lib/date';
 import { supabase } from '@/lib/supabase';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -65,11 +66,14 @@ export default function FoodDetailScreen() {
     setSaving(true);
 
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
+    if (!user) {
+      setSaving(false);
+      return;
+    }
 
     // Sla op in gedeelde foods database als het handmatig is
     if (isManual && manualName.trim()) {
-      await supabase.from('foods').insert({
+      const { error: foodError } = await supabase.from('foods').insert({
         name: manualName.trim(),
         calories: parseFloat(manualCalories) || 0,
         protein: parseFloat(manualProtein) || 0,
@@ -77,12 +81,13 @@ export default function FoodDetailScreen() {
         fat: parseFloat(manualFat) || 0,
         added_by: user.id,
       });
+      if (foodError) Alert.alert('Saved to your diary, but not to your product list.');
     }
 
     // Sla altijd op in nutrition_logs (dagboek)
     const { error } = await supabase.from('nutrition_logs').insert({
       user_id: user.id,
-      date: new Date().toISOString().split('T')[0],
+      date: localDate(),
       meal_type: selectedMeal,
       food_name: isManual ? manualName : name,
       calories: isManual ? manualCalcCalories : calcCalories,

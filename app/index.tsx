@@ -1,8 +1,17 @@
 import { useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { supabase } from '../lib/supabase';
 
 export default function StartScreen() {
   const router = useRouter();
+
+  // Al ingelogd? Dan direct door naar de app.
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) router.replace('/(tabs)');
+    });
+  }, [router]);
 
   return (
     <View style={styles.container}>

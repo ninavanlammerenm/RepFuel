@@ -1,5 +1,5 @@
 -- Verwijdert het account van de ingelogde gebruiker, inclusief zijn eigen gegevens.
--- Eenmalig uitvoeren in Supabase > SQL Editor.
+-- Al uitgevoerd in Supabase op 30-12-2026. Vereist ON DELETE CASCADE op workout_exercises en routine_exercises.
 create or replace function public.delete_own_account()
 returns void
 language plpgsql
@@ -13,14 +13,11 @@ begin
     raise exception 'Niet ingelogd';
   end if;
 
-  delete from public.workout_exercises where workout_id in (select id from public.workouts where user_id = uid);
   delete from public.workouts where user_id = uid;
-  delete from public.routine_exercises where routine_id in (select id from public.routines where user_id = uid);
   delete from public.routines where user_id = uid;
   delete from public.exercises where user_id = uid;
   delete from public.nutrition_logs where user_id = uid;
-  -- Zelf toegevoegde producten blijven bestaan, maar zonder koppeling aan de gebruiker.
-  update public.foods set added_by = null where added_by = uid::text;
+  delete from public.foods where added_by = uid::text;
   delete from public.profiles where user_id = uid;
   delete from auth.users where id = uid;
 end;

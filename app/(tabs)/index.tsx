@@ -1,16 +1,9 @@
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-
-const TARGET_CALORIES = 2350;
-const CURRENT_CALORIES = 1420;
-
-const TARGET_PROTEIN = 180;
-const CURRENT_PROTEIN = 90;
-
-const TARGET_CARBS = 260;
-const CURRENT_CARBS = 160;
-
-const TARGET_FAT = 70;
-const CURRENT_FAT = 35;
+import { localDate } from '../../lib/date';
+import { supabase } from '../../lib/supabase';
+import { useProfile } from '../../lib/useProfile';
 
 function ProgressBar({ current, target, color }: { current: number; target: number; color: string }) {
   const percentage = Math.min((current / target) * 100, 100);
@@ -39,6 +32,45 @@ function MacroCard({ emoji, label, current, target, color }: {
 }
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const { profile } = useProfile();
+  const [eaten, setEaten] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
+  const [workoutsThisWeek, setWorkoutsThisWeek] = useState(0);
+
+  const TARGET_CALORIES = profile?.daily_calories || 2000;
+  const TARGET_PROTEIN = profile?.daily_protein || 150;
+  const TARGET_CARBS = profile?.daily_carbs || 225;
+  const TARGET_FAT = profile?.daily_fat || 55;
+
+  useFocusEffect(
+    useCallback(() => {
+      async function load() {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+
+        const { data: logs } = await supabase
+          .from('nutrition_logs')
+          .select('calories, protein, carbs, fat')
+          .eq('user_id', user.id)
+          .eq('date', localDate());
+        const sum = (key: 'calories' | 'protein' | 'carbs' | 'fat') =>
+          Math.round((logs ?? []).reduce((total, log) => total + (log[key] || 0), 0));
+        setEaten({ calories: sum('calories'), protein: sum('protein'), carbs: sum('carbs'), fat: sum('fat') });
+
+        const monday = new Date();
+        monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+        monday.setHours(0, 0, 0, 0);
+        const { count } = await supabase
+          .from('workouts')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .gte('date', monday.toISOString());
+        setWorkoutsThisWeek(count ?? 0);
+      }
+      load();
+    }, []),
+  );
+
   const greeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Good morning 🌤️';
@@ -68,25 +100,25 @@ export default function HomeScreen() {
           <View style={styles.calorieRow}>
             <Text style={styles.calorieLabel}>🔥 Calories</Text>
             <Text style={styles.calorieValue}>
-              {CURRENT_CALORIES}
+              {eaten.calories}
               <Text style={styles.calorieTarget}> / {TARGET_CALORIES} kcal</Text>
             </Text>
           </View>
-          <ProgressBar current={CURRENT_CALORIES} target={TARGET_CALORIES} color="#22C55E" />
-          <Text style={styles.calorieRemaining}>{TARGET_CALORIES - CURRENT_CALORIES} kcal remaining</Text>
+          <ProgressBar current={eaten.calories} target={TARGET_CALORIES} color="#22C55E" />
+          <Text style={styles.calorieRemaining}>{TARGET_CALORIES - eaten.calories} kcal remaining</Text>
         </View>
 
         <Text style={styles.sectionTitle}>Macros</Text>
 
         <View style={styles.macroRow}>
-          <MacroCard emoji="🥩" label="Protein" current={CURRENT_PROTEIN} target={TARGET_PROTEIN} color="#22C55E" />
-          <MacroCard emoji="🍚" label="Carbs" current={CURRENT_CARBS} target={TARGET_CARBS} color="#3B82F6" />
-          <MacroCard emoji="🥑" label="Fat" current={CURRENT_FAT} target={TARGET_FAT} color="#F59E0B" />
+          <MacroCard emoji="🥩" label="Protein" current={eaten.protein} target={TARGET_PROTEIN} color="#22C55E" />
+          <MacroCard emoji="🍚" label="Carbs" current={eaten.carbs} target={TARGET_CARBS} color="#3B82F6" />
+          <MacroCard emoji="🥑" label="Fat" current={eaten.fat} target={TARGET_FAT} color="#F59E0B" />
         </View>
 
         <Text style={styles.sectionTitle}>Today&apos;s workout</Text>
 
-        <TouchableOpacity style={styles.workoutCard}>
+        <TouchableOpacity style={styles.workoutCard} onPress={() => router.push('/(tabs)/workouts')}>
           <Text style={styles.workoutTitle}>No workout planned</Text>
           <Text style={styles.workoutSubtitle}>Tap to add a workout →</Text>
         </TouchableOpacity>
@@ -96,17 +128,12 @@ export default function HomeScreen() {
         <View style={styles.progressCard}>
           <View style={styles.progressRow}>
             <Text style={styles.progressLabel}>Current weight</Text>
-            <Text style={styles.progressValue}>75 kg</Text>
+            <Text style={styles.progressValue}>{profile?.weight ? `${profile.weight} kg` : '-'}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.progressRow}>
             <Text style={styles.progressLabel}>Workouts this week</Text>
-            <Text style={styles.progressValue}>0 / 4</Text>
-          </View>
-          <View style={styles.divider} />
-          <View style={styles.progressRow}>
-            <Text style={styles.progressLabel}>Streak</Text>
-            <Text style={styles.progressValue}>🔥 0 days</Text>
+            <Text style={styles.progressValue}>{workoutsThisWeek}</Text>
           </View>
         </View>
 

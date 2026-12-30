@@ -109,13 +109,16 @@ export default function ActiveWorkoutScreen() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return [];
 
-    const { data: lastWorkout } = await supabase
-      .from('workout_exercises')
-      .select('weight, reps')
-      .eq('name', exerciseName)
-      .order('workout_id', { ascending: false })
-      .limit(10);
+    // De meest recente workout waarin deze oefening voorkomt
+    const { data: recent } = await supabase
+      .from('workouts')
+      .select('date, workout_exercises!inner(weight, reps)')
+      .eq('user_id', user.id)
+      .eq('workout_exercises.name', exerciseName)
+      .order('date', { ascending: false })
+      .limit(1);
 
+    const lastWorkout = recent?.[0]?.workout_exercises;
     if (!lastWorkout || lastWorkout.length === 0) return [];
 
     return lastWorkout.map(s => ({
@@ -306,7 +309,10 @@ export default function ActiveWorkoutScreen() {
       .insert({ user_id: user.id, name: workoutName || 'Workout', duration_seconds: durationSeconds })
       .select().single();
 
-    if (error || !workout) return;
+    if (error || !workout) {
+      Alert.alert('Could not save your workout', 'Check your connection and try again.');
+      return;
+    }
 
     const toInsert = exercises.flatMap(ex =>
       ex.sets.filter(s => s.done).map(s => ({
@@ -318,7 +324,14 @@ export default function ActiveWorkoutScreen() {
       }))
     );
 
-    if (toInsert.length > 0) await supabase.from('workout_exercises').insert(toInsert);
+    if (toInsert.length > 0) {
+      const { error: setsError } = await supabase.from('workout_exercises').insert(toInsert);
+      if (setsError) {
+        await supabase.from('workouts').delete().eq('id', workout.id);
+        Alert.alert('Could not save your workout', 'Check your connection and try again.');
+        return;
+      }
+    }
     router.back();
   };
 

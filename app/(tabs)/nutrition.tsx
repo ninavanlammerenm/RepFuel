@@ -1,13 +1,11 @@
+import { localDate } from '@/lib/date';
 import { supabase } from '@/lib/supabase';
+import { useProfile } from '@/lib/useProfile';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
-const TARGET_CALORIES = 2350;
-const TARGET_PROTEIN = 180;
-const TARGET_CARBS = 260;
-const TARGET_FAT = 70;
 const TARGET_WATER = 8;
 
 const MEALS = [
@@ -87,8 +85,8 @@ function formatDateLabel(dateStr: string): string {
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
 
-  const todayStr = today.toISOString().split('T')[0];
-  const yesterdayStr = yesterday.toISOString().split('T')[0];
+  const todayStr = localDate(today);
+  const yesterdayStr = localDate(yesterday);
 
   if (dateStr === todayStr) return 'Today';
   if (dateStr === yesterdayStr) return 'Yesterday';
@@ -98,11 +96,16 @@ function formatDateLabel(dateStr: string): string {
 }
 
 function getDateString(date: Date): string {
-  return date.toISOString().split('T')[0];
+  return localDate(date);
 }
 
 export default function NutritionScreen() {
   const router = useRouter();
+  const { profile } = useProfile();
+  const TARGET_CALORIES = profile?.daily_calories || 2000;
+  const TARGET_PROTEIN = profile?.daily_protein || 150;
+  const TARGET_CARBS = profile?.daily_carbs || 225;
+  const TARGET_FAT = profile?.daily_fat || 55;
   const [logs, setLogs] = useState<NutritionLog[]>([]);
   const [water, setWater] = useState(0);
 

@@ -90,7 +90,7 @@ export default function ResultsScreen() {
       daily_carbs: targets.carbs,
       daily_fat: targets.fat,
       body_fat: data.bodyFat ? parseFloat(data.bodyFat) : null,
-    });
+    }, { onConflict: 'user_id' });
 
     setLoading(false);
 

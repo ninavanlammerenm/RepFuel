@@ -2,10 +2,15 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../../lib/supabase';
+import { useProfile } from '../../lib/useProfile';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
+  const { profile, email } = useProfile();
+  const birthYear = parseInt(profile?.birth_date?.split(' ')[2] ?? '');
+  const show = (value: string | number | null | undefined, unit = '') =>
+    value === null || value === undefined || value === '' ? '-' : `${value}${unit}`;
 
   async function logOut() {
     await supabase.auth.signOut({ scope: 'local' });
@@ -42,11 +47,11 @@ export default function ProfileScreen() {
 
         <View style={styles.avatarCard}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>R</Text>
+            <Text style={styles.avatarText}>{(profile?.name || 'R').charAt(0).toUpperCase()}</Text>
           </View>
           <View>
-            <Text style={styles.name}>RepFuel User</Text>
-            <Text style={styles.email}>user@repfuel.com</Text>
+            <Text style={styles.name}>{profile?.name || 'RepFuel User'}</Text>
+            <Text style={styles.email}>{email}</Text>
           </View>
         </View>
 
@@ -55,22 +60,22 @@ export default function ProfileScreen() {
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>Age</Text>
-            <Text style={styles.infoValue}>24</Text>
+            <Text style={styles.infoValue}>{show(birthYear ? new Date().getFullYear() - birthYear : null)}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>Height</Text>
-            <Text style={styles.infoValue}>180 cm</Text>
+            <Text style={styles.infoValue}>{show(profile?.height, ' cm')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>Weight</Text>
-            <Text style={styles.infoValue}>75 kg</Text>
+            <Text style={styles.infoValue}>{show(profile?.weight, ' kg')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>Goal</Text>
-            <Text style={styles.infoValue}>Gain muscle</Text>
+            <Text style={styles.infoValue}>{show(profile?.goal)}</Text>
           </View>
         </View>
 
@@ -79,22 +84,22 @@ export default function ProfileScreen() {
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>🔥 Calories</Text>
-            <Text style={styles.infoValue}>2350 kcal</Text>
+            <Text style={styles.infoValue}>{show(profile?.daily_calories, ' kcal')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>🥩 Protein</Text>
-            <Text style={styles.infoValue}>180 g</Text>
+            <Text style={styles.infoValue}>{show(profile?.daily_protein, ' g')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>🍚 Carbs</Text>
-            <Text style={styles.infoValue}>260 g</Text>
+            <Text style={styles.infoValue}>{show(profile?.daily_carbs, ' g')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>🥑 Fat</Text>
-            <Text style={styles.infoValue}>70 g</Text>
+            <Text style={styles.infoValue}>{show(profile?.daily_fat, ' g')}</Text>
           </View>
         </View>
 

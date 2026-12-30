@@ -116,15 +116,18 @@ export default function ProfileScreen() {
           {records.map((record, index) => (
             <View key={record.name}>
               {index > 0 && <View style={styles.divider} />}
-              <View style={styles.infoRow}>
+              <TouchableOpacity
+                style={styles.infoRow}
+                onPress={() => router.push({ pathname: '/progress' as any, params: { name: record.name } })}
+              >
                 <View>
                   <Text style={styles.infoLabel}>{record.name}</Text>
                   <Text style={styles.infoValue}>
                     {new Date(record.date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </Text>
                 </View>
-                <Text style={styles.infoValue}>{record.weight} kg × {record.reps}</Text>
-              </View>
+                <Text style={styles.infoValue}>{record.weight} kg × {record.reps}  <Text style={styles.arrow}>→</Text></Text>
+              </TouchableOpacity>
             </View>
           ))}
         </View>

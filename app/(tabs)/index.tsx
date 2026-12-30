@@ -40,6 +40,7 @@ export default function HomeScreen() {
   const [eaten, setEaten] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   const [workoutsThisWeek, setWorkoutsThisWeek] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [todayWorkout, setTodayWorkout] = useState<{ id: string; name: string } | null>(null);
 
   const TARGET_CALORIES = profile?.daily_calories || 2000;
   const TARGET_PROTEIN = profile?.daily_protein || 150;
@@ -73,10 +74,11 @@ export default function HomeScreen() {
 
         const { data: allWorkouts } = await supabase
           .from('workouts')
-          .select('date')
+          .select('id, name, date')
           .eq('user_id', user.id)
           .order('date', { ascending: false });
         setStreak(weekStreak((allWorkouts ?? []).map((workout) => workout.date)));
+        setTodayWorkout((allWorkouts ?? []).find((workout) => localDate(new Date(workout.date)) === localDate()) ?? null);
       }
       load();
     }, []),
@@ -129,9 +131,16 @@ export default function HomeScreen() {
 
         <Text style={styles.sectionTitle}>{t('Today\'s workout')}</Text>
 
-        <TouchableOpacity style={styles.workoutCard} onPress={() => router.push('/(tabs)/workouts')}>
-          <Text style={styles.workoutTitle}>{t('No workout planned')}</Text>
-          <Text style={styles.workoutSubtitle}>{t('Tap to add a workout →')}</Text>
+        <TouchableOpacity
+          style={styles.workoutCard}
+          onPress={() =>
+            todayWorkout
+              ? router.push({ pathname: '/workouts/workout-detail', params: { id: todayWorkout.id, name: todayWorkout.name } })
+              : router.push('/(tabs)/workouts')
+          }
+        >
+          <Text style={styles.workoutTitle}>{todayWorkout ? `✓ ${todayWorkout.name}` : t('Not trained yet today')}</Text>
+          <Text style={styles.workoutSubtitle}>{todayWorkout ? t('Tap to view →') : t('Tap to start a workout →')}</Text>
         </TouchableOpacity>
 
         <Text style={styles.sectionTitle}>{t('Your progress')}</Text>

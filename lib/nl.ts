@@ -327,4 +327,9 @@ export const nl: Record<string, string> = {
   "Choose a goal and activity level first.": "Kies eerst een doel en activiteitsniveau.",
   "Enter between 1000 and 8000 calories.": "Vul tussen de 1000 en 8000 calorieën in.",
   "Build muscle": "Spieren opbouwen",
+  "Not trained yet today": "Vandaag nog niet getraind",
+  "Tap to view →": "Tik om te bekijken →",
+  "Tap to start a workout →": "Tik om een training te starten →",
+  "Email repfuel.help@gmail.com and we will help you.": "Mail naar repfuel.help@gmail.com, dan helpen we je.",
+  "Send email": "E-mail sturen",
 };

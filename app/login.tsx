@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Animated, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Animated, Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
 import { t, useLanguage } from '../lib/i18n';
 
@@ -27,6 +27,14 @@ export default function LoginScreen() {
       }),
     ]).start();
   }, []);
+
+  // Zelf resetten kan pas als er een eigen mailserver is ingesteld
+  function forgotPassword() {
+    Alert.alert(t('Forgot password?'), t('Email repfuel.help@gmail.com and we will help you.'), [
+      { text: t('Cancel'), style: 'cancel' },
+      { text: t('Send email'), onPress: () => Linking.openURL('mailto:repfuel.help@gmail.com') },
+    ]);
+  }
 
   async function handleLogin() {
     if (!email || !password) {
@@ -74,7 +82,7 @@ export default function LoginScreen() {
           onChangeText={setPassword}
         />
 
-        <TouchableOpacity>
+        <TouchableOpacity onPress={forgotPassword}>
           <Text style={styles.forgotPassword}>{t('Forgot password?')}</Text>
         </TouchableOpacity>
 

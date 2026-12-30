@@ -1,8 +1,38 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { supabase } from '../../lib/supabase';
 
 export default function ProfileScreen() {
   const router = useRouter();
+  const [deleting, setDeleting] = useState(false);
+
+  async function logOut() {
+    await supabase.auth.signOut({ scope: 'local' });
+    router.replace('/');
+  }
+
+  async function deleteAccount() {
+    setDeleting(true);
+    const { error } = await supabase.rpc('delete_own_account');
+    if (error) {
+      setDeleting(false);
+      Alert.alert('Could not delete account', error.message);
+      return;
+    }
+    await logOut();
+  }
+
+  function confirmDelete() {
+    Alert.alert(
+      'Delete account?',
+      'Your account and all your data will be permanently deleted. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: deleteAccount },
+      ],
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -89,9 +119,13 @@ export default function ProfileScreen() {
 
         <TouchableOpacity
           style={styles.logoutButton}
-          onPress={() => router.replace('/')}
+          onPress={logOut}
         >
           <Text style={styles.logoutText}>Log out</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.deleteButton} onPress={confirmDelete} disabled={deleting}>
+          <Text style={styles.deleteText}>{deleting ? 'Deleting...' : 'Delete account'}</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -185,9 +219,18 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 16,
     alignItems: 'center',
-    marginBottom: 40,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: '#F87171',
+  },
+  deleteButton: {
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+  deleteText: {
+    color: '#F87171',
+    fontSize: 14,
   },
   logoutText: {
     color: '#F87171',

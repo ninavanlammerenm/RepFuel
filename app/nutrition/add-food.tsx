@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
 
 type FoodResult = {
   id: string;
@@ -76,7 +77,7 @@ export default function AddFoodScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Text style={styles.closeText}>✕</Text>
+          <Icon name="close" color="#FFFFFF" />
         </TouchableOpacity>
         <TextInput
           style={styles.searchInput}

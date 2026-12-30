@@ -47,7 +47,7 @@ export default function StartScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#0D1117',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
   logo: {
-    fontSize: 48,
+    fontSize: 48, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 8,

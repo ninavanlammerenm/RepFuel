@@ -5,6 +5,7 @@ import { achievements, Stats } from '../lib/achievements';
 import { t, useLanguage } from '../lib/i18n';
 import { longestStreak } from '../lib/streak';
 import { supabase } from '../lib/supabase';
+import { IconBadge } from '../components/icon';
 
 export default function AchievementsScreen() {
   useLanguage();
@@ -50,7 +51,7 @@ export default function AchievementsScreen() {
           const earned = item.current >= item.target;
           return (
             <View key={item.id} style={[styles.card, earned && styles.cardEarned]}>
-              <Text style={[styles.emoji, !earned && styles.locked]}>{item.emoji}</Text>
+              <IconBadge name={item.icon} color={earned ? '#22C55E' : '#6B7280'} size={44} />
               <View style={styles.info}>
                 <Text style={styles.name}>{t(item.title)}</Text>
                 <Text style={styles.description}>{t(item.description)}</Text>
@@ -68,15 +69,15 @@ export default function AchievementsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#111827', paddingHorizontal: 24, paddingTop: 60 },
+  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
   back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 4 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 4 },
   subtitle: { fontSize: 14, color: '#9CA3AF', marginBottom: 20 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#1F2937',
+    backgroundColor: '#1C2333',
     borderRadius: 16,
     padding: 14,
     marginBottom: 8,
@@ -84,8 +85,6 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   cardEarned: { borderColor: '#22C55E' },
-  emoji: { fontSize: 28 },
-  locked: { opacity: 0.3 },
   info: { flex: 1 },
   name: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
   description: { color: '#9CA3AF', fontSize: 13, marginBottom: 8 },

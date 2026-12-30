@@ -44,13 +44,13 @@ export default function CalculatingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#0D1117',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
   },
   title: {
-    fontSize: 40,
+    fontSize: 40, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     textAlign: 'center',

@@ -103,7 +103,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#0D1117',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   title: {
-    fontSize: 28,
+    fontSize: 28, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 8,

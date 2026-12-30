@@ -194,12 +194,12 @@ export default function EditProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#111827', paddingHorizontal: 24, paddingTop: 60 },
+  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
   back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
   field: { marginBottom: 12 },
   label: { color: '#9CA3AF', fontSize: 13, marginBottom: 6 },
-  input: { backgroundColor: '#1F2937', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 16 },
+  input: { backgroundColor: '#1C2333', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 16, borderWidth: 1, borderColor: '#2D3748' },
   section: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', marginTop: 12, marginBottom: 12 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   choice: { backgroundColor: '#374151', borderRadius: 20, paddingVertical: 8, paddingHorizontal: 16 },

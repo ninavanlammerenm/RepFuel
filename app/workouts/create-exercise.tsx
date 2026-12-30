@@ -135,7 +135,7 @@ export default function CreateExerciseScreen() {
       </View>
 
       <View style={styles.tipCard}>
-        <Text style={styles.tipTitle}>{t('💡 Tip')}</Text>
+        <Text style={styles.tipTitle}>{t('Tip')}</Text>
         <Text style={styles.tipText}>{t('Custom exercises are only visible to you. They will appear in your personal library under the muscle group you choose.')}</Text>
       </View>
 

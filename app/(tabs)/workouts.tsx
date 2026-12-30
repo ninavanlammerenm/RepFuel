@@ -3,6 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { locale, t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
 
 type Workout = {
   id: string;
@@ -98,7 +99,7 @@ export default function WorkoutsScreen() {
   };
 
   const formatDuration = (seconds: number) => {
-    const minutes = Math.floor(seconds / 60);
+    const minutes = Math.floor((seconds || 0) / 60);
     return `${minutes} min`;
   };
 
@@ -129,7 +130,7 @@ export default function WorkoutsScreen() {
         {routines.length === 0 ? (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyText}>{t('No routines yet')}</Text>
-            <Text style={styles.emptySubText}>{t('Create your first routine! 💪')}</Text>
+            <Text style={styles.emptySubText}>{t('Create your first routine!')}</Text>
           </View>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.routineScroll}>
@@ -139,7 +140,7 @@ export default function WorkoutsScreen() {
                   style={styles.deleteRoutineButton}
                   onPress={() => deleteRoutine(routine)}
                 >
-                  <Text style={styles.deleteRoutineText}>✕</Text>
+                  <Icon name="close" color="#6B7280" />
                 </TouchableOpacity>
                 <Text style={styles.routineCardName}>{routine.name}</Text>
                 <Text style={styles.routineCardMeta}>{routine.exercise_count}{' '}{t('exercises')}</Text>
@@ -167,7 +168,7 @@ export default function WorkoutsScreen() {
         {workouts.length === 0 ? (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyText}>{t('No workouts yet')}</Text>
-            <Text style={styles.emptySubText}>{t('Start your first workout! 💪')}</Text>
+            <Text style={styles.emptySubText}>{t('Start your first workout!')}</Text>
           </View>
         ) : (
           workouts.map((workout) => (

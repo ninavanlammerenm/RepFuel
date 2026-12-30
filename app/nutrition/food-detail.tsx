@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
 
 const MEAL_OPTIONS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
@@ -277,7 +278,7 @@ export default function FoodDetailScreen() {
                 onPress={() => { setSelectedMeal(meal); setShowMealPicker(false); }}
               >
                 <Text style={styles.mealOptionText}>{t(meal)}</Text>
-                {selectedMeal === meal && <Text style={styles.mealCheck}>✓</Text>}
+                {selectedMeal === meal && <Icon name="checkmark" color="#22C55E" />}
               </TouchableOpacity>
             ))}
           </View>

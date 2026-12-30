@@ -15,6 +15,7 @@ import {
     View,
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -180,7 +181,7 @@ export default function WorkoutDetailScreen() {
                     placeholderTextColor="#4B5563"
                   />
                   <TouchableOpacity onPress={() => removeExercise(exercise.id)}>
-                    <Text style={styles.removeText}>✕</Text>
+                    <Icon name="close" color="#6B7280" />
                   </TouchableOpacity>
                 </View>
                 <View style={styles.row}>
@@ -308,7 +309,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   title: {
-    fontSize: 28,
+    fontSize: 28, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 24,

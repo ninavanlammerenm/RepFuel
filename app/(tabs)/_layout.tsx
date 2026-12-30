@@ -9,8 +9,8 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#111827',
-          borderTopColor: '#1F2937',
+          backgroundColor: '#0D1117',
+          borderTopColor: '#1C2333',
           borderTopWidth: 1,
           height: 80,
           paddingBottom: 16,

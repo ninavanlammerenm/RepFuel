@@ -80,7 +80,7 @@ export default function GoalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#0D1117',
     paddingHorizontal: 24,
     paddingBottom: 48,
     paddingTop: 100,
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontSize: 40,
+    fontSize: 40, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 12,

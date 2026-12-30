@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -199,7 +200,7 @@ export default function CreateRoutineScreen() {
                 placeholderTextColor="#4B5563"
               />
               <TouchableOpacity onPress={() => removeExercise(exercise.id)}>
-                <Text style={styles.removeText}>✕</Text>
+                <Icon name="close" color="#6B7280" />
               </TouchableOpacity>
             </View>
 

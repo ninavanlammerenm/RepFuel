@@ -9,7 +9,7 @@ export default function Layout() {
         screenOptions={{
           headerShown: false,
           animation: 'slide_from_right',
-          contentStyle: { backgroundColor: '#111827' },
+          contentStyle: { backgroundColor: '#0D1117' },
         }}
       />
     </OnboardingProvider>

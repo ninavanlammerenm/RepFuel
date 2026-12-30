@@ -7,6 +7,8 @@ import { useCallback, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { locale, t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
+import * as Haptics from 'expo-haptics';
 
 const TARGET_WATER = 8;
 
@@ -238,14 +240,17 @@ export default function NutritionScreen() {
               <TouchableOpacity
                 key={i}
                 style={[styles.waterGlass, i < water && styles.waterGlassFilled]}
-                onPress={() => addWater(i)}
+                onPress={() => {
+                  Haptics.selectionAsync().catch(() => {});
+                  addWater(i);
+                }}
               >
-                <Text style={styles.waterIcon}>💧</Text>
+                <Icon name={i < water ? 'water' : 'water-outline'} color={i < water ? '#60A5FA' : '#6B7280'} />
               </TouchableOpacity>
             ))}
           </View>
           {water === TARGET_WATER && (
-            <Text style={styles.waterDone}>{t('Daily goal reached! 🎉')}</Text>
+            <Text style={styles.waterDone}>{t('Daily goal reached!')}</Text>
           )}
         </View>
 
@@ -293,7 +298,7 @@ export default function NutritionScreen() {
                   </View>
 
                   <TouchableOpacity onPress={() => deleteLog(log.id)} style={styles.deleteButton}>
-                    <Text style={styles.deleteText}>✕</Text>
+                    <Icon name="close" color="#6B7280" />
                   </TouchableOpacity>
                 </View>
               ))}
@@ -355,9 +360,8 @@ const styles = StyleSheet.create({
   waterTitle: { fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' },
   waterCount: { fontSize: 13, color: '#6B7280' },
   waterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 4 },
-  waterGlass: { width: 40, height: 40, borderRadius: 10, backgroundColor: '#2D3748', alignItems: 'center', justifyContent: 'center', opacity: 0.4 },
-  waterGlassFilled: { backgroundColor: '#1D4ED8', opacity: 1 },
-  waterIcon: { fontSize: 18 },
+  waterGlass: { width: 40, height: 40, borderRadius: 10, backgroundColor: '#242D3F', alignItems: 'center', justifyContent: 'center' },
+  waterGlassFilled: { backgroundColor: '#1E3A8A' },
   waterDone: { color: '#22C55E', fontSize: 13, marginTop: 10, fontWeight: 'bold', textAlign: 'center' },
 
   // Maaltijden

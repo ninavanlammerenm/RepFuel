@@ -102,10 +102,10 @@ export default function CalendarScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#111827', paddingHorizontal: 24, paddingTop: 60 },
+  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
   back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
-  card: { backgroundColor: '#1F2937', borderRadius: 16, padding: 12, marginBottom: 16 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
+  card: { backgroundColor: '#1C2333', borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
   monthRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, paddingHorizontal: 8 },
   month: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold', textTransform: 'capitalize' },
   arrow: { color: '#FFFFFF', fontSize: 28 },
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   dayToday: { borderColor: '#FFFFFF' },
   dayText: { color: '#FFFFFF', fontSize: 14 },
   count: { color: '#9CA3AF', fontSize: 14, marginBottom: 8 },
-  row: { backgroundColor: '#1F2937', borderRadius: 12, padding: 14, marginBottom: 8 },
+  row: { backgroundColor: '#1C2333', borderRadius: 12, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#2D3748' },
   rowName: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold', marginBottom: 2 },
   rowDate: { color: '#9CA3AF', fontSize: 13 },
 });

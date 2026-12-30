@@ -32,7 +32,7 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#0D1117',
     paddingHorizontal: 24,
     justifyContent: 'space-between',
     paddingBottom: 48,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 42,
+    fontSize: 42, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 16,

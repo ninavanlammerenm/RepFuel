@@ -6,6 +6,7 @@ import { localDate } from '../lib/date';
 import { locale, t, useLanguage } from '../lib/i18n';
 import { toNumber } from '../lib/number';
 import { supabase } from '../lib/supabase';
+import { Icon } from '../components/icon';
 
 type Entry = { id: string; date: string; weight: number };
 
@@ -135,7 +136,7 @@ export default function WeightScreen() {
             <View style={styles.rowRight}>
               <Text style={styles.rowWeight}>{entry.weight} kg</Text>
               <TouchableOpacity onPress={() => remove(entry)} hitSlop={12}>
-                <Text style={styles.remove}>✕</Text>
+                <Icon name="close" color="#6B7280" />
               </TouchableOpacity>
             </View>
           </View>
@@ -146,23 +147,23 @@ export default function WeightScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#111827', paddingHorizontal: 24, paddingTop: 60 },
+  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
   back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
   inputRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  input: { flex: 1, minWidth: 0, backgroundColor: '#1F2937', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 16 },
+  input: { flex: 1, minWidth: 0, backgroundColor: '#1C2333', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 16, borderWidth: 1, borderColor: '#2D3748' },
   button: { backgroundColor: '#22C55E', borderRadius: 12, paddingHorizontal: 20, justifyContent: 'center' },
   buttonText: { color: '#FFFFFF', fontWeight: 'bold', fontSize: 15 },
   empty: { color: '#9CA3AF', fontSize: 14, textAlign: 'center', marginTop: 24 },
-  card: { backgroundColor: '#1F2937', borderRadius: 16, padding: 12, marginBottom: 16 },
+  card: { backgroundColor: '#1C2333', borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
   change: { color: '#9CA3AF', fontSize: 13, textAlign: 'center', marginTop: 8 },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: '#1F2937',
+    backgroundColor: '#1C2333',
     borderRadius: 12,
     padding: 14,
-    marginBottom: 8,
+    marginBottom: 8, borderWidth: 1, borderColor: '#2D3748',
   },
   rowDate: { color: '#9CA3AF', fontSize: 15 },
   rowRight: { flexDirection: 'row', gap: 16 },

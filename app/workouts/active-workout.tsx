@@ -17,6 +17,8 @@ import {
   View,
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Icon } from '../../components/icon';
+import * as Haptics from 'expo-haptics';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -355,7 +357,7 @@ export default function ActiveWorkoutScreen() {
           style={[styles.timerPill, timerActive && styles.timerPillActive]}
           onPress={() => setShowTimer(true)}
         >
-          <Text style={styles.timerPillText}>{timerActive ? `⏱ ${formatTime(timer)}` : t('⏱ Timer')}</Text>
+          <Text style={styles.timerPillText}>{timerActive ? `⏱ ${formatTime(timer)}` : t('Timer')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.finishButton} onPress={finishWorkout}>
           <Text style={styles.finishText}>{t('Finish')}</Text>
@@ -385,7 +387,7 @@ export default function ActiveWorkoutScreen() {
                   placeholderTextColor="#4B5563"
                 />
                 <TouchableOpacity onPress={() => removeExercise(exercise.id)}>
-                  <Text style={styles.removeText}>✕</Text>
+                  <Icon name="close" color="#6B7280" />
                 </TouchableOpacity>
               </View>
 
@@ -427,9 +429,12 @@ export default function ActiveWorkoutScreen() {
                   />
                   <TouchableOpacity
                     style={[styles.checkButton, set.done && styles.checkButtonDone, { flex: 0.8 }]}
-                    onPress={() => toggleSet(exercise.id, set.id)}
+                    onPress={() => {
+                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                      toggleSet(exercise.id, set.id);
+                    }}
                   >
-                    <Text style={styles.checkText}>✓</Text>
+                    <Icon name="checkmark" color="#FFFFFF" />
                   </TouchableOpacity>
                 </Animated.View>
               ))}

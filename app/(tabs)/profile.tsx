@@ -7,6 +7,7 @@ import { useRecords } from '../../lib/useRecords';
 import { locale, t, useLanguage } from '../../lib/i18n';
 import { GOAL_LABELS } from '../../lib/targets';
 import { LanguagePicker } from '../../components/language-picker';
+import { IconBadge } from '../../components/icon';
 
 export default function ProfileScreen() {
   useLanguage();
@@ -86,7 +87,10 @@ export default function ProfileScreen() {
         </View>
 
         <TouchableOpacity style={[styles.infoCard, styles.infoRow]} onPress={() => router.push('/edit-profile' as any)}>
-          <Text style={styles.infoLabel}>{t('✏️ Edit profile and goals')}</Text>
+          <View style={styles.labelRow}>
+            <IconBadge name="create-outline" size={28} />
+            <Text style={styles.infoLabel}>{t('Edit profile and goals')}</Text>
+          </View>
           <Text style={styles.arrow}>→</Text>
         </TouchableOpacity>
 
@@ -94,22 +98,34 @@ export default function ProfileScreen() {
 
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>{t('🔥 Calories')}</Text>
+            <View style={styles.labelRow}>
+              <IconBadge name="flame" color="#22C55E" size={28} />
+              <Text style={styles.infoLabel}>{t('Calories')}</Text>
+            </View>
             <Text style={styles.infoValue}>{show(profile?.daily_calories, ' kcal')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>{t('🥩 Protein')}</Text>
+            <View style={styles.labelRow}>
+              <IconBadge name="barbell" color="#22C55E" size={28} />
+              <Text style={styles.infoLabel}>{t('Protein')}</Text>
+            </View>
             <Text style={styles.infoValue}>{show(profile?.daily_protein, ' g')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>{t('🍚 Carbs')}</Text>
+            <View style={styles.labelRow}>
+              <IconBadge name="leaf" color="#3B82F6" size={28} />
+              <Text style={styles.infoLabel}>{t('Carbs')}</Text>
+            </View>
             <Text style={styles.infoValue}>{show(profile?.daily_carbs, ' g')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>{t('🥑 Fat')}</Text>
+            <View style={styles.labelRow}>
+              <IconBadge name="water" color="#F59E0B" size={28} />
+              <Text style={styles.infoLabel}>{t('Fat')}</Text>
+            </View>
             <Text style={styles.infoValue}>{show(profile?.daily_fat, ' g')}</Text>
           </View>
         </View>
@@ -145,12 +161,15 @@ export default function ProfileScreen() {
 
         <View style={styles.infoCard}>
           {[
-            { label: '⚖️ Body weight', route: '/weight' },
-            { label: '📅 Calendar', route: '/calendar' },
-            { label: '🏆 Achievements', route: '/achievements' },
+            { label: 'Body weight', icon: 'scale-outline' as const, route: '/weight' },
+            { label: 'Calendar', icon: 'calendar-outline' as const, route: '/calendar' },
+            { label: 'Achievements', icon: 'trophy-outline' as const, route: '/achievements' },
           ].map((item) => (
             <TouchableOpacity key={item.route} style={styles.infoRow} onPress={() => router.push(item.route as any)}>
-              <Text style={styles.infoLabel}>{t(item.label)}</Text>
+              <View style={styles.labelRow}>
+                <IconBadge name={item.icon} size={28} />
+                <Text style={styles.infoLabel}>{t(item.label)}</Text>
+              </View>
               <Text style={styles.arrow}>→</Text>
             </TouchableOpacity>
           ))}
@@ -163,7 +182,10 @@ export default function ProfileScreen() {
 
         <View style={styles.infoCard}>
           <TouchableOpacity style={styles.infoRow} onPress={() => router.push('/privacy' as any)}>
-            <Text style={styles.infoLabel}>{t('🔒 Privacy')}</Text>
+            <View style={styles.labelRow}>
+              <IconBadge name="lock-closed-outline" size={28} />
+              <Text style={styles.infoLabel}>{t('Privacy')}</Text>
+            </View>
             <Text style={styles.arrow}>→</Text>
           </TouchableOpacity>
         </View>
@@ -185,26 +207,27 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+  labelRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#0D1117',
     paddingHorizontal: 24,
     paddingTop: 60,
   },
   title: {
-    fontSize: 32,
+    fontSize: 32, letterSpacing: -0.5,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 24,
   },
   avatarCard: {
-    backgroundColor: '#1F2937',
+    backgroundColor: '#1C2333',
     borderRadius: 16,
     padding: 20,
     marginBottom: 24,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: 16, borderWidth: 1, borderColor: '#2D3748',
   },
   avatar: {
     width: 60,
@@ -236,10 +259,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   infoCard: {
-    backgroundColor: '#1F2937',
+    backgroundColor: '#1C2333',
     borderRadius: 16,
     padding: 4,
-    marginBottom: 24,
+    marginBottom: 24, borderWidth: 1, borderColor: '#2D3748',
   },
   infoRow: {
     flexDirection: 'row',
@@ -266,7 +289,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
   },
   logoutButton: {
-    backgroundColor: '#1F2937',
+    backgroundColor: '#1C2333',
     paddingVertical: 16,
     borderRadius: 16,
     alignItems: 'center',

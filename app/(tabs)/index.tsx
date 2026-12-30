@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { localDate } from '../../lib/date';
+import { weekStreak } from '../../lib/streak';
 import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
 
@@ -36,6 +37,7 @@ export default function HomeScreen() {
   const { profile } = useProfile();
   const [eaten, setEaten] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   const [workoutsThisWeek, setWorkoutsThisWeek] = useState(0);
+  const [streak, setStreak] = useState(0);
 
   const TARGET_CALORIES = profile?.daily_calories || 2000;
   const TARGET_PROTEIN = profile?.daily_protein || 150;
@@ -66,6 +68,13 @@ export default function HomeScreen() {
           .eq('user_id', user.id)
           .gte('date', monday.toISOString());
         setWorkoutsThisWeek(count ?? 0);
+
+        const { data: allWorkouts } = await supabase
+          .from('workouts')
+          .select('date')
+          .eq('user_id', user.id)
+          .order('date', { ascending: false });
+        setStreak(weekStreak((allWorkouts ?? []).map((workout) => workout.date)));
       }
       load();
     }, []),
@@ -134,6 +143,11 @@ export default function HomeScreen() {
           <View style={styles.progressRow}>
             <Text style={styles.progressLabel}>Workouts this week</Text>
             <Text style={styles.progressValue}>{workoutsThisWeek}</Text>
+          </View>
+          <View style={styles.divider} />
+          <View style={styles.progressRow}>
+            <Text style={styles.progressLabel}>Streak</Text>
+            <Text style={styles.progressValue}>🔥 {streak} {streak === 1 ? 'week' : 'weeks'}</Text>
           </View>
         </View>
 

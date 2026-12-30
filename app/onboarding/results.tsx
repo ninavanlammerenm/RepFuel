@@ -5,55 +5,7 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'rea
 import { useOnboarding } from '../../lib/OnboardingContext';
 import { supabase } from '../../lib/supabase';
 import { t, useLanguage } from '../../lib/i18n';
-
-const activityFactors: Record<string, number> = {
-  sedentary: 1.2,
-  light: 1.375,
-  moderate: 1.55,
-  active: 1.725,
-  extra: 1.9,
-};
-
-const goalAdjustments: Record<string, number> = {
-  lose: -300,
-  maintain: 0,
-  gain: 300,
-  recomp: 0,
-};
-
-function calculateTargets(data: any) {
-  const weight = toNumber(data.weight);
-  const height = toNumber(data.height);
-  const activityFactor = activityFactors[data.activityLevel] ?? 1.55;
-  const goalAdjustment = goalAdjustments[data.goal] ?? 0;
-
-  const birthYear = parseInt(data.birthDate.split(' ')[2]);
-  const age = new Date().getFullYear() - birthYear;
-
-  let bmr = 0;
-
-  if (data.bodyFat && toNumber(data.bodyFat) > 0) {
-    // Katch-McArdle (met lichaamsvet%)
-    const bodyFatDecimal = toNumber(data.bodyFat) / 100;
-    const lbm = weight * (1 - bodyFatDecimal);
-    bmr = 370 + 21.6 * lbm;
-  } else {
-    // Mifflin-St Jeor (zonder lichaamsvet%)
-    if (data.gender === 'Male') {
-      bmr = 10 * weight + 6.25 * height - 5 * age + 5;
-    } else {
-      bmr = 10 * weight + 6.25 * height - 5 * age - 161;
-    }
-  }
-
-  const tdee = bmr * activityFactor;
-  const calories = Math.round(tdee + goalAdjustment);
-  const protein = Math.round(weight * 2);
-  const fat = Math.round((calories * 0.25) / 9);
-  const carbs = Math.round((calories - protein * 4 - fat * 9) / 4);
-
-  return { calories, protein, carbs, fat };
-}
+import { calculateTargets } from '../../lib/targets';
 
 export default function ResultsScreen() {
   useLanguage();

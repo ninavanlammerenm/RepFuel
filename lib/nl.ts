@@ -318,4 +318,13 @@ export const nl: Record<string, string> = {
   "Log your weight once": "Vul één keer je gewicht in",
   "Tracking progress": "Voortgang in beeld",
   "Log your weight 10 times": "Vul 10 keer je gewicht in",
+  "Edit profile": "Profiel bewerken",
+  "✏️ Edit profile and goals": "✏️ Profiel en doelen aanpassen",
+  "Name": "Naam",
+  "Activity": "Activiteit",
+  "Recalculate from my data": "Herbereken met mijn gegevens",
+  "Check your height and weight.": "Controleer je lengte en gewicht.",
+  "Choose a goal and activity level first.": "Kies eerst een doel en activiteitsniveau.",
+  "Enter between 1000 and 8000 calories.": "Vul tussen de 1000 en 8000 calorieën in.",
+  "Build muscle": "Spieren opbouwen",
 };

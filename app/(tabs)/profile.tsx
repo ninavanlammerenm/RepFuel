@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
 import { useRecords } from '../../lib/useRecords';
 import { locale, t, useLanguage } from '../../lib/i18n';
+import { GOAL_LABELS } from '../../lib/targets';
 import { LanguagePicker } from '../../components/language-picker';
 
 export default function ProfileScreen() {
@@ -80,9 +81,14 @@ export default function ProfileScreen() {
           <View style={styles.divider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>{t('Goal')}</Text>
-            <Text style={styles.infoValue}>{profile?.goal ? t(profile.goal) : show(profile?.goal)}</Text>
+            <Text style={styles.infoValue}>{profile?.goal ? t(GOAL_LABELS[profile.goal] ?? profile.goal) : '-'}</Text>
           </View>
         </View>
+
+        <TouchableOpacity style={[styles.infoCard, styles.infoRow]} onPress={() => router.push('/edit-profile' as any)}>
+          <Text style={styles.infoLabel}>{t('✏️ Edit profile and goals')}</Text>
+          <Text style={styles.arrow}>→</Text>
+        </TouchableOpacity>
 
         <Text style={styles.sectionTitle}>{t('Daily targets')}</Text>
 

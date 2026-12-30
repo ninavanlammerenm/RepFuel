@@ -6,6 +6,8 @@ import { weekStreak } from '../../lib/streak';
 import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
 import { locale, t, useLanguage } from '../../lib/i18n';
+import { AnimatedFill } from '../../components/animated-fill';
+import { PressableScale } from '../../components/pressable-scale';
 import { CalorieRing } from '../../components/calorie-ring';
 import { IconBadge, IconName } from '../../components/icon';
 import { Colors, useStyles } from '../../lib/theme';
@@ -15,7 +17,7 @@ function ProgressBar({ current, target, color }: { current: number; target: numb
   const percentage = Math.min((current / target) * 100, 100);
   return (
     <View style={styles.progressBarBackground}>
-      <View style={[styles.progressBarFill, { width: `${percentage}%`, backgroundColor: color }]} />
+      <AnimatedFill percent={percentage} style={[styles.progressBarFill, { backgroundColor: color }]} />
     </View>
   );
 }
@@ -141,7 +143,7 @@ export default function HomeScreen() {
 
         <Text style={styles.sectionTitle}>{t('Today\'s workout')}</Text>
 
-        <TouchableOpacity
+        <PressableScale
           style={styles.workoutCard}
           onPress={() =>
             todayWorkout
@@ -151,7 +153,7 @@ export default function HomeScreen() {
         >
           <Text style={styles.workoutTitle}>{todayWorkout ? todayWorkout.name : t('Not trained yet today')}</Text>
           <Text style={styles.workoutSubtitle}>{todayWorkout ? t('Tap to view →') : t('Tap to start a workout →')}</Text>
-        </TouchableOpacity>
+        </PressableScale>
 
         <Text style={styles.sectionTitle}>{t('Your progress')}</Text>
 
@@ -235,6 +237,8 @@ const makeStyles = (colors: Colors) =>
     textAlign: 'right',
   },
   progressBarBackground: {
+    alignSelf: 'stretch',
+    marginTop: 8,
     height: 8,
     backgroundColor: colors.secondary,
     borderRadius: 4,

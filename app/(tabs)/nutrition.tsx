@@ -7,6 +7,7 @@ import { useCallback, useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { locale, t, useLanguage } from '../../lib/i18n';
+import { AnimatedFill } from '../../components/animated-fill';
 import { Icon } from '../../components/icon';
 import * as Haptics from 'expo-haptics';
 import { Colors, useColors, useStyles } from '../../lib/theme';
@@ -36,7 +37,7 @@ function ProgressBar({ current, target, color }: { current: number; target: numb
   const percentage = Math.min((current / target) * 100, 100);
   return (
     <View style={styles.progressBarBackground}>
-      <View style={[styles.progressBarFill, { width: `${percentage}%` as any, backgroundColor: color }]} />
+      <AnimatedFill percent={percentage} style={[styles.progressBarFill, { backgroundColor: color }]} />
     </View>
   );
 }

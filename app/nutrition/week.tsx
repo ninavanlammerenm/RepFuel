@@ -1,6 +1,7 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AnimatedFill } from '../../components/animated-fill';
 import { Icon } from '../../components/icon';
 import { localDate } from '../../lib/date';
 import { locale, t, useLanguage } from '../../lib/i18n';
@@ -73,11 +74,9 @@ export default function NutritionWeekScreen() {
                   <Text style={styles.dayValue}>{day.logged ? `${day.calories} kcal · ${day.protein} g` : '-'}</Text>
                 </View>
                 <View style={styles.track}>
-                  <View
-                    style={[
-                      styles.fill,
-                      { width: `${(day.calories / scale) * 100}%`, backgroundColor: day.calories > target ? '#F59E0B' : '#22C55E' },
-                    ]}
+                  <AnimatedFill
+                    percent={(day.calories / scale) * 100}
+                    style={[styles.fill, { backgroundColor: day.calories > target ? '#F59E0B' : '#22C55E' }]}
                   />
                 </View>
               </View>

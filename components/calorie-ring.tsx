@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { Colors, useColors, useStyles } from '../lib/theme';
 
@@ -6,11 +7,22 @@ const SIZE = 196;
 const STROKE = 14;
 const RADIUS = (SIZE - STROKE) / 2;
 const LENGTH = 2 * Math.PI * RADIUS;
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 export function CalorieRing({ eaten, target, value, label }: { eaten: number; target: number; value: number; label: string }) {
   const styles = useStyles(makeStyles);
   const colors = useColors();
   const progress = target > 0 ? Math.min(eaten / target, 1) : 0;
+  const [filled] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    Animated.timing(filled, {
+      toValue: progress,
+      duration: 800,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start();
+  }, [progress, filled]);
 
   return (
     <View style={styles.wrap}>
@@ -23,7 +35,7 @@ export function CalorieRing({ eaten, target, value, label }: { eaten: number; ta
         </Defs>
         <Circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke={colors.border} strokeWidth={STROKE} fill="none" />
         {progress > 0 && (
-          <Circle
+          <AnimatedCircle
             cx={SIZE / 2}
             cy={SIZE / 2}
             r={RADIUS}
@@ -31,7 +43,7 @@ export function CalorieRing({ eaten, target, value, label }: { eaten: number; ta
             strokeWidth={STROKE}
             strokeLinecap="round"
             strokeDasharray={`${LENGTH}`}
-            strokeDashoffset={LENGTH * (1 - progress)}
+            strokeDashoffset={filled.interpolate({ inputRange: [0, 1], outputRange: [LENGTH, 0] })}
             fill="none"
             transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
           />

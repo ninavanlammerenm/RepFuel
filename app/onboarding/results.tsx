@@ -1,3 +1,4 @@
+import { toNumber } from '../../lib/number';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -20,8 +21,8 @@ const goalAdjustments: Record<string, number> = {
 };
 
 function calculateTargets(data: any) {
-  const weight = parseFloat(data.weight);
-  const height = parseFloat(data.height);
+  const weight = toNumber(data.weight);
+  const height = toNumber(data.height);
   const activityFactor = activityFactors[data.activityLevel] ?? 1.55;
   const goalAdjustment = goalAdjustments[data.goal] ?? 0;
 
@@ -30,9 +31,9 @@ function calculateTargets(data: any) {
 
   let bmr = 0;
 
-  if (data.bodyFat && parseFloat(data.bodyFat) > 0) {
+  if (data.bodyFat && toNumber(data.bodyFat) > 0) {
     // Katch-McArdle (met lichaamsvet%)
-    const bodyFatDecimal = parseFloat(data.bodyFat) / 100;
+    const bodyFatDecimal = toNumber(data.bodyFat) / 100;
     const lbm = weight * (1 - bodyFatDecimal);
     bmr = 370 + 21.6 * lbm;
   } else {
@@ -81,15 +82,15 @@ export default function ResultsScreen() {
       name: data.name,
       gender: data.gender,
       birth_date: data.birthDate,
-      height: parseFloat(data.height),
-      weight: parseFloat(data.weight),
+      height: toNumber(data.height),
+      weight: toNumber(data.weight),
       activity_level: data.activityLevel,
       goal: data.goal,
       daily_calories: targets.calories,
       daily_protein: targets.protein,
       daily_carbs: targets.carbs,
       daily_fat: targets.fat,
-      body_fat: data.bodyFat ? parseFloat(data.bodyFat) : null,
+      body_fat: data.bodyFat ? toNumber(data.bodyFat) : null,
     }, { onConflict: 'user_id' });
 
     setLoading(false);
@@ -107,7 +108,7 @@ export default function ResultsScreen() {
         <Text style={styles.title}>Your daily{'\n'}targets</Text>
         <Text style={styles.subtitle}>Based on your data, here&apos;s what you should aim for every day:</Text>
 
-        {data.bodyFat && parseFloat(data.bodyFat) > 0 && (
+        {data.bodyFat && toNumber(data.bodyFat) > 0 && (
           <Text style={styles.methodNote}>✓ Calculated using Katch-McArdle (body fat %)</Text>
         )}
 

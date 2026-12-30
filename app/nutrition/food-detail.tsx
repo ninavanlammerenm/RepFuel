@@ -1,3 +1,4 @@
+import { toNumber } from '../../lib/number';
 import { localDate } from '../../lib/date';
 import { supabase } from '@/lib/supabase';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -44,18 +45,18 @@ export default function FoodDetailScreen() {
   const [manualCarbs, setManualCarbs] = useState('');
   const [manualFat, setManualFat] = useState('');
 
-  const factor = parseFloat(amount) / 100;
+  const factor = toNumber(amount) / 100;
   const calcCalories = Math.round(baseCalories * factor);
   const calcProtein = Math.round(baseProtein * factor * 10) / 10;
   const calcCarbs = Math.round(baseCarbs * factor * 10) / 10;
   const calcFat = Math.round(baseFat * factor * 10) / 10;
 
   // Live berekening voor manual
-  const manualFactor = (parseFloat(amount) || 100) / 100;
-  const manualCalcCalories = Math.round((parseFloat(manualCalories) || 0) * manualFactor);
-  const manualCalcProtein = Math.round((parseFloat(manualProtein) || 0) * manualFactor * 10) / 10;
-  const manualCalcCarbs = Math.round((parseFloat(manualCarbs) || 0) * manualFactor * 10) / 10;
-  const manualCalcFat = Math.round((parseFloat(manualFat) || 0) * manualFactor * 10) / 10;
+  const manualFactor = (toNumber(amount) || 100) / 100;
+  const manualCalcCalories = Math.round((toNumber(manualCalories)) * manualFactor);
+  const manualCalcProtein = Math.round((toNumber(manualProtein)) * manualFactor * 10) / 10;
+  const manualCalcCarbs = Math.round((toNumber(manualCarbs)) * manualFactor * 10) / 10;
+  const manualCalcFat = Math.round((toNumber(manualFat)) * manualFactor * 10) / 10;
 
   const save = async () => {
     if (isManual && !manualName.trim()) {
@@ -75,10 +76,10 @@ export default function FoodDetailScreen() {
     if (isManual && manualName.trim()) {
       const { error: foodError } = await supabase.from('foods').insert({
         name: manualName.trim(),
-        calories: parseFloat(manualCalories) || 0,
-        protein: parseFloat(manualProtein) || 0,
-        carbs: parseFloat(manualCarbs) || 0,
-        fat: parseFloat(manualFat) || 0,
+        calories: Math.round(toNumber(manualCalories)),
+        protein: toNumber(manualProtein),
+        carbs: toNumber(manualCarbs),
+        fat: toNumber(manualFat),
         added_by: user.id,
       });
       if (foodError) Alert.alert('Saved to your diary, but not to your product list.');

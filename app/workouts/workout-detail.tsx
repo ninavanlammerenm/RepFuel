@@ -1,3 +1,4 @@
+import { toNumber } from '../../lib/number';
 import { supabase } from '@/lib/supabase';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -58,7 +59,7 @@ export default function WorkoutDetailScreen() {
 
   const updateExercise = (exerciseId: string, field: keyof Exercise, value: string) => {
     setEditedExercises(editedExercises.map(ex =>
-      ex.id === exerciseId ? { ...ex, [field]: field === 'name' ? value : parseFloat(value) || 0 } : ex
+      ex.id === exerciseId ? { ...ex, [field]: value } : ex
     ));
   };
 
@@ -100,9 +101,9 @@ export default function WorkoutDetailScreen() {
         .insert(editedExercises.map(ex => ({
           workout_id: id,
           name: ex.name,
-          sets: ex.sets,
-          reps: ex.reps,
-          weight: ex.weight,
+          sets: Math.round(toNumber(ex.sets)),
+          reps: Math.round(toNumber(ex.reps)),
+          weight: toNumber(ex.weight),
         })));
 
       if (exercisesError) {

@@ -1,3 +1,4 @@
+import { toNumber } from '../../lib/number';
 import { supabase } from '@/lib/supabase';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -320,7 +321,7 @@ export default function ActiveWorkoutScreen() {
         name: ex.name,
         sets: ex.sets.filter(s => s.done).length,
         reps: parseInt(s.reps) || 0,
-        weight: parseFloat(s.weight) || 0,
+        weight: toNumber(s.weight),
       }))
     );
 

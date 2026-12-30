@@ -21,6 +21,7 @@ import { FrequentFood, frequentFoods } from '../../lib/frequent';
 type FoodResult = {
   id: string;
   name: string;
+  name_en?: string | null;
   brand: string;
   calories: number;
   protein: number;
@@ -32,7 +33,8 @@ type FoodResult = {
 export default function AddFoodScreen() {
   const styles = useStyles(makeStyles);
   const colors = useColors();
-  useLanguage();
+  const language = useLanguage();
+  const displayName = (item: FoodResult) => (language === 'en' && item.name_en) || item.name;
   const router = useRouter();
   const params = useLocalSearchParams();
   const mealType = Array.isArray(params.meal) ? params.meal[0] : params.meal as string;
@@ -96,14 +98,26 @@ export default function AddFoodScreen() {
 
     setSearched(true);
 
+    // Aanhalingstekens en backslashes zouden het filter breken.
+    const term = text.trim().replace(/["\\]/g, '');
+    // Zoekt op beide talen. Basisproducten (met Engelse naam) staan bovenaan.
     const { data, error } = await supabase
       .from('foods')
       .select('*')
-      .ilike('name', `%${text.trim()}%`)
+      .or(`name.ilike."%${term}%",name_en.ilike."%${term}%"`)
+      .order('name_en', { ascending: true, nullsFirst: false })
       .order('name', { ascending: true })
       .limit(30);
 
-    if (!error && data) setResults(data);
+    if (!error && data) {
+      // Precies wat je typte eerst, dan wat ermee begint.
+      const wanted = term.toLowerCase();
+      const score = (item: FoodResult) => {
+        const shown = displayName(item).toLowerCase();
+        return shown === wanted ? 0 : shown.startsWith(wanted) ? 1 : 2;
+      };
+      setResults([...data].sort((a, b) => score(a) - score(b) || displayName(a).localeCompare(displayName(b))));
+    }
   };
 
   const openDetail = (item: FoodResult) => {
@@ -111,7 +125,7 @@ export default function AddFoodScreen() {
       pathname: '/nutrition/food-detail' as any,
       params: {
         meal: mealType,
-        name: item.name,
+        name: displayName(item),
         brand: item.brand || '',
         calories: String(item.calories),
         protein: String(item.protein),
@@ -236,12 +250,12 @@ export default function AddFoodScreen() {
           >
             <View style={styles.foodLetterBadge}>
               <Text style={styles.foodLetterText}>
-                {item.name.charAt(0).toUpperCase()}
+                {displayName(item).charAt(0).toUpperCase()}
               </Text>
             </View>
 
             <View style={styles.resultInfo}>
-              <Text style={styles.resultName} numberOfLines={1}>{item.name}</Text>
+              <Text style={styles.resultName} numberOfLines={1}>{displayName(item)}</Text>
               {item.brand ? (
                 <Text style={styles.resultBrand} numberOfLines={1}>{item.brand}</Text>
               ) : null}

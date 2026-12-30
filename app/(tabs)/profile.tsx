@@ -3,11 +3,13 @@ import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
+import { useRecords } from '../../lib/useRecords';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
   const { profile, email } = useProfile();
+  const records = useRecords();
   const birthYear = parseInt(profile?.birth_date?.split(' ')[2] ?? '');
   const show = (value: string | number | null | undefined, unit = '') =>
     value === null || value === undefined || value === '' ? '-' : `${value}${unit}`;
@@ -101,6 +103,30 @@ export default function ProfileScreen() {
             <Text style={styles.infoLabel}>🥑 Fat</Text>
             <Text style={styles.infoValue}>{show(profile?.daily_fat, ' g')}</Text>
           </View>
+        </View>
+
+        <Text style={styles.sectionTitle}>Personal records</Text>
+
+        <View style={styles.infoCard}>
+          {records.length === 0 && (
+            <View style={styles.infoRow}>
+              <Text style={styles.infoValue}>Finish a workout with weights to see your records.</Text>
+            </View>
+          )}
+          {records.map((record, index) => (
+            <View key={record.name}>
+              {index > 0 && <View style={styles.divider} />}
+              <View style={styles.infoRow}>
+                <View>
+                  <Text style={styles.infoLabel}>{record.name}</Text>
+                  <Text style={styles.infoValue}>
+                    {new Date(record.date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  </Text>
+                </View>
+                <Text style={styles.infoValue}>{record.weight} kg × {record.reps}</Text>
+              </View>
+            </View>
+          ))}
         </View>
 
         <Text style={styles.sectionTitle}>Settings</Text>

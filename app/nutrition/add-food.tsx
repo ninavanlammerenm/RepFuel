@@ -1,8 +1,9 @@
 import { supabase } from '@/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
+  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,6 +15,8 @@ import {
 import { t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
 import { Colors, useColors, useStyles } from '../../lib/theme';
+import { localDate } from '../../lib/date';
+import { FrequentFood, frequentFoods } from '../../lib/frequent';
 
 type FoodResult = {
   id: string;
@@ -36,6 +39,50 @@ export default function AddFoodScreen() {
   const [search, setSearch] = useState('');
   const [results, setResults] = useState<FoodResult[]>([]);
   const [searched, setSearched] = useState(false);
+  const [frequent, setFrequent] = useState<FrequentFood[]>([]);
+  const [adding, setAdding] = useState<string | null>(null);
+  const [added, setAdded] = useState<string[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const load = async () => {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        const { data } = await supabase
+          .from('nutrition_logs')
+          .select('food_name, calories, protein, carbs, fat')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(300);
+        if (data) setFrequent(frequentFoods(data));
+      };
+      load();
+    }, [])
+  );
+
+  // Logt dezelfde portie als de vorige keer, zonder het scherm te verlaten.
+  const quickAdd = async (item: FrequentFood) => {
+    if (adding) return;
+    setAdding(item.name);
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      const { error } = await supabase.from('nutrition_logs').insert({
+        user_id: user.id,
+        date: localDate(),
+        meal_type: mealType || 'Breakfast',
+        food_name: item.name,
+        calories: item.calories,
+        protein: item.protein,
+        carbs: item.carbs,
+        fat: item.fat,
+      });
+      if (error) Alert.alert(t('Something went wrong, try again.'));
+      else setAdded((list) => [...list, item.name]);
+    }
+
+    setAdding(null);
+  };
 
   const searchFood = async (text: string) => {
     setSearch(text);
@@ -105,7 +152,7 @@ export default function AddFoodScreen() {
       <Text style={styles.mealLabel}>{t('Adding to:')}{' '}{mealType ? t(mealType) : null}</Text>
 
       {/* Lege staat */}
-      {!searched && (
+      {!searched && frequent.length === 0 && (
         <View style={styles.emptyWrapper}>
           <Text style={styles.emptySubText}>{t('Start typing to search...')}</Text>
           <TouchableOpacity
@@ -139,6 +186,47 @@ export default function AddFoodScreen() {
 
       {/* Resultaten */}
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        {/* Snel toevoegen */}
+        {!searched && frequent.length > 0 && (
+          <>
+            <Text style={styles.sectionTitle}>{t('Often eaten')}</Text>
+            <Text style={styles.sectionHint}>{t('Tap + to add the same portion as last time')}</Text>
+            {frequent.map((item) => {
+              const times = added.filter((name) => name === item.name).length;
+              return (
+                <Pressable
+                  key={item.name}
+                  style={({ pressed }) => [styles.resultRow, pressed && styles.resultRowPressed]}
+                  onPress={() => quickAdd(item)}
+                  disabled={adding !== null}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('Add')} ${item.name}`}
+                >
+                  <View style={styles.resultInfo}>
+                    <Text style={styles.resultName} numberOfLines={1}>{item.name}</Text>
+                    <Text style={styles.resultMeta}>
+                      <Text style={styles.resultCalories}>{item.calories} kcal</Text>
+                      {times > 0 ? (
+                        <Text style={styles.resultPer}> · {t('Added')}{times > 1 ? ` ${times}x` : ''}</Text>
+                      ) : null}
+                    </Text>
+                  </View>
+                  <Ionicons name={times > 0 ? 'checkmark-circle' : 'add-circle-outline'} size={30} color="#22C55E" />
+                </Pressable>
+              );
+            })}
+            <TouchableOpacity
+              style={styles.manualButtonBottom}
+              onPress={() => router.push({
+                pathname: '/nutrition/food-detail' as any,
+                params: { meal: mealType, manual: '1' },
+              })}
+            >
+              <Text style={styles.manualButtonText}>{t('+ Add manually')}</Text>
+            </TouchableOpacity>
+          </>
+        )}
+
         {results.map((item) => (
           <Pressable
             key={item.id}
@@ -196,6 +284,8 @@ const makeStyles = (colors: Colors) =>
   emptyWrapper: { alignItems: 'center', paddingVertical: 40, gap: 12 },
   emptyText: { color: colors.text, fontSize: 16, fontWeight: 'bold' },
   emptySubText: { color: colors.subtle, fontSize: 14 },
+  sectionTitle: { color: colors.text, fontSize: 16, fontWeight: 'bold', paddingHorizontal: 16 },
+  sectionHint: { color: colors.subtle, fontSize: 12, paddingHorizontal: 16, marginTop: 2, marginBottom: 4 },
   resultRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: colors.card, gap: 12 },
   resultRowPressed: { backgroundColor: colors.card },
   foodLetterBadge: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#22C55E22', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#22C55E44' },

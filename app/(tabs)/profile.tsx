@@ -142,7 +142,7 @@ export default function ProfileScreen() {
             <Text style={styles.infoValue}>English</Text>
           </TouchableOpacity>
           <View style={styles.divider} />
-          <TouchableOpacity style={styles.infoRow}>
+          <TouchableOpacity style={styles.infoRow} onPress={() => router.push('/privacy' as any)}>
             <Text style={styles.infoLabel}>🔒 Privacy</Text>
             <Text style={styles.arrow}>→</Text>
           </TouchableOpacity>

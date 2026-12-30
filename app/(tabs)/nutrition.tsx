@@ -290,7 +290,12 @@ export default function NutritionScreen() {
                     )}
                   </View>
 
-                  <View style={styles.foodInfo}>
+                  <TouchableOpacity
+                    style={styles.foodInfo}
+                    onPress={() => router.push(`/nutrition/edit-log?id=${log.id}` as any)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${t('Edit meal')}: ${log.food_name}`}
+                  >
                     <Text style={styles.foodName} numberOfLines={1}>{log.food_name}</Text>
                     <View style={styles.foodMacroRow}>
                       <Text style={[styles.foodMacroTag, { color: colors.greenText }]}>{log.calories} kcal</Text>
@@ -301,7 +306,7 @@ export default function NutritionScreen() {
                       <Text style={styles.foodMacroDot}>·</Text>
                       <Text style={[styles.foodMacroTag, { color: colors.amber }]}>F {log.fat}g</Text>
                     </View>
-                  </View>
+                  </TouchableOpacity>
 
                   <TouchableOpacity onPress={() => deleteLog(log.id)} style={styles.deleteButton}>
                     <Icon name="close" color={colors.subtle} />

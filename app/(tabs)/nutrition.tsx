@@ -1,6 +1,7 @@
 import { localDate } from '@/lib/date';
 import { supabase } from '@/lib/supabase';
 import { useProfile } from '@/lib/useProfile';
+import { useWater } from '@/lib/useWater';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -107,10 +108,10 @@ export default function NutritionScreen() {
   const TARGET_CARBS = profile?.daily_carbs || 225;
   const TARGET_FAT = profile?.daily_fat || 55;
   const [logs, setLogs] = useState<NutritionLog[]>([]);
-  const [water, setWater] = useState(0);
 
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState(getDateString(today));
+  const [water, setWater] = useWater(selectedDate);
 
   useFocusEffect(
     useCallback(() => {
@@ -135,7 +136,6 @@ export default function NutritionScreen() {
     const date = new Date(selectedDate);
     date.setDate(date.getDate() - 1);
     setSelectedDate(getDateString(date));
-    setWater(0);
   };
 
   const goToNextDay = () => {
@@ -144,7 +144,6 @@ export default function NutritionScreen() {
     const date = new Date(selectedDate);
     date.setDate(date.getDate() + 1);
     setSelectedDate(getDateString(date));
-    setWater(0);
   };
 
   const isToday = selectedDate === getDateString(today);

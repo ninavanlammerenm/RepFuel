@@ -3,9 +3,12 @@ import { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
 
+import { useOnboarding } from '../lib/OnboardingContext';
+
 export default function RegisterScreen() {
   const router = useRouter();
   const [name, setName] = useState('');
+  const { setData } = useOnboarding();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -37,6 +40,7 @@ export default function RegisterScreen() {
     if (signInError) {
       Alert.alert('Fout', signInError.message);
     } else {
+      setData({ name: name.trim() });
       router.push('/onboarding/welcome');
     }
   }

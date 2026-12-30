@@ -44,10 +44,10 @@ export default function HeightWeightScreen() {
             style={styles.input}
             placeholder="e.g. 75"
             placeholderTextColor="#9CA3AF"
-            keyboardType="numeric"
+            keyboardType="decimal-pad"
             value={weight}
             onChangeText={setWeight}
-            maxLength={3}
+            maxLength={5}
           />
         </View>
 

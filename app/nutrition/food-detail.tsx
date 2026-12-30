@@ -70,6 +70,16 @@ export default function FoodDetailScreen() {
       return;
     }
 
+    // Vangt typfouten af: per 100 g kan er niet meer dan 100 g voeding of 900 kcal in zitten.
+    if (isManual) {
+      const values = [manualCalories, manualProtein, manualCarbs, manualFat].map(toNumber);
+      const [kcal, ...macros] = values;
+      if (values.some((value) => value < 0) || kcal > 900 || macros.reduce((a, b) => a + b, 0) > 100) {
+        Alert.alert(t('Check these values'), t('Per 100 g this cannot be right. Did you make a typo?'));
+        return;
+      }
+    }
+
     setSaving(true);
 
     const { data: { user } } = await supabase.auth.getUser();
@@ -78,7 +88,7 @@ export default function FoodDetailScreen() {
       return;
     }
 
-    // Sla op in gedeelde foods database als het handmatig is
+    // Handmatige producten komen in foods, alleen zichtbaar voor deze gebruiker
     if (isManual && manualName.trim()) {
       const { error: foodError } = await supabase.from('foods').insert({
         name: manualName.trim(),
@@ -180,6 +190,10 @@ export default function FoodDetailScreen() {
                 onChangeText={setAmount}
               />
             </View>
+
+            {(toNumber(manualCalories) > 900 || toNumber(manualProtein) + toNumber(manualCarbs) + toNumber(manualFat) > 100) && (
+              <Text style={styles.warning}>{t('Per 100 g this cannot be right. Did you make a typo?')}</Text>
+            )}
 
             {/* Live berekening */}
             {manualCalories ? (
@@ -338,4 +352,5 @@ const makeStyles = (colors: Colors) =>
   inputLabel: { color: colors.subtle, fontSize: 11, fontWeight: 'bold', letterSpacing: 0.5, marginBottom: 6, textTransform: 'uppercase' },
   input: { color: colors.text, fontSize: 17, fontWeight: 'bold' },
   macroRow: { flexDirection: 'row', gap: 8 },
+  warning: { color: colors.redText, fontSize: 13, marginBottom: 10 },
 });

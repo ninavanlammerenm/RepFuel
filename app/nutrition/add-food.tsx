@@ -26,6 +26,7 @@ type FoodResult = {
   protein: number;
   carbs: number;
   fat: number;
+  added_by?: string | null;
 };
 
 export default function AddFoodScreen() {
@@ -248,6 +249,7 @@ export default function AddFoodScreen() {
                 <Text style={styles.resultCalories}>{item.calories} kcal</Text>
                 <Text style={styles.resultDot}> · </Text>
                 <Text style={styles.resultPer}>{t('per 100g')}</Text>
+                {item.added_by ? <Text style={styles.resultPer}> · {t('Added by you')}</Text> : null}
               </Text>
             </View>
 

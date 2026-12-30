@@ -20,7 +20,7 @@ begin
   delete from public.exercises where user_id = uid;
   delete from public.nutrition_logs where user_id = uid;
   -- Zelf toegevoegde producten blijven bestaan, maar zonder koppeling aan de gebruiker.
-  update public.foods set added_by = null where added_by = uid;
+  update public.foods set added_by = null where added_by = uid::text;
   delete from public.profiles where user_id = uid;
   delete from auth.users where id = uid;
 end;

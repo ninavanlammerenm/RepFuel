@@ -4,7 +4,7 @@ import { useProfile } from '@/lib/useProfile';
 import { useWater } from '@/lib/useWater';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { locale, t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
@@ -175,9 +175,19 @@ export default function NutritionScreen() {
     }
   };
 
-  const deleteLog = async (id: string) => {
-    await supabase.from('nutrition_logs').delete().eq('id', id);
-    fetchLogs(selectedDate);
+  const deleteLog = (log: NutritionLog) => {
+    Alert.alert(t('Delete this item?'), log.food_name, [
+      { text: t('Cancel'), style: 'cancel' },
+      {
+        text: t('Delete'),
+        style: 'destructive',
+        onPress: async () => {
+          const { error } = await supabase.from('nutrition_logs').delete().eq('id', log.id);
+          if (error) Alert.alert(t('Something went wrong, try again.'));
+          fetchLogs(selectedDate);
+        },
+      },
+    ]);
   };
 
   const caloriesRemaining = TARGET_CALORIES - totalCalories;
@@ -186,7 +196,12 @@ export default function NutritionScreen() {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
 
-        <Text style={styles.title}>{t('Nutrition')}</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={styles.title}>{t('Nutrition')}</Text>
+          <TouchableOpacity onPress={() => router.push('/nutrition/week' as any)} hitSlop={12} accessibilityRole="button">
+            <Text style={{ color: colors.greenText, fontSize: 15, fontWeight: 'bold' }}>{t('Week')} ›</Text>
+          </TouchableOpacity>
+        </View>
 
         {/* Datum navigator */}
         <View style={styles.dateNav}>
@@ -308,7 +323,7 @@ export default function NutritionScreen() {
                     </View>
                   </TouchableOpacity>
 
-                  <TouchableOpacity onPress={() => deleteLog(log.id)} style={styles.deleteButton}>
+                  <TouchableOpacity onPress={() => deleteLog(log)} style={styles.deleteButton}>
                     <Icon name="close" color={colors.subtle} />
                   </TouchableOpacity>
                 </View>

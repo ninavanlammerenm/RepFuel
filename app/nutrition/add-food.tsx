@@ -1,8 +1,9 @@
 import { supabase } from '@/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   Pressable,
   ScrollView,
@@ -16,6 +17,7 @@ import { t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
 import { Colors, useColors, useStyles } from '../../lib/theme';
 import { localDate } from '../../lib/date';
+import { searchWords, wordFilter } from '../../lib/food-search';
 import { FrequentFood, frequentFoods } from '../../lib/frequent';
 
 type FoodResult = {
@@ -42,6 +44,9 @@ export default function AddFoodScreen() {
   const [search, setSearch] = useState('');
   const [results, setResults] = useState<FoodResult[]>([]);
   const [searched, setSearched] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latest = useRef(0);
   const [frequent, setFrequent] = useState<FrequentFood[]>([]);
   const [adding, setAdding] = useState<string | null>(null);
   const [added, setAdded] = useState<string[]>([]);
@@ -87,37 +92,47 @@ export default function AddFoodScreen() {
     setAdding(null);
   };
 
-  const searchFood = async (text: string) => {
+  const searchFood = (text: string) => {
     setSearch(text);
+    if (timer.current) clearTimeout(timer.current);
+    // Alleen het antwoord op de laatste zoekopdracht telt.
+    const id = ++latest.current;
 
-    if (!text.trim()) {
+    const words = searchWords(text);
+    if (words.length === 0) {
       setResults([]);
       setSearched(false);
+      setSearching(false);
       return;
     }
 
     setSearched(true);
+    setSearching(true);
+    timer.current = setTimeout(() => runSearch(words, id), 250);
+  };
 
-    // Aanhalingstekens en backslashes zouden het filter breken.
-    const term = text.trim().replace(/["\\]/g, '');
-    // Zoekt op beide talen. Basisproducten (met Engelse naam) staan bovenaan.
-    const { data, error } = await supabase
-      .from('foods')
-      .select('*')
-      .or(`name.ilike."%${term}%",name_en.ilike."%${term}%"`)
+  const runSearch = async (words: string[], id: number) => {
+    // Basisproducten (met Engelse naam) staan bovenaan.
+    let query = supabase.from('foods').select('*');
+    for (const word of words) query = query.or(wordFilter(word));
+    const { data, error } = await query
       .order('name_en', { ascending: true, nullsFirst: false })
       .order('name', { ascending: true })
-      .limit(30);
+      .limit(50);
+    if (id !== latest.current) return;
 
     if (!error && data) {
       // Precies wat je typte eerst, dan wat ermee begint.
-      const wanted = term.toLowerCase();
+      const wanted = words.join(' ');
       const score = (item: FoodResult) => {
         const shown = displayName(item).toLowerCase();
         return shown === wanted ? 0 : shown.startsWith(wanted) ? 1 : 2;
       };
       setResults([...data].sort((a, b) => score(a) - score(b) || displayName(a).localeCompare(displayName(b))));
+    } else {
+      setResults([]);
     }
+    setSearching(false);
   };
 
   const openDetail = (item: FoodResult) => {
@@ -142,7 +157,7 @@ export default function AddFoodScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Icon name="close" color="#FFFFFF" />
+          <Icon name="close" color={colors.text} />
         </TouchableOpacity>
         <TextInput
           style={styles.searchInput}
@@ -182,8 +197,10 @@ export default function AddFoodScreen() {
         </View>
       )}
 
+      {searching && results.length === 0 && <ActivityIndicator color="#22C55E" style={{ marginTop: 32 }} />}
+
       {/* Geen resultaten */}
-      {searched && results.length === 0 && (
+      {searched && !searching && results.length === 0 && (
         <View style={styles.emptyWrapper}>
           <Text style={styles.emptyText}>{t('No results found')}</Text>
           <Text style={styles.emptySubText}>{t('Try a different search term')}</Text>

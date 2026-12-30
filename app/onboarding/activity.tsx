@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
+import { t, useLanguage } from '../../lib/i18n';
 
 const levels = [
   {
@@ -37,6 +38,7 @@ const levels = [
 ];
 
 export default function ActivityScreen() {
+  useLanguage();
   const router = useRouter();
   const { setData } = useOnboarding();
   const [selected, setSelected] = useState<string | null>(null);
@@ -50,12 +52,12 @@ export default function ActivityScreen() {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backText}>← Back</Text>
+        <Text style={styles.backText}>{t('← Back')}</Text>
       </TouchableOpacity>
 
       <View style={styles.content}>
-        <Text style={styles.title}>How active{'\n'}are you?</Text>
-        <Text style={styles.subtitle}>We use this to calculate your calories and daily targets.</Text>
+        <Text style={styles.title}>{t('How active')}{'\n'}{t('are you?')}</Text>
+        <Text style={styles.subtitle}>{t('We use this to calculate your calories and daily targets.')}</Text>
 
         <ScrollView showsVerticalScrollIndicator={false}>
           {levels.map((level) => (
@@ -64,8 +66,8 @@ export default function ActivityScreen() {
               style={[styles.optionButton, selected === level.id && styles.optionSelected]}
               onPress={() => setSelected(level.id)}
             >
-              <Text style={styles.optionTitle}>{level.title}</Text>
-              <Text style={styles.optionDescription}>{level.description}</Text>
+              <Text style={styles.optionTitle}>{t(level.title)}</Text>
+              <Text style={styles.optionDescription}>{t(level.description)}</Text>
             </TouchableOpacity>
           ))}
         </ScrollView>
@@ -76,10 +78,10 @@ export default function ActivityScreen() {
           style={[styles.continueButton, !selected && styles.buttonDisabled]}
           onPress={handleContinue}
         >
-          <Text style={styles.continueText}>CONTINUE</Text>
+          <Text style={styles.continueText}>{t('CONTINUE')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.footer}>Your data is private and only used to personalize your experience</Text>
+        <Text style={styles.footer}>{t('Your data is private and only used to personalize your experience')}</Text>
       </View>
     </View>
   );

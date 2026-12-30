@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 type FoodResult = {
   id: string;
@@ -23,6 +24,7 @@ type FoodResult = {
 };
 
 export default function AddFoodScreen() {
+  useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
   const mealType = Array.isArray(params.meal) ? params.meal[0] : params.meal as string;
@@ -78,7 +80,7 @@ export default function AddFoodScreen() {
         </TouchableOpacity>
         <TextInput
           style={styles.searchInput}
-          placeholder="Search food..."
+          placeholder={t('Search food...')}
           placeholderTextColor="#4B5563"
           value={search}
           onChangeText={searchFood}
@@ -96,12 +98,12 @@ export default function AddFoodScreen() {
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.mealLabel}>Adding to: {mealType}</Text>
+      <Text style={styles.mealLabel}>{t('Adding to:')}{' '}{mealType ? t(mealType) : null}</Text>
 
       {/* Lege staat */}
       {!searched && (
         <View style={styles.emptyWrapper}>
-          <Text style={styles.emptySubText}>Start typing to search...</Text>
+          <Text style={styles.emptySubText}>{t('Start typing to search...')}</Text>
           <TouchableOpacity
             style={styles.manualButton}
             onPress={() => router.push({
@@ -109,7 +111,7 @@ export default function AddFoodScreen() {
               params: { meal: mealType, manual: '1' },
             })}
           >
-            <Text style={styles.manualButtonText}>+ Add manually</Text>
+            <Text style={styles.manualButtonText}>{t('+ Add manually')}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -117,8 +119,8 @@ export default function AddFoodScreen() {
       {/* Geen resultaten */}
       {searched && results.length === 0 && (
         <View style={styles.emptyWrapper}>
-          <Text style={styles.emptyText}>No results found</Text>
-          <Text style={styles.emptySubText}>Try a different search term</Text>
+          <Text style={styles.emptyText}>{t('No results found')}</Text>
+          <Text style={styles.emptySubText}>{t('Try a different search term')}</Text>
           <TouchableOpacity
             style={styles.manualButton}
             onPress={() => router.push({
@@ -126,7 +128,7 @@ export default function AddFoodScreen() {
               params: { meal: mealType, manual: '1' },
             })}
           >
-            <Text style={styles.manualButtonText}>+ Add manually</Text>
+            <Text style={styles.manualButtonText}>{t('+ Add manually')}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -153,7 +155,7 @@ export default function AddFoodScreen() {
               <Text style={styles.resultMeta}>
                 <Text style={styles.resultCalories}>{item.calories} kcal</Text>
                 <Text style={styles.resultDot}> · </Text>
-                <Text style={styles.resultPer}>per 100g</Text>
+                <Text style={styles.resultPer}>{t('per 100g')}</Text>
               </Text>
             </View>
 
@@ -169,7 +171,7 @@ export default function AddFoodScreen() {
               params: { meal: mealType, manual: '1' },
             })}
           >
-            <Text style={styles.manualButtonText}>+ Add manually</Text>
+            <Text style={styles.manualButtonText}>{t('+ Add manually')}</Text>
           </TouchableOpacity>
         )}
 

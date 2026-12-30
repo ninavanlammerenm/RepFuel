@@ -16,6 +16,7 @@ import {
   UIManager,
   View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -79,6 +80,7 @@ const createAnimatedSet = (
 };
 
 export default function ActiveWorkoutScreen() {
+  useLanguage();
   const router = useRouter();
   const { routineId } = useLocalSearchParams();
   const [workoutName, setWorkoutName] = useState('');
@@ -294,9 +296,9 @@ export default function ActiveWorkoutScreen() {
   };
 
   const handleCancel = () => {
-    Alert.alert('Cancel workout', 'Are you sure? Your workout will not be saved.', [
-      { text: 'Keep going', style: 'cancel' },
-      { text: 'Discard', style: 'destructive', onPress: () => router.back() },
+    Alert.alert(t('Cancel workout'), t('Are you sure? Your workout will not be saved.'), [
+      { text: t('Keep going'), style: 'cancel' },
+      { text: t('Discard'), style: 'destructive', onPress: () => router.back() },
     ]);
   };
 
@@ -311,7 +313,7 @@ export default function ActiveWorkoutScreen() {
       .select().single();
 
     if (error || !workout) {
-      Alert.alert('Could not save your workout', 'Check your connection and try again.');
+      Alert.alert(t('Could not save your workout'), t('Check your connection and try again.'));
       return;
     }
 
@@ -329,7 +331,7 @@ export default function ActiveWorkoutScreen() {
       const { error: setsError } = await supabase.from('workout_exercises').insert(toInsert);
       if (setsError) {
         await supabase.from('workouts').delete().eq('id', workout.id);
-        Alert.alert('Could not save your workout', 'Check your connection and try again.');
+        Alert.alert(t('Could not save your workout'), t('Check your connection and try again.'));
         return;
       }
     }
@@ -347,22 +349,22 @@ export default function ActiveWorkoutScreen() {
 
       <View style={styles.header}>
         <TouchableOpacity onPress={handleCancel}>
-          <Text style={styles.cancelText}>Cancel</Text>
+          <Text style={styles.cancelText}>{t('Cancel')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.timerPill, timerActive && styles.timerPillActive]}
           onPress={() => setShowTimer(true)}
         >
-          <Text style={styles.timerPillText}>{timerActive ? `⏱ ${formatTime(timer)}` : '⏱ Timer'}</Text>
+          <Text style={styles.timerPillText}>{timerActive ? `⏱ ${formatTime(timer)}` : t('⏱ Timer')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.finishButton} onPress={finishWorkout}>
-          <Text style={styles.finishText}>Finish</Text>
+          <Text style={styles.finishText}>{t('Finish')}</Text>
         </TouchableOpacity>
       </View>
 
       <TextInput
         style={styles.workoutNameInput}
-        placeholder="Workout name..."
+        placeholder={t('Workout name...')}
         placeholderTextColor="#4B5563"
         value={workoutName}
         onChangeText={setWorkoutName}
@@ -388,10 +390,10 @@ export default function ActiveWorkoutScreen() {
               </View>
 
               <View style={styles.setHeader}>
-                <Text style={[styles.setHeaderText, { flex: 0.5 }]}>SET</Text>
-                <Text style={styles.setHeaderText}>KG</Text>
-                <Text style={styles.setHeaderText}>REPS</Text>
-                <Text style={[styles.setHeaderText, { flex: 0.8 }]}>DONE</Text>
+                <Text style={[styles.setHeaderText, { flex: 0.5 }]}>{t('SET')}</Text>
+                <Text style={styles.setHeaderText}>{t('KG')}</Text>
+                <Text style={styles.setHeaderText}>{t('REPS')}</Text>
+                <Text style={[styles.setHeaderText, { flex: 0.8 }]}>{t('DONE')}</Text>
               </View>
 
               {exercise.sets.map((set, index) => (
@@ -434,14 +436,14 @@ export default function ActiveWorkoutScreen() {
 
               <View style={styles.setActionRow}>
                 <TouchableOpacity style={styles.addSetButton} onPress={() => addSet(exercise.id)}>
-                  <Text style={styles.addSetText}>+ Add set</Text>
+                  <Text style={styles.addSetText}>{t('+ Add set')}</Text>
                 </TouchableOpacity>
                 {exercise.sets.length > 1 && (
                   <TouchableOpacity
                     style={styles.removeSetButton}
                     onPress={() => removeSet(exercise.id, exercise.sets[exercise.sets.length - 1].id)}
                   >
-                    <Text style={styles.removeSetText}>- Remove set</Text>
+                    <Text style={styles.removeSetText}>{t('- Remove set')}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -449,7 +451,7 @@ export default function ActiveWorkoutScreen() {
           ))}
 
           <TouchableOpacity style={styles.addExerciseButton} onPress={openPicker}>
-            <Text style={styles.addExerciseText}>+ Add exercise</Text>
+            <Text style={styles.addExerciseText}>{t('+ Add exercise')}</Text>
           </TouchableOpacity>
         </Animated.View>
       </ScrollView>
@@ -463,7 +465,7 @@ export default function ActiveWorkoutScreen() {
               <TouchableOpacity onPress={closePicker} style={styles.dragHandleWrapper}>
                 <View style={styles.dragHandle} />
               </TouchableOpacity>
-              <Text style={styles.pickerTitle}>Add Exercise</Text>
+              <Text style={styles.pickerTitle}>{t('Add Exercise')}</Text>
 
               <TouchableOpacity
                 style={styles.createOwnButton}
@@ -472,12 +474,12 @@ export default function ActiveWorkoutScreen() {
                   setTimeout(() => router.push('/workouts/create-exercise'), 350);
                 }}
               >
-                <Text style={styles.createOwnButtonText}>+ Create your own exercise</Text>
+                <Text style={styles.createOwnButtonText}>{t('+ Create your own exercise')}</Text>
               </TouchableOpacity>
 
               <TextInput
                 style={styles.searchInput}
-                placeholder="Search exercises..."
+                placeholder={t('Search exercises...')}
                 placeholderTextColor="#4B5563"
                 value={search}
                 onChangeText={setSearch}
@@ -496,7 +498,7 @@ export default function ActiveWorkoutScreen() {
                     onPress={() => setSelectedGroup(group)}
                   >
                     <Text style={[styles.groupPillText, selectedGroup === group && styles.groupPillTextActive]}>
-                      {group}
+                      {t(group)}
                     </Text>
                   </TouchableOpacity>
                 ))}
@@ -511,7 +513,7 @@ export default function ActiveWorkoutScreen() {
                   >
                     <View style={styles.exerciseRowLeft}>
                       <Text style={styles.exerciseRowName}>{item.name}</Text>
-                      <Text style={styles.exerciseRowMeta}>{item.muscle_group} · {item.category}</Text>
+                      <Text style={styles.exerciseRowMeta}>{t(item.muscle_group)} · {t(item.category)}</Text>
                     </View>
                     <View style={styles.exerciseRowPlusBadge}>
                       <Text style={styles.exerciseRowPlus}>+</Text>
@@ -532,7 +534,7 @@ export default function ActiveWorkoutScreen() {
             <TouchableOpacity onPress={closeTimer} style={styles.dragHandleWrapper}>
               <View style={styles.dragHandle} />
             </TouchableOpacity>
-            <Text style={styles.timerTitle}>Rest Timer</Text>
+            <Text style={styles.timerTitle}>{t('Rest Timer')}</Text>
             <Text style={styles.timerDisplay}>{formatTime(timer)}</Text>
             <View style={styles.presetRow}>
               {[60, 90, 120, 180].map((sec) => (
@@ -548,7 +550,7 @@ export default function ActiveWorkoutScreen() {
             <View style={styles.customRow}>
               <TextInput
                 style={styles.customInput}
-                placeholder="Custom seconds..."
+                placeholder={t('Custom seconds...')}
                 placeholderTextColor="#4B5563"
                 keyboardType="numeric"
                 value={customTime}
@@ -558,11 +560,11 @@ export default function ActiveWorkoutScreen() {
                 style={styles.customButton}
                 onPress={() => { if (customTime) { startTimer(parseInt(customTime)); setCustomTime(''); } }}
               >
-                <Text style={styles.customButtonText}>Start</Text>
+                <Text style={styles.customButtonText}>{t('Start')}</Text>
               </TouchableOpacity>
             </View>
             <TouchableOpacity style={styles.skipButton} onPress={skipTimer}>
-              <Text style={styles.skipText}>Skip rest</Text>
+              <Text style={styles.skipText}>{t('Skip rest')}</Text>
             </TouchableOpacity>
           </Animated.View>
         </Modal>

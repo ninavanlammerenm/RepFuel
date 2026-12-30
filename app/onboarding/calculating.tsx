@@ -1,8 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 export default function CalculatingScreen() {
+  useLanguage();
   const router = useRouter();
   const spinAnim = useRef(new Animated.Value(0)).current;
 
@@ -30,8 +32,8 @@ export default function CalculatingScreen() {
   return (
     <View style={styles.container}>
 
-      <Text style={styles.title}>Calculating your{'\n'}daily targets..</Text>
-      <Text style={styles.subtitle}>Based on your data we&apos;re{'\n'}creating your plan</Text>
+      <Text style={styles.title}>{t('Calculating your')}{'\n'}{t('daily targets..')}</Text>
+      <Text style={styles.subtitle}>{t('Based on your data we\'re')}{'\n'}{t('creating your plan')}</Text>
 
       <Animated.View style={[styles.spinner, { transform: [{ rotate: spin }] }]} />
 

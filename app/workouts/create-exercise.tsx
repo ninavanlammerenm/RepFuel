@@ -10,6 +10,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 const CATEGORY_OPTIONS = [
   'Chest', 'Back', 'Legs', 'Shoulders', 'Biceps', 'Triceps', 'Core', 'Cardio'
@@ -20,6 +21,7 @@ const EQUIPMENT_OPTIONS = [
 ];
 
 export default function CreateExerciseScreen() {
+  useLanguage();
   const router = useRouter();
   const { from } = useLocalSearchParams();
   const [name, setName] = useState('');
@@ -29,7 +31,7 @@ export default function CreateExerciseScreen() {
 
   const save = async () => {
     if (!name.trim()) {
-      Alert.alert('Fill in a name first!');
+      Alert.alert(t('Fill in a name first!'));
       return;
     }
 
@@ -39,7 +41,7 @@ export default function CreateExerciseScreen() {
       const { data: { user }, error: userError } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        Alert.alert('Error', 'Not logged in');
+        Alert.alert(t('Error'), t('Not logged in'));
         setSaving(false);
         return;
       }
@@ -54,7 +56,7 @@ export default function CreateExerciseScreen() {
         });
 
       if (error) {
-        Alert.alert('Error', error.message);
+        Alert.alert(t('Error'), error.message);
         setSaving(false);
         return;
       }
@@ -70,7 +72,7 @@ export default function CreateExerciseScreen() {
       }
 
     } catch (e) {
-      Alert.alert('Something went wrong');
+      Alert.alert(t('Something went wrong'));
       setSaving(false);
     }
   };
@@ -80,21 +82,21 @@ export default function CreateExerciseScreen() {
 
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Text style={styles.cancelText}>Cancel</Text>
+          <Text style={styles.cancelText}>{t('Cancel')}</Text>
         </TouchableOpacity>
-        <Text style={styles.title}>New Exercise</Text>
+        <Text style={styles.title}>{t('New Exercise')}</Text>
         <TouchableOpacity onPress={save}>
           <Text style={[styles.saveText, !name.trim() && styles.saveTextDisabled]}>
-            {saving ? 'Saving...' : 'Save'}
+            {saving ? t('Saving...') : t('Save')}
           </Text>
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.sectionLabel}>NAME</Text>
+      <Text style={styles.sectionLabel}>{t('NAME')}</Text>
       <View style={styles.formCard}>
         <TextInput
           style={styles.nameInput}
-          placeholder="e.g. Bulgarian Split Squat"
+          placeholder={t('e.g. Bulgarian Split Squat')}
           placeholderTextColor="#4B5563"
           value={name}
           onChangeText={setName}
@@ -102,7 +104,7 @@ export default function CreateExerciseScreen() {
         />
       </View>
 
-      <Text style={styles.sectionLabel}>MUSCLE GROUP</Text>
+      <Text style={styles.sectionLabel}>{t('MUSCLE GROUP')}</Text>
       <View style={styles.pillsCard}>
         {CATEGORY_OPTIONS.map((cat) => (
           <TouchableOpacity
@@ -111,13 +113,13 @@ export default function CreateExerciseScreen() {
             onPress={() => setCategory(category === cat ? '' : cat)}
           >
             <Text style={[styles.pillText, category === cat && styles.pillTextActive]}>
-              {cat}
+              {t(cat)}
             </Text>
           </TouchableOpacity>
         ))}
       </View>
 
-      <Text style={styles.sectionLabel}>EQUIPMENT</Text>
+      <Text style={styles.sectionLabel}>{t('EQUIPMENT')}</Text>
       <View style={styles.pillsCard}>
         {EQUIPMENT_OPTIONS.map((eq) => (
           <TouchableOpacity
@@ -126,17 +128,15 @@ export default function CreateExerciseScreen() {
             onPress={() => setEquipment(equipment === eq ? '' : eq)}
           >
             <Text style={[styles.pillText, equipment === eq && styles.pillTextActive]}>
-              {eq}
+              {t(eq)}
             </Text>
           </TouchableOpacity>
         ))}
       </View>
 
       <View style={styles.tipCard}>
-        <Text style={styles.tipTitle}>💡 Tip</Text>
-        <Text style={styles.tipText}>
-          Custom exercises are only visible to you. They will appear in your personal library under the muscle group you choose.
-        </Text>
+        <Text style={styles.tipTitle}>{t('💡 Tip')}</Text>
+        <Text style={styles.tipText}>{t('Custom exercises are only visible to you. They will appear in your personal library under the muscle group you choose.')}</Text>
       </View>
 
     </ScrollView>

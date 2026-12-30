@@ -14,6 +14,7 @@ import {
     UIManager,
     View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -28,6 +29,7 @@ type Exercise = {
 };
 
 export default function WorkoutDetailScreen() {
+  useLanguage();
   const router = useRouter();
   const { id, name: workoutName } = useLocalSearchParams();
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -114,7 +116,7 @@ export default function WorkoutDetailScreen() {
 
     setExercises(editedExercises);
     setEditMode(false);
-    Alert.alert('Saved!', 'Your workout has been updated.');
+    Alert.alert(t('Saved!'), t('Your workout has been updated.'));
   };
 
   const cancelEdit = () => {
@@ -129,20 +131,20 @@ export default function WorkoutDetailScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Text style={styles.backText}>← Back</Text>
+          <Text style={styles.backText}>{t('← Back')}</Text>
         </TouchableOpacity>
         {editMode ? (
           <View style={styles.headerButtons}>
             <TouchableOpacity onPress={cancelEdit}>
-              <Text style={styles.cancelText}>Cancel</Text>
+              <Text style={styles.cancelText}>{t('Cancel')}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.saveButton} onPress={saveChanges}>
-              <Text style={styles.saveButtonText}>Save</Text>
+              <Text style={styles.saveButtonText}>{t('Save')}</Text>
             </TouchableOpacity>
           </View>
         ) : (
           <TouchableOpacity style={styles.editButton} onPress={() => setEditMode(true)}>
-            <Text style={styles.editButtonText}>Edit</Text>
+            <Text style={styles.editButtonText}>{t('Edit')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -156,12 +158,12 @@ export default function WorkoutDetailScreen() {
           placeholderTextColor="#4B5563"
         />
       ) : (
-        <Text style={styles.title}>{workoutName || 'Workout'}</Text>
+        <Text style={styles.title}>{workoutName || t('Workout')}</Text>
       )}
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {loading ? (
-          <Text style={styles.loadingText}>Loading...</Text>
+          <Text style={styles.loadingText}>{t('Loading...')}</Text>
         ) : editMode ? (
           <>
             {editedExercises.map((exercise, index) => (
@@ -174,7 +176,7 @@ export default function WorkoutDetailScreen() {
                     style={styles.exerciseNameInput}
                     value={exercise.name}
                     onChangeText={(value) => updateExercise(exercise.id, 'name', value)}
-                    placeholder="Exercise name"
+                    placeholder={t('Exercise name')}
                     placeholderTextColor="#4B5563"
                   />
                   <TouchableOpacity onPress={() => removeExercise(exercise.id)}>
@@ -183,7 +185,7 @@ export default function WorkoutDetailScreen() {
                 </View>
                 <View style={styles.row}>
                   <View style={styles.statInput}>
-                    <Text style={styles.inputLabel}>Sets</Text>
+                    <Text style={styles.inputLabel}>{t('Sets')}</Text>
                     <TextInput
                       style={styles.input}
                       value={String(exercise.sets)}
@@ -193,7 +195,7 @@ export default function WorkoutDetailScreen() {
                     />
                   </View>
                   <View style={styles.statInput}>
-                    <Text style={styles.inputLabel}>Reps</Text>
+                    <Text style={styles.inputLabel}>{t('Reps')}</Text>
                     <TextInput
                       style={styles.input}
                       value={String(exercise.reps)}
@@ -203,7 +205,7 @@ export default function WorkoutDetailScreen() {
                     />
                   </View>
                   <View style={styles.statInput}>
-                    <Text style={styles.inputLabel}>Weight (kg)</Text>
+                    <Text style={styles.inputLabel}>{t('Weight (kg)')}</Text>
                     <TextInput
                       style={styles.input}
                       value={String(exercise.weight)}
@@ -217,11 +219,11 @@ export default function WorkoutDetailScreen() {
             ))}
 
             <TouchableOpacity style={styles.addButton} onPress={addExercise}>
-              <Text style={styles.addButtonText}>+ Add exercise</Text>
+              <Text style={styles.addButtonText}>{t('+ Add exercise')}</Text>
             </TouchableOpacity>
           </>
         ) : exercises.length === 0 ? (
-          <Text style={styles.emptyText}>No exercises found.</Text>
+          <Text style={styles.emptyText}>{t('No exercises found.')}</Text>
         ) : (
           exercises.map((exercise, index) => (
             <View key={exercise.id} style={styles.exerciseCard}>
@@ -234,15 +236,15 @@ export default function WorkoutDetailScreen() {
               <View style={styles.statsRow}>
                 <View style={styles.statBadge}>
                   <Text style={styles.statValue}>{exercise.sets}</Text>
-                  <Text style={styles.statLabel}>Sets</Text>
+                  <Text style={styles.statLabel}>{t('Sets')}</Text>
                 </View>
                 <View style={styles.statBadge}>
                   <Text style={styles.statValue}>{exercise.reps}</Text>
-                  <Text style={styles.statLabel}>Reps</Text>
+                  <Text style={styles.statLabel}>{t('Reps')}</Text>
                 </View>
                 <View style={styles.statBadge}>
                   <Text style={styles.statValue}>{exercise.weight} kg</Text>
-                  <Text style={styles.statLabel}>Weight</Text>
+                  <Text style={styles.statLabel}>{t('Weight')}</Text>
                 </View>
               </View>
             </View>

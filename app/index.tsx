@@ -2,8 +2,11 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
+import { t, useLanguage } from '../lib/i18n';
+import { LanguagePicker } from '../components/language-picker';
 
 export default function StartScreen() {
+  useLanguage();
   const router = useRouter();
 
   // Al ingelogd? Dan direct door naar de app.
@@ -17,21 +20,25 @@ export default function StartScreen() {
     <View style={styles.container}>
 
       <Text style={styles.logo}>RepFuel</Text>
-      <Text style={styles.tagline}>Train. Eat. Progress.</Text>
+      <Text style={styles.tagline}>{t('Train. Eat. Progress.')}</Text>
 
       <TouchableOpacity
         style={styles.buttonLogin}
         onPress={() => router.push('/login')}
       >
-        <Text style={styles.buttonText}>Log in</Text>
+        <Text style={styles.buttonText}>{t('Log in')}</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.buttonRegister}
         onPress={() => router.push('/register')}
       >
-        <Text style={styles.buttonText}>Create account</Text>
+        <Text style={styles.buttonText}>{t('Create account')}</Text>
       </TouchableOpacity>
+
+      <View style={styles.language}>
+        <LanguagePicker />
+      </View>
 
     </View>
   );
@@ -43,6 +50,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#111827',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  language: {
+    marginTop: 40,
   },
   logo: {
     fontSize: 48,

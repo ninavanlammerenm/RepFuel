@@ -5,6 +5,7 @@ import { localDate } from '../../lib/date';
 import { weekStreak } from '../../lib/streak';
 import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
+import { locale, t, useLanguage } from '../../lib/i18n';
 
 function ProgressBar({ current, target, color }: { current: number; target: number; color: string }) {
   const percentage = Math.min((current / target) * 100, 100);
@@ -33,6 +34,7 @@ function MacroCard({ emoji, label, current, target, color }: {
 }
 
 export default function HomeScreen() {
+  useLanguage();
   const router = useRouter();
   const { profile } = useProfile();
   const [eaten, setEaten] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
@@ -82,12 +84,12 @@ export default function HomeScreen() {
 
   const greeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning 🌤️';
-    if (hour < 18) return 'Good afternoon ☀️';
-    return 'Good evening 🌙';
+    if (hour < 12) return t('Good morning 🌤️');
+    if (hour < 18) return t('Good afternoon ☀️');
+    return t('Good evening 🌙');
   };
 
-  const today = new Date().toLocaleDateString('en-US', {
+  const today = new Date().toLocaleDateString(locale(), {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
@@ -107,47 +109,47 @@ export default function HomeScreen() {
 
         <View style={styles.calorieCard}>
           <View style={styles.calorieRow}>
-            <Text style={styles.calorieLabel}>🔥 Calories</Text>
+            <Text style={styles.calorieLabel}>{t('🔥 Calories')}</Text>
             <Text style={styles.calorieValue}>
               {eaten.calories}
               <Text style={styles.calorieTarget}> / {TARGET_CALORIES} kcal</Text>
             </Text>
           </View>
           <ProgressBar current={eaten.calories} target={TARGET_CALORIES} color="#22C55E" />
-          <Text style={styles.calorieRemaining}>{TARGET_CALORIES - eaten.calories} kcal remaining</Text>
+          <Text style={styles.calorieRemaining}>{TARGET_CALORIES - eaten.calories}{' '}{t('kcal remaining')}</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>Macros</Text>
+        <Text style={styles.sectionTitle}>{t('Macros')}</Text>
 
         <View style={styles.macroRow}>
-          <MacroCard emoji="🥩" label="Protein" current={eaten.protein} target={TARGET_PROTEIN} color="#22C55E" />
-          <MacroCard emoji="🍚" label="Carbs" current={eaten.carbs} target={TARGET_CARBS} color="#3B82F6" />
-          <MacroCard emoji="🥑" label="Fat" current={eaten.fat} target={TARGET_FAT} color="#F59E0B" />
+          <MacroCard emoji="🥩" label={t('Protein')} current={eaten.protein} target={TARGET_PROTEIN} color="#22C55E" />
+          <MacroCard emoji="🍚" label={t('Carbs')} current={eaten.carbs} target={TARGET_CARBS} color="#3B82F6" />
+          <MacroCard emoji="🥑" label={t('Fat')} current={eaten.fat} target={TARGET_FAT} color="#F59E0B" />
         </View>
 
-        <Text style={styles.sectionTitle}>Today&apos;s workout</Text>
+        <Text style={styles.sectionTitle}>{t('Today\'s workout')}</Text>
 
         <TouchableOpacity style={styles.workoutCard} onPress={() => router.push('/(tabs)/workouts')}>
-          <Text style={styles.workoutTitle}>No workout planned</Text>
-          <Text style={styles.workoutSubtitle}>Tap to add a workout →</Text>
+          <Text style={styles.workoutTitle}>{t('No workout planned')}</Text>
+          <Text style={styles.workoutSubtitle}>{t('Tap to add a workout →')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.sectionTitle}>Your progress</Text>
+        <Text style={styles.sectionTitle}>{t('Your progress')}</Text>
 
         <View style={styles.progressCard}>
           <View style={styles.progressRow}>
-            <Text style={styles.progressLabel}>Current weight</Text>
+            <Text style={styles.progressLabel}>{t('Current weight')}</Text>
             <Text style={styles.progressValue}>{profile?.weight ? `${profile.weight} kg` : '-'}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.progressRow}>
-            <Text style={styles.progressLabel}>Workouts this week</Text>
+            <Text style={styles.progressLabel}>{t('Workouts this week')}</Text>
             <Text style={styles.progressValue}>{workoutsThisWeek}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.progressRow}>
-            <Text style={styles.progressLabel}>Streak</Text>
-            <Text style={styles.progressValue}>🔥 {streak} {streak === 1 ? 'week' : 'weeks'}</Text>
+            <Text style={styles.progressLabel}>{t('Streak')}</Text>
+            <Text style={styles.progressValue}>🔥 {streak} {streak === 1 ? t('week') : t('weeks')}</Text>
           </View>
         </View>
 

@@ -2,12 +2,14 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
+import { t, useLanguage } from '../../lib/i18n';
 
 const days = Array.from({ length: 31 }, (_, i) => i + 1);
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const years = Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i);
 
 export default function AgeScreen() {
+  useLanguage();
   const router = useRouter();
   const { setData } = useOnboarding();
   const [day, setDay] = useState<number | null>(null);
@@ -25,16 +27,16 @@ export default function AgeScreen() {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backText}>← Back</Text>
+        <Text style={styles.backText}>{t('← Back')}</Text>
       </TouchableOpacity>
 
       <View style={styles.content}>
-        <Text style={styles.title}>When were{'\n'}you born?</Text>
-        <Text style={styles.subtitle}>We use this to calculate your calories and daily targets.</Text>
+        <Text style={styles.title}>{t('When were')}{'\n'}{t('you born?')}</Text>
+        <Text style={styles.subtitle}>{t('We use this to calculate your calories and daily targets.')}</Text>
 
         <View style={styles.pickerRow}>
           <View style={styles.pickerColumn}>
-            <Text style={styles.pickerLabel}>Day</Text>
+            <Text style={styles.pickerLabel}>{t('Day')}</Text>
             <ScrollView style={styles.picker} showsVerticalScrollIndicator={false}>
               {days.map((d) => (
                 <TouchableOpacity
@@ -49,7 +51,7 @@ export default function AgeScreen() {
           </View>
 
           <View style={styles.pickerColumn}>
-            <Text style={styles.pickerLabel}>Month</Text>
+            <Text style={styles.pickerLabel}>{t('Month')}</Text>
             <ScrollView style={styles.picker} showsVerticalScrollIndicator={false}>
               {months.map((m) => (
                 <TouchableOpacity
@@ -57,14 +59,14 @@ export default function AgeScreen() {
                   style={[styles.pickerItem, month === m && styles.pickerItemSelected]}
                   onPress={() => setMonth(m)}
                 >
-                  <Text style={[styles.pickerText, month === m && styles.pickerTextSelected]}>{m}</Text>
+                  <Text style={[styles.pickerText, month === m && styles.pickerTextSelected]}>{t(m)}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
           </View>
 
           <View style={styles.pickerColumn}>
-            <Text style={styles.pickerLabel}>Year</Text>
+            <Text style={styles.pickerLabel}>{t('Year')}</Text>
             <ScrollView style={styles.picker} showsVerticalScrollIndicator={false}>
               {years.map((y) => (
                 <TouchableOpacity
@@ -85,10 +87,10 @@ export default function AgeScreen() {
           style={[styles.continueButton, !isComplete && styles.buttonDisabled]}
           onPress={handleContinue}
         >
-          <Text style={styles.continueText}>CONTINUE</Text>
+          <Text style={styles.continueText}>{t('CONTINUE')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.footer}>Your data is private and only used to personalize your experience</Text>
+        <Text style={styles.footer}>{t('Your data is private and only used to personalize your experience')}</Text>
       </View>
     </View>
   );

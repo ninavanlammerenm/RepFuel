@@ -1,17 +1,17 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 export default function WelcomeScreen() {
+  useLanguage();
   const router = useRouter();
 
   return (
     <View style={styles.container}>
 
       <View style={styles.center}>
-        <Text style={styles.title}>Welcome to{'\n'}RepFuel</Text>
-        <Text style={styles.subtitle}>
-          Let&apos;s set up your profile so we{'\n'}can calculate your goals.
-        </Text>
+        <Text style={styles.title}>{t('Welcome to')}{'\n'}RepFuel</Text>
+        <Text style={styles.subtitle}>{t('Let\'s set up your profile so we')}{'\n'}{t('can calculate your goals.')}</Text>
       </View>
 
       <View style={styles.bottom}>
@@ -19,12 +19,10 @@ export default function WelcomeScreen() {
           style={styles.button}
           onPress={() => router.push('/onboarding/gender')}
         >
-          <Text style={styles.buttonText}>LET&apos;S GET STARTED →</Text>
+          <Text style={styles.buttonText}>{t('LET\'S GET STARTED →')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.footer}>
-          Your data is private and only used to personalize your experience
-        </Text>
+        <Text style={styles.footer}>{t('Your data is private and only used to personalize your experience')}</Text>
       </View>
 
     </View>

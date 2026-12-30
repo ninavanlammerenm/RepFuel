@@ -15,10 +15,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 const MEAL_OPTIONS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 export default function FoodDetailScreen() {
+  useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
 
@@ -60,7 +62,7 @@ export default function FoodDetailScreen() {
 
   const save = async () => {
     if (isManual && !manualName.trim()) {
-      Alert.alert('Fill in a food name first!');
+      Alert.alert(t('Fill in a food name first!'));
       return;
     }
 
@@ -82,7 +84,7 @@ export default function FoodDetailScreen() {
         fat: toNumber(manualFat),
         added_by: user.id,
       });
-      if (foodError) Alert.alert('Saved to your diary, but not to your product list.');
+      if (foodError) Alert.alert(t('Saved to your diary, but not to your product list.'));
     }
 
     // Sla altijd op in nutrition_logs (dagboek)
@@ -98,7 +100,7 @@ export default function FoodDetailScreen() {
     });
 
     if (error) {
-      Alert.alert('Something went wrong, try again.');
+      Alert.alert(t('Something went wrong, try again.'));
       setSaving(false);
       return;
     }
@@ -121,14 +123,14 @@ export default function FoodDetailScreen() {
 
         {isManual ? (
           <View style={styles.manualContainer}>
-            <Text style={styles.manualTitle}>Add manually</Text>
-            <Text style={styles.manualSubtitle}>Fill in values per 100g</Text>
+            <Text style={styles.manualTitle}>{t('Add manually')}</Text>
+            <Text style={styles.manualSubtitle}>{t('Fill in values per 100g')}</Text>
 
             <View style={styles.inputCard}>
-              <Text style={styles.inputLabel}>Food name</Text>
+              <Text style={styles.inputLabel}>{t('Food name')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="e.g. Chicken breast"
+                placeholder={t('e.g. Chicken breast')}
                 placeholderTextColor="#4B5563"
                 value={manualName}
                 onChangeText={setManualName}
@@ -136,10 +138,10 @@ export default function FoodDetailScreen() {
             </View>
 
             <View style={styles.inputCard}>
-              <Text style={styles.inputLabel}>Calories per 100g (kcal)</Text>
+              <Text style={styles.inputLabel}>{t('Calories per 100g (kcal)')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="0"
+                placeholder={t('0')}
                 placeholderTextColor="#4B5563"
                 keyboardType="numeric"
                 value={manualCalories}
@@ -149,25 +151,25 @@ export default function FoodDetailScreen() {
 
             <View style={styles.macroRow}>
               <View style={[styles.inputCard, { flex: 1 }]}>
-                <Text style={styles.inputLabel}>Protein (g)</Text>
-                <TextInput style={styles.input} placeholder="0" placeholderTextColor="#4B5563" keyboardType="numeric" value={manualProtein} onChangeText={setManualProtein} />
+                <Text style={styles.inputLabel}>{t('Protein (g)')}</Text>
+                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor="#4B5563" keyboardType="numeric" value={manualProtein} onChangeText={setManualProtein} />
               </View>
               <View style={[styles.inputCard, { flex: 1 }]}>
-                <Text style={styles.inputLabel}>Carbs (g)</Text>
-                <TextInput style={styles.input} placeholder="0" placeholderTextColor="#4B5563" keyboardType="numeric" value={manualCarbs} onChangeText={setManualCarbs} />
+                <Text style={styles.inputLabel}>{t('Carbs (g)')}</Text>
+                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor="#4B5563" keyboardType="numeric" value={manualCarbs} onChangeText={setManualCarbs} />
               </View>
               <View style={[styles.inputCard, { flex: 1 }]}>
-                <Text style={styles.inputLabel}>Fat (g)</Text>
-                <TextInput style={styles.input} placeholder="0" placeholderTextColor="#4B5563" keyboardType="numeric" value={manualFat} onChangeText={setManualFat} />
+                <Text style={styles.inputLabel}>{t('Fat (g)')}</Text>
+                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor="#4B5563" keyboardType="numeric" value={manualFat} onChangeText={setManualFat} />
               </View>
             </View>
 
             {/* Hoeveelheid */}
             <View style={styles.inputCard}>
-              <Text style={styles.inputLabel}>Amount (gram)</Text>
+              <Text style={styles.inputLabel}>{t('Amount (gram)')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="100"
+                placeholder={t('100')}
                 placeholderTextColor="#4B5563"
                 keyboardType="numeric"
                 value={amount}
@@ -180,22 +182,22 @@ export default function FoodDetailScreen() {
               <View style={styles.macrosCard}>
                 <View style={styles.macroItem}>
                   <Text style={[styles.macroNumber, { color: '#22C55E' }]}>{manualCalcCalories}</Text>
-                  <Text style={styles.macroLabel}>Calories</Text>
+                  <Text style={styles.macroLabel}>{t('Calories')}</Text>
                 </View>
                 <View style={styles.macroDivider} />
                 <View style={styles.macroItem}>
                   <Text style={[styles.macroNumber, { color: '#A78BFA' }]}>{manualCalcCarbs}</Text>
-                  <Text style={styles.macroLabel}>Carbs (g)</Text>
+                  <Text style={styles.macroLabel}>{t('Carbs (g)')}</Text>
                 </View>
                 <View style={styles.macroDivider} />
                 <View style={styles.macroItem}>
                   <Text style={[styles.macroNumber, { color: '#34D399' }]}>{manualCalcProtein}</Text>
-                  <Text style={styles.macroLabel}>Protein (g)</Text>
+                  <Text style={styles.macroLabel}>{t('Protein (g)')}</Text>
                 </View>
                 <View style={styles.macroDivider} />
                 <View style={styles.macroItem}>
                   <Text style={[styles.macroNumber, { color: '#FBBF24' }]}>{manualCalcFat}</Text>
-                  <Text style={styles.macroLabel}>Fat (g)</Text>
+                  <Text style={styles.macroLabel}>{t('Fat (g)')}</Text>
                 </View>
               </View>
             ) : null}
@@ -223,22 +225,22 @@ export default function FoodDetailScreen() {
             <View style={styles.macrosCard}>
               <View style={styles.macroItem}>
                 <Text style={[styles.macroNumber, { color: '#22C55E' }]}>{calcCalories}</Text>
-                <Text style={styles.macroLabel}>Calories</Text>
+                <Text style={styles.macroLabel}>{t('Calories')}</Text>
               </View>
               <View style={styles.macroDivider} />
               <View style={styles.macroItem}>
                 <Text style={[styles.macroNumber, { color: '#A78BFA' }]}>{calcCarbs}</Text>
-                <Text style={styles.macroLabel}>Carbs (g)</Text>
+                <Text style={styles.macroLabel}>{t('Carbs (g)')}</Text>
               </View>
               <View style={styles.macroDivider} />
               <View style={styles.macroItem}>
                 <Text style={[styles.macroNumber, { color: '#34D399' }]}>{calcProtein}</Text>
-                <Text style={styles.macroLabel}>Protein (g)</Text>
+                <Text style={styles.macroLabel}>{t('Protein (g)')}</Text>
               </View>
               <View style={styles.macroDivider} />
               <View style={styles.macroItem}>
                 <Text style={[styles.macroNumber, { color: '#FBBF24' }]}>{calcFat}</Text>
-                <Text style={styles.macroLabel}>Fat (g)</Text>
+                <Text style={styles.macroLabel}>{t('Fat (g)')}</Text>
               </View>
             </View>
 
@@ -262,7 +264,7 @@ export default function FoodDetailScreen() {
           style={styles.mealSelector}
           onPress={() => setShowMealPicker(!showMealPicker)}
         >
-          <Text style={styles.mealSelectorText}>{selectedMeal}</Text>
+          <Text style={styles.mealSelectorText}>{t(selectedMeal)}</Text>
           <Text style={styles.dropdownArrow}>▼</Text>
         </TouchableOpacity>
 
@@ -274,7 +276,7 @@ export default function FoodDetailScreen() {
                 style={styles.mealOption}
                 onPress={() => { setSelectedMeal(meal); setShowMealPicker(false); }}
               >
-                <Text style={styles.mealOptionText}>{meal}</Text>
+                <Text style={styles.mealOptionText}>{t(meal)}</Text>
                 {selectedMeal === meal && <Text style={styles.mealCheck}>✓</Text>}
               </TouchableOpacity>
             ))}
@@ -287,7 +289,7 @@ export default function FoodDetailScreen() {
       {/* Toevoegen knop */}
       <View style={styles.bottomBar}>
         <TouchableOpacity style={styles.addButton} onPress={save} disabled={saving}>
-          <Text style={styles.addButtonText}>{saving ? 'Saving...' : 'Add to diary'}</Text>
+          <Text style={styles.addButtonText}>{saving ? t('Saving...') : t('Add to diary')}</Text>
         </TouchableOpacity>
       </View>
 

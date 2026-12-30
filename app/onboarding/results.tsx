@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
 import { supabase } from '../../lib/supabase';
+import { t, useLanguage } from '../../lib/i18n';
 
 const activityFactors: Record<string, number> = {
   sedentary: 1.2,
@@ -55,6 +56,7 @@ function calculateTargets(data: any) {
 }
 
 export default function ResultsScreen() {
+  useLanguage();
   const router = useRouter();
   const { data } = useOnboarding();
   const [loading, setLoading] = useState(false);
@@ -72,7 +74,7 @@ export default function ResultsScreen() {
     const userId = userData?.user?.id;
 
     if (!userId) {
-      Alert.alert('Fout', 'Niet ingelogd');
+      Alert.alert(t('Error'), t('Not logged in'));
       setLoading(false);
       return;
     }
@@ -96,7 +98,7 @@ export default function ResultsScreen() {
     setLoading(false);
 
     if (error) {
-      Alert.alert('Fout', error.message);
+      Alert.alert(t('Error'), error.message);
     } else {
       router.replace('/(tabs)');
     }
@@ -105,34 +107,34 @@ export default function ResultsScreen() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Your daily{'\n'}targets</Text>
-        <Text style={styles.subtitle}>Based on your data, here&apos;s what you should aim for every day:</Text>
+        <Text style={styles.title}>{t('Your daily')}{'\n'}{t('targets')}</Text>
+        <Text style={styles.subtitle}>{t('Based on your data, here\'s what you should aim for every day:')}</Text>
 
         {data.bodyFat && toNumber(data.bodyFat) > 0 && (
-          <Text style={styles.methodNote}>✓ Calculated using Katch-McArdle (body fat %)</Text>
+          <Text style={styles.methodNote}>{t('✓ Calculated using Katch-McArdle (body fat %)')}</Text>
         )}
 
         <View style={styles.card}>
-          <Text style={styles.cardLabel}>Calories</Text>
+          <Text style={styles.cardLabel}>{t('Calories')}</Text>
           <Text style={styles.cardValue}>{targets.calories} kcal</Text>
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardLabel}>Protein</Text>
+          <Text style={styles.cardLabel}>{t('Protein')}</Text>
           <Text style={styles.cardValue}>{targets.protein} g</Text>
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardLabel}>Carbs</Text>
+          <Text style={styles.cardLabel}>{t('Carbs')}</Text>
           <Text style={styles.cardValue}>{targets.carbs} g</Text>
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardLabel}>Fat</Text>
+          <Text style={styles.cardLabel}>{t('Fat')}</Text>
           <Text style={styles.cardValue}>{targets.fat} g</Text>
         </View>
 
-        <Text style={styles.note}>You can always adjust this later in your profile.</Text>
+        <Text style={styles.note}>{t('You can always adjust this later in your profile.')}</Text>
       </ScrollView>
 
       <View style={styles.bottom}>
@@ -142,7 +144,7 @@ export default function ResultsScreen() {
           disabled={loading}
         >
           <Text style={styles.buttonText}>
-            {loading ? 'Saving...' : "LET'S GO →"}
+            {loading ? t('Saving...') : t('LET\'S GO →')}
           </Text>
         </TouchableOpacity>
       </View>

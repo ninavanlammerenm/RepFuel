@@ -2,8 +2,10 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Animated, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
+import { t, useLanguage } from '../lib/i18n';
 
 export default function LoginScreen() {
+  useLanguage();
   const router = useRouter();
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
@@ -28,7 +30,7 @@ export default function LoginScreen() {
 
   async function handleLogin() {
     if (!email || !password) {
-      Alert.alert('Vul alle velden in');
+      Alert.alert(t('Please fill in all fields'));
       return;
     }
 
@@ -37,7 +39,7 @@ export default function LoginScreen() {
     setLoading(false);
 
     if (error) {
-      Alert.alert('Fout', error.message);
+      Alert.alert(t('Error'), error.message);
     } else {
       router.replace('/(tabs)');
     }
@@ -46,16 +48,16 @@ export default function LoginScreen() {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backText}>← Back</Text>
+        <Text style={styles.backText}>{t('← Back')}</Text>
       </TouchableOpacity>
 
       <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }], width: '100%', alignItems: 'center' }}>
-        <Text style={styles.title}>Welcome back</Text>
-        <Text style={styles.subtitle}>Log in to your account</Text>
+        <Text style={styles.title}>{t('Welcome back')}</Text>
+        <Text style={styles.subtitle}>{t('Log in to your account')}</Text>
 
         <TextInput
           style={styles.input}
-          placeholder="Email address"
+          placeholder={t('Email address')}
           placeholderTextColor="#9CA3AF"
           keyboardType="email-address"
           value={email}
@@ -65,7 +67,7 @@ export default function LoginScreen() {
 
         <TextInput
           style={styles.input}
-          placeholder="Password"
+          placeholder={t('Password')}
           placeholderTextColor="#9CA3AF"
           secureTextEntry
           value={password}
@@ -73,7 +75,7 @@ export default function LoginScreen() {
         />
 
         <TouchableOpacity>
-          <Text style={styles.forgotPassword}>Forgot password?</Text>
+          <Text style={styles.forgotPassword}>{t('Forgot password?')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -82,7 +84,7 @@ export default function LoginScreen() {
           disabled={loading}
         >
           <Text style={styles.buttonText}>
-            {loading ? 'Loading...' : 'Log in'}
+            {loading ? t('Loading...') : t('Log in')}
           </Text>
         </TouchableOpacity>
       </Animated.View>

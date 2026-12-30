@@ -2,8 +2,10 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
+import { t, useLanguage } from '../../lib/i18n';
 
 export default function GenderScreen() {
+  useLanguage();
   const router = useRouter();
   const { setData } = useOnboarding();
   const [selected, setSelected] = useState<string | null>(null);
@@ -19,12 +21,12 @@ export default function GenderScreen() {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backText}>← Back</Text>
+        <Text style={styles.backText}>{t('← Back')}</Text>
       </TouchableOpacity>
 
       <View style={styles.content}>
-        <Text style={styles.title}>What&apos;s your{'\n'}gender?</Text>
-        <Text style={styles.subtitle}>We use this to calculate your calories and daily targets.</Text>
+        <Text style={styles.title}>{t('What\'s your')}{'\n'}{t('gender?')}</Text>
+        <Text style={styles.subtitle}>{t('We use this to calculate your calories and daily targets.')}</Text>
 
         {options.map((option) => (
           <TouchableOpacity
@@ -32,7 +34,7 @@ export default function GenderScreen() {
             style={[styles.optionButton, selected === option && styles.optionSelected]}
             onPress={() => setSelected(option)}
           >
-            <Text style={styles.optionText}>{option.toUpperCase()}</Text>
+            <Text style={styles.optionText}>{t(option).toUpperCase()}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -42,10 +44,10 @@ export default function GenderScreen() {
           style={[styles.continueButton, !selected && styles.buttonDisabled]}
           onPress={handleContinue}
         >
-          <Text style={styles.continueText}>CONTINUE</Text>
+          <Text style={styles.continueText}>{t('CONTINUE')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.footer}>Your data is private and only used to personalize your experience</Text>
+        <Text style={styles.footer}>{t('Your data is private and only used to personalize your experience')}</Text>
       </View>
     </View>
   );

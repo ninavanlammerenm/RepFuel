@@ -4,8 +4,11 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'rea
 import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
 import { useRecords } from '../../lib/useRecords';
+import { locale, t, useLanguage } from '../../lib/i18n';
+import { LanguagePicker } from '../../components/language-picker';
 
 export default function ProfileScreen() {
+  useLanguage();
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
   const { profile, email } = useProfile();
@@ -24,7 +27,7 @@ export default function ProfileScreen() {
     const { error } = await supabase.rpc('delete_own_account');
     if (error) {
       setDeleting(false);
-      Alert.alert('Could not delete account', error.message);
+      Alert.alert(t('Could not delete account'), error.message);
       return;
     }
     await logOut();
@@ -32,11 +35,11 @@ export default function ProfileScreen() {
 
   function confirmDelete() {
     Alert.alert(
-      'Delete account?',
-      'Your account and all your data will be permanently deleted. This cannot be undone.',
+      t('Delete account?'),
+      t('Your account and all your data will be permanently deleted. This cannot be undone.'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: deleteAccount },
+        { text: t('Cancel'), style: 'cancel' },
+        { text: t('Delete'), style: 'destructive', onPress: deleteAccount },
       ],
     );
   }
@@ -45,72 +48,72 @@ export default function ProfileScreen() {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
 
-        <Text style={styles.title}>Profile</Text>
+        <Text style={styles.title}>{t('Profile')}</Text>
 
         <View style={styles.avatarCard}>
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>{(profile?.name || 'R').charAt(0).toUpperCase()}</Text>
           </View>
           <View>
-            <Text style={styles.name}>{profile?.name || 'RepFuel User'}</Text>
+            <Text style={styles.name}>{profile?.name || t('RepFuel User')}</Text>
             <Text style={styles.email}>{email}</Text>
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Personal info</Text>
+        <Text style={styles.sectionTitle}>{t('Personal info')}</Text>
 
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Age</Text>
+            <Text style={styles.infoLabel}>{t('Age')}</Text>
             <Text style={styles.infoValue}>{show(birthYear ? new Date().getFullYear() - birthYear : null)}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Height</Text>
+            <Text style={styles.infoLabel}>{t('Height')}</Text>
             <Text style={styles.infoValue}>{show(profile?.height, ' cm')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Weight</Text>
+            <Text style={styles.infoLabel}>{t('Weight')}</Text>
             <Text style={styles.infoValue}>{show(profile?.weight, ' kg')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Goal</Text>
-            <Text style={styles.infoValue}>{show(profile?.goal)}</Text>
+            <Text style={styles.infoLabel}>{t('Goal')}</Text>
+            <Text style={styles.infoValue}>{profile?.goal ? t(profile.goal) : show(profile?.goal)}</Text>
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Daily targets</Text>
+        <Text style={styles.sectionTitle}>{t('Daily targets')}</Text>
 
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>🔥 Calories</Text>
+            <Text style={styles.infoLabel}>{t('🔥 Calories')}</Text>
             <Text style={styles.infoValue}>{show(profile?.daily_calories, ' kcal')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>🥩 Protein</Text>
+            <Text style={styles.infoLabel}>{t('🥩 Protein')}</Text>
             <Text style={styles.infoValue}>{show(profile?.daily_protein, ' g')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>🍚 Carbs</Text>
+            <Text style={styles.infoLabel}>{t('🍚 Carbs')}</Text>
             <Text style={styles.infoValue}>{show(profile?.daily_carbs, ' g')}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>🥑 Fat</Text>
+            <Text style={styles.infoLabel}>{t('🥑 Fat')}</Text>
             <Text style={styles.infoValue}>{show(profile?.daily_fat, ' g')}</Text>
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Personal records</Text>
+        <Text style={styles.sectionTitle}>{t('Personal records')}</Text>
 
         <View style={styles.infoCard}>
           {records.length === 0 && (
             <View style={styles.infoRow}>
-              <Text style={styles.infoValue}>Finish a workout with weights to see your records.</Text>
+              <Text style={styles.infoValue}>{t('Finish a workout with weights to see your records.')}</Text>
             </View>
           )}
           {records.map((record, index) => (
@@ -123,20 +126,23 @@ export default function ProfileScreen() {
                 <View>
                   <Text style={styles.infoLabel}>{record.name}</Text>
                   <Text style={styles.infoValue}>
-                    {new Date(record.date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {new Date(record.date).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })}
                   </Text>
                 </View>
-                <Text style={styles.infoValue}>{record.weight} kg × {record.reps}  <Text style={styles.arrow}>→</Text></Text>
+                <Text style={styles.infoValue}>{record.weight}{' '}{t('kg ×')}{' '}{record.reps}  <Text style={styles.arrow}>→</Text></Text>
               </TouchableOpacity>
             </View>
           ))}
         </View>
 
-        <Text style={styles.sectionTitle}>About</Text>
+        <Text style={styles.sectionTitle}>{t('Language')}</Text>
+        <LanguagePicker />
+
+        <Text style={styles.sectionTitle}>{t('About')}</Text>
 
         <View style={styles.infoCard}>
           <TouchableOpacity style={styles.infoRow} onPress={() => router.push('/privacy' as any)}>
-            <Text style={styles.infoLabel}>🔒 Privacy</Text>
+            <Text style={styles.infoLabel}>{t('🔒 Privacy')}</Text>
             <Text style={styles.arrow}>→</Text>
           </TouchableOpacity>
         </View>
@@ -145,11 +151,11 @@ export default function ProfileScreen() {
           style={styles.logoutButton}
           onPress={logOut}
         >
-          <Text style={styles.logoutText}>Log out</Text>
+          <Text style={styles.logoutText}>{t('Log out')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.deleteButton} onPress={confirmDelete} disabled={deleting}>
-          <Text style={styles.deleteText}>{deleting ? 'Deleting...' : 'Delete account'}</Text>
+          <Text style={styles.deleteText}>{deleting ? t('Deleting...') : t('Delete account')}</Text>
         </TouchableOpacity>
 
       </ScrollView>

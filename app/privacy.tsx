@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { t, useLanguage } from '../lib/i18n';
 
 const CONTACT = 'repfuel.help@gmail.com';
 
@@ -31,26 +32,27 @@ const SECTIONS = [
 ];
 
 export default function PrivacyScreen() {
+  useLanguage();
   const router = useRouter();
 
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={styles.back}>← Back</Text>
+        <Text style={styles.back}>{t('← Back')}</Text>
       </TouchableOpacity>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Privacy</Text>
-        <Text style={styles.date}>Last updated: 30 December 2026</Text>
+        <Text style={styles.title}>{t('Privacy')}</Text>
+        <Text style={styles.date}>{t('Last updated: 30 December 2026')}</Text>
 
         {SECTIONS.map((section) => (
           <View key={section.title} style={styles.card}>
-            <Text style={styles.heading}>{section.title}</Text>
-            <Text style={styles.text}>{section.text}</Text>
+            <Text style={styles.heading}>{t(section.title)}</Text>
+            <Text style={styles.text}>{t(section.text)}</Text>
           </View>
         ))}
 
         <TouchableOpacity style={styles.card} onPress={() => Linking.openURL(`mailto:${CONTACT}`)}>
-          <Text style={styles.heading}>Questions?</Text>
+          <Text style={styles.heading}>{t('Questions?')}</Text>
           <Text style={styles.link}>{CONTACT}</Text>
         </TouchableOpacity>
       </ScrollView>

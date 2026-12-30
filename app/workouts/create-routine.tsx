@@ -15,6 +15,7 @@ import {
   UIManager,
   View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -39,6 +40,7 @@ const MUSCLE_GROUPS = [
 ];
 
 export default function CreateRoutineScreen() {
+  useLanguage();
   const router = useRouter();
   const [routineName, setRoutineName] = useState('');
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -119,11 +121,11 @@ export default function CreateRoutineScreen() {
 
   const saveRoutine = async () => {
     if (!routineName.trim()) {
-      Alert.alert('Give your routine a name first!');
+      Alert.alert(t('Give your routine a name first!'));
       return;
     }
     if (exercises.length === 0) {
-      Alert.alert('Add at least one exercise!');
+      Alert.alert(t('Add at least one exercise!'));
       return;
     }
 
@@ -167,17 +169,17 @@ export default function CreateRoutineScreen() {
 
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Text style={styles.cancelText}>Cancel</Text>
+          <Text style={styles.cancelText}>{t('Cancel')}</Text>
         </TouchableOpacity>
-        <Text style={styles.title}>New Routine</Text>
+        <Text style={styles.title}>{t('New Routine')}</Text>
         <TouchableOpacity style={styles.saveButton} onPress={saveRoutine}>
-          <Text style={styles.saveText}>{saving ? 'Saving...' : 'Save'}</Text>
+          <Text style={styles.saveText}>{saving ? t('Saving...') : t('Save')}</Text>
         </TouchableOpacity>
       </View>
 
       <TextInput
         style={styles.routineNameInput}
-        placeholder="Routine name..."
+        placeholder={t('Routine name...')}
         placeholderTextColor="#4B5563"
         value={routineName}
         onChangeText={setRoutineName}
@@ -202,7 +204,7 @@ export default function CreateRoutineScreen() {
             </View>
 
             <View style={styles.setsRow}>
-              <Text style={styles.setsLabel}>SETS</Text>
+              <Text style={styles.setsLabel}>{t('SETS')}</Text>
               <TextInput
                 style={styles.setsInput}
                 value={exercise.sets}
@@ -215,7 +217,7 @@ export default function CreateRoutineScreen() {
         ))}
 
         <TouchableOpacity style={styles.addExerciseButton} onPress={openPicker}>
-          <Text style={styles.addExerciseText}>+ Add exercise</Text>
+          <Text style={styles.addExerciseText}>{t('+ Add exercise')}</Text>
         </TouchableOpacity>
       </ScrollView>
 
@@ -229,7 +231,7 @@ export default function CreateRoutineScreen() {
                 <View style={styles.dragHandle} />
               </TouchableOpacity>
 
-              <Text style={styles.pickerTitle}>Add Exercise</Text>
+              <Text style={styles.pickerTitle}>{t('Add Exercise')}</Text>
 
               <TouchableOpacity
                 style={styles.createOwnButton}
@@ -238,12 +240,12 @@ export default function CreateRoutineScreen() {
                   setTimeout(() => router.push('/workouts/create-exercise?from=routine'), 350);
                 }}
               >
-                <Text style={styles.createOwnButtonText}>+ Create your own exercise</Text>
+                <Text style={styles.createOwnButtonText}>{t('+ Create your own exercise')}</Text>
               </TouchableOpacity>
 
               <TextInput
                 style={styles.searchInput}
-                placeholder="Search exercises..."
+                placeholder={t('Search exercises...')}
                 placeholderTextColor="#4B5563"
                 value={search}
                 onChangeText={setSearch}
@@ -262,7 +264,7 @@ export default function CreateRoutineScreen() {
                     onPress={() => setSelectedGroup(group)}
                   >
                     <Text style={[styles.groupPillText, selectedGroup === group && styles.groupPillTextActive]}>
-                      {group}
+                      {t(group)}
                     </Text>
                   </TouchableOpacity>
                 ))}
@@ -277,7 +279,7 @@ export default function CreateRoutineScreen() {
                   >
                     <View style={styles.exerciseRowLeft}>
                       <Text style={styles.exerciseRowName}>{item.name}</Text>
-                      <Text style={styles.exerciseRowMeta}>{item.muscle_group} · {item.category}</Text>
+                      <Text style={styles.exerciseRowMeta}>{t(item.muscle_group)} · {t(item.category)}</Text>
                     </View>
                     <View style={styles.exerciseRowPlusBadge}>
                       <Text style={styles.exerciseRowPlus}>+</Text>

@@ -4,8 +4,10 @@ import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'reac
 import { supabase } from '../lib/supabase';
 
 import { useOnboarding } from '../lib/OnboardingContext';
+import { t, useLanguage } from '../lib/i18n';
 
 export default function RegisterScreen() {
+  useLanguage();
   const router = useRouter();
   const [name, setName] = useState('');
   const { setData } = useOnboarding();
@@ -16,11 +18,11 @@ export default function RegisterScreen() {
 
   async function handleRegister() {
     if (!name || !email || !password || !confirmPassword) {
-      Alert.alert('Vul alle velden in');
+      Alert.alert(t('Please fill in all fields'));
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert('Wachtwoorden komen niet overeen');
+      Alert.alert(t('Passwords do not match'));
       return;
     }
 
@@ -29,7 +31,7 @@ export default function RegisterScreen() {
     const { error: signUpError } = await supabase.auth.signUp({ email, password });
 
     if (signUpError) {
-      Alert.alert('Fout', signUpError.message);
+      Alert.alert(t('Error'), signUpError.message);
       setLoading(false);
       return;
     }
@@ -38,7 +40,7 @@ export default function RegisterScreen() {
     setLoading(false);
 
     if (signInError) {
-      Alert.alert('Fout', signInError.message);
+      Alert.alert(t('Error'), signInError.message);
     } else {
       setData({ name: name.trim() });
       router.push('/onboarding/welcome');
@@ -48,22 +50,22 @@ export default function RegisterScreen() {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backText}>← Back</Text>
+        <Text style={styles.backText}>{t('← Back')}</Text>
       </TouchableOpacity>
 
-      <Text style={styles.title}>Create account</Text>
-      <Text style={styles.subtitle}>Start your fitness journey</Text>
+      <Text style={styles.title}>{t('Create account')}</Text>
+      <Text style={styles.subtitle}>{t('Start your fitness journey')}</Text>
 
       <TextInput
         style={styles.input}
-        placeholder="Full name"
+        placeholder={t('Full name')}
         placeholderTextColor="#9CA3AF"
         value={name}
         onChangeText={setName}
       />
       <TextInput
         style={styles.input}
-        placeholder="Email address"
+        placeholder={t('Email address')}
         placeholderTextColor="#9CA3AF"
         keyboardType="email-address"
         value={email}
@@ -72,7 +74,7 @@ export default function RegisterScreen() {
       />
       <TextInput
         style={styles.input}
-        placeholder="Password"
+        placeholder={t('Password')}
         placeholderTextColor="#9CA3AF"
         secureTextEntry
         value={password}
@@ -80,7 +82,7 @@ export default function RegisterScreen() {
       />
       <TextInput
         style={styles.input}
-        placeholder="Confirm password"
+        placeholder={t('Confirm password')}
         placeholderTextColor="#9CA3AF"
         secureTextEntry
         value={confirmPassword}
@@ -93,13 +95,12 @@ export default function RegisterScreen() {
         disabled={loading}
       >
         <Text style={styles.buttonText}>
-          {loading ? 'Loading...' : 'Create account'}
+          {loading ? t('Loading...') : t('Create account')}
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity onPress={() => router.push('/login')}>
-        <Text style={styles.loginText}>
-          Already have an account? <Text style={styles.loginLink}>Log in</Text>
+        <Text style={styles.loginText}>{t('Already have an account?')}{' '}<Text style={styles.loginLink}>{t('Log in')}</Text>
         </Text>
       </TouchableOpacity>
     </View>

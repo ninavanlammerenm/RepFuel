@@ -2,8 +2,10 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
+import { t, useLanguage } from '../../lib/i18n';
 
 export default function BodyFatScreen() {
+  useLanguage();
   const router = useRouter();
   const { setData } = useOnboarding();
   const [bodyFat, setBodyFat] = useState('');
@@ -17,20 +19,17 @@ export default function BodyFatScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <View style={styles.container}>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-          <Text style={styles.backText}>← Back</Text>
+          <Text style={styles.backText}>{t('← Back')}</Text>
         </TouchableOpacity>
 
         <View style={styles.content}>
-          <Text style={styles.title}>Body fat{'\n'}percentage</Text>
-          <Text style={styles.subtitle}>
-            If you know your body fat %, we can calculate your targets more accurately.{'\n\n'}
-            Don&apos;t know it? No problem — just skip this step.
-          </Text>
+          <Text style={styles.title}>{t('Body fat')}{'\n'}{t('percentage')}</Text>
+          <Text style={styles.subtitle}>{t('If you know your body fat %, we can calculate your targets more accurately.')}{'\n\n'}{t('Don\'t know it? No problem — just skip this step.')}</Text>
 
-          <Text style={styles.label}>Body fat % (optional)</Text>
+          <Text style={styles.label}>{t('Body fat % (optional)')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="e.g. 18"
+            placeholder={t('e.g. 18')}
             placeholderTextColor="#9CA3AF"
             keyboardType="numeric"
             value={bodyFat}
@@ -42,11 +41,11 @@ export default function BodyFatScreen() {
         <View style={styles.bottom}>
           <TouchableOpacity style={styles.continueButton} onPress={handleContinue}>
             <Text style={styles.continueText}>
-              {bodyFat ? 'CONTINUE' : 'SKIP →'}
+              {bodyFat ? t('CONTINUE') : t('SKIP →')}
             </Text>
           </TouchableOpacity>
 
-          <Text style={styles.footer}>Your data is private and only used to personalize your experience</Text>
+          <Text style={styles.footer}>{t('Your data is private and only used to personalize your experience')}</Text>
         </View>
       </View>
     </TouchableWithoutFeedback>

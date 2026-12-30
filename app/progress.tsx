@@ -2,15 +2,17 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 import { useRecords } from '../lib/useRecords';
+import { locale, t, useLanguage } from '../lib/i18n';
 
 const HEIGHT = 220;
 const LEFT = 40;
 const PAD = 14;
 
 const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+  new Date(date).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function ProgressScreen() {
+  useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
   const name = Array.isArray(params.name) ? params.name[0] : params.name;
@@ -29,11 +31,11 @@ export default function ProgressScreen() {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={styles.back}>← Back</Text>
+        <Text style={styles.back}>{t('← Back')}</Text>
       </TouchableOpacity>
       <ScrollView showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>{name}</Text>
-        <Text style={styles.subtitle}>Heaviest set per workout (kg)</Text>
+        <Text style={styles.subtitle}>{t('Heaviest set per workout (kg)')}</Text>
 
         {history.length > 0 && (
           <>

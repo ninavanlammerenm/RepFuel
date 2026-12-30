@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { locale, t, useLanguage } from '../../lib/i18n';
 
 type Workout = {
   id: string;
@@ -17,6 +18,7 @@ type Routine = {
 };
 
 export default function WorkoutsScreen() {
+  useLanguage();
   const router = useRouter();
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [routines, setRoutines] = useState<Routine[]>([]);
@@ -65,12 +67,12 @@ export default function WorkoutsScreen() {
 
   const deleteRoutine = (routine: Routine) => {
     Alert.alert(
-      'Delete routine',
-      `Are you sure you want to delete "${routine.name}"?`,
+      t('Delete routine'),
+      t('Are you sure you want to delete \"{name}\"?', { name: routine.name }),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('Cancel'), style: 'cancel' },
         {
-          text: 'Delete',
+          text: t('Delete'),
           style: 'destructive',
           onPress: async () => {
             const { error } = await supabase
@@ -92,7 +94,7 @@ export default function WorkoutsScreen() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'short' });
+    return date.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'short' });
   };
 
   const formatDuration = (seconds: number) => {
@@ -104,30 +106,30 @@ export default function WorkoutsScreen() {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
 
-        <Text style={styles.title}>Workouts</Text>
+        <Text style={styles.title}>{t('Workouts')}</Text>
 
         <View style={styles.buttonRow}>
           <TouchableOpacity
             style={styles.startButton}
             onPress={() => router.push('/workouts/active-workout')}
           >
-            <Text style={styles.startButtonText}>▶  Start workout</Text>
+            <Text style={styles.startButtonText}>{t('▶  Start workout')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.routineButton}
             onPress={() => router.push('/workouts/create-routine')}
           >
-            <Text style={styles.routineButtonText}>+  New routine</Text>
+            <Text style={styles.routineButtonText}>{t('+  New routine')}</Text>
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.sectionTitle}>My routines</Text>
+        <Text style={styles.sectionTitle}>{t('My routines')}</Text>
 
         {routines.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyText}>No routines yet</Text>
-            <Text style={styles.emptySubText}>Create your first routine! 💪</Text>
+            <Text style={styles.emptyText}>{t('No routines yet')}</Text>
+            <Text style={styles.emptySubText}>{t('Create your first routine! 💪')}</Text>
           </View>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.routineScroll}>
@@ -140,19 +142,19 @@ export default function WorkoutsScreen() {
                   <Text style={styles.deleteRoutineText}>✕</Text>
                 </TouchableOpacity>
                 <Text style={styles.routineCardName}>{routine.name}</Text>
-                <Text style={styles.routineCardMeta}>{routine.exercise_count} exercises</Text>
+                <Text style={styles.routineCardMeta}>{routine.exercise_count}{' '}{t('exercises')}</Text>
                 <View style={styles.routineCardButtons}>
                   <TouchableOpacity
                     style={styles.editRoutineButton}
                     onPress={() => router.push(`/workouts/edit-routine?id=${routine.id}` as any)}
                   >
-                    <Text style={styles.editRoutineText}>Edit</Text>
+                    <Text style={styles.editRoutineText}>{t('Edit')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={styles.startRoutineButton}
                     onPress={() => router.push(`/workouts/active-workout?routineId=${routine.id}`)}
                   >
-                    <Text style={styles.startRoutineText}>Start</Text>
+                    <Text style={styles.startRoutineText}>{t('Start')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -160,12 +162,12 @@ export default function WorkoutsScreen() {
           </ScrollView>
         )}
 
-        <Text style={styles.sectionTitle}>Recent workouts</Text>
+        <Text style={styles.sectionTitle}>{t('Recent workouts')}</Text>
 
         {workouts.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyText}>No workouts yet</Text>
-            <Text style={styles.emptySubText}>Start your first workout! 💪</Text>
+            <Text style={styles.emptyText}>{t('No workouts yet')}</Text>
+            <Text style={styles.emptySubText}>{t('Start your first workout! 💪')}</Text>
           </View>
         ) : (
           workouts.map((workout) => (

@@ -10,8 +10,10 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import { t, useLanguage } from '../../lib/i18n';
 
 export default function BarcodeScannerScreen() {
+  useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
   const mealType = Array.isArray(params.meal) ? params.meal[0] : params.meal as string;
@@ -72,8 +74,8 @@ export default function BarcodeScannerScreen() {
       const json = await response.json();
 
       if (json.status !== 1 || !json.product) {
-        Alert.alert('Product niet gevonden', 'Probeer een ander product of voeg het handmatig toe.', [
-          { text: 'OK', onPress: () => setScanned(false) }
+        Alert.alert(t('Product not found'), t('Try another product or add it manually.'), [
+          { text: t('OK'), onPress: () => setScanned(false) }
         ]);
         setLoading(false);
         return;
@@ -83,7 +85,7 @@ export default function BarcodeScannerScreen() {
       const nutriments = p.nutriments || {};
 
       // Prefer Dutch name for NL app
-      const name = p.product_name_nl || p.product_name || p.product_name_en || 'Onbekend product';
+      const name = p.product_name_nl || p.product_name || p.product_name_en || 'Unknown product';
       const brand = p.brands || '';
       const calories = Math.round(nutriments['energy-kcal_100g'] || nutriments['energy-kcal'] || 0);
       const protein = Number(nutriments.proteins_100g || 0);
@@ -110,8 +112,8 @@ export default function BarcodeScannerScreen() {
       navigateToDetail({ name, brand, calories, protein, carbs, fat, imageUrl });
 
     } catch {
-      Alert.alert('Er ging iets mis', 'Controleer je internetverbinding.', [
-        { text: 'OK', onPress: () => setScanned(false) }
+      Alert.alert(t('Something went wrong'), t('Check your internet connection.'), [
+        { text: t('OK'), onPress: () => setScanned(false) }
       ]);
       setLoading(false);
     }
@@ -124,12 +126,12 @@ export default function BarcodeScannerScreen() {
   if (!permission.granted) {
     return (
       <View style={styles.container}>
-        <Text style={styles.permissionText}>RepFuel heeft toegang tot je camera nodig</Text>
+        <Text style={styles.permissionText}>{t('RepFuel needs access to your camera')}</Text>
         <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
-          <Text style={styles.permissionButtonText}>Cameratoegang geven</Text>
+          <Text style={styles.permissionButtonText}>{t('Allow camera access')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-          <Text style={styles.backText}>Terug</Text>
+          <Text style={styles.backText}>{t('Back')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -155,7 +157,7 @@ export default function BarcodeScannerScreen() {
             <ActivityIndicator color="#22C55E" size="large" style={{ marginTop: 24 }} />
           ) : (
             <Text style={styles.scanHint}>
-              {scanned ? 'Product gevonden! Laden...' : 'Richt de camera op een barcode'}
+              {scanned ? t('Product found! Loading...') : t('Point the camera at a barcode')}
             </Text>
           )}
         </View>
@@ -165,7 +167,7 @@ export default function BarcodeScannerScreen() {
             pathname: '/nutrition/food-detail' as any,
             params: { meal: mealType, manual: '1' },
           })}>
-            <Text style={styles.manualButtonText}>+ Handmatig toevoegen</Text>
+            <Text style={styles.manualButtonText}>{t('+ Add manually')}</Text>
           </TouchableOpacity>
         )}
       </View>

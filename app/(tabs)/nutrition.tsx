@@ -6,6 +6,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
+import { locale, t, useLanguage } from '../../lib/i18n';
 
 const TARGET_WATER = 8;
 
@@ -89,11 +90,11 @@ function formatDateLabel(dateStr: string): string {
   const todayStr = localDate(today);
   const yesterdayStr = localDate(yesterday);
 
-  if (dateStr === todayStr) return 'Today';
-  if (dateStr === yesterdayStr) return 'Yesterday';
+  if (dateStr === todayStr) return t('Today');
+  if (dateStr === yesterdayStr) return t('Yesterday');
 
   const date = new Date(dateStr);
-  return date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+  return date.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
 function getDateString(date: Date): string {
@@ -101,6 +102,7 @@ function getDateString(date: Date): string {
 }
 
 export default function NutritionScreen() {
+  useLanguage();
   const router = useRouter();
   const { profile } = useProfile();
   const TARGET_CALORIES = profile?.daily_calories || 2000;
@@ -176,7 +178,7 @@ export default function NutritionScreen() {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
 
-        <Text style={styles.title}>Nutrition</Text>
+        <Text style={styles.title}>{t('Nutrition')}</Text>
 
         {/* Datum navigator */}
         <View style={styles.dateNav}>
@@ -198,7 +200,7 @@ export default function NutritionScreen() {
           <View style={styles.calorieTopRow}>
             <View style={styles.calorieBlock}>
               <Text style={styles.calorieBigNumber}>{totalCalories}</Text>
-              <Text style={styles.calorieSubLabel}>eaten</Text>
+              <Text style={styles.calorieSubLabel}>{t('eaten')}</Text>
             </View>
             <View style={styles.calorieDivider} />
             <View style={styles.calorieBlock}>
@@ -206,13 +208,13 @@ export default function NutritionScreen() {
                 {Math.abs(caloriesRemaining)}
               </Text>
               <Text style={styles.calorieSubLabel}>
-                {caloriesRemaining >= 0 ? 'remaining' : 'over goal'}
+                {caloriesRemaining >= 0 ? t('remaining') : t('over goal')}
               </Text>
             </View>
             <View style={styles.calorieDivider} />
             <View style={styles.calorieBlock}>
               <Text style={styles.calorieBigNumber}>{TARGET_CALORIES}</Text>
-              <Text style={styles.calorieSubLabel}>goal</Text>
+              <Text style={styles.calorieSubLabel}>{t('goal')}</Text>
             </View>
           </View>
           <ProgressBar current={totalCalories} target={TARGET_CALORIES} color="#22C55E" />
@@ -220,16 +222,16 @@ export default function NutritionScreen() {
 
         {/* Macro cirkels */}
         <View style={styles.macroRingRow}>
-          <MacroRing label="Protein" current={totalProtein} target={TARGET_PROTEIN} color="#34D399" />
-          <MacroRing label="Carbs" current={totalCarbs} target={TARGET_CARBS} color="#A78BFA" />
-          <MacroRing label="Fat" current={totalFat} target={TARGET_FAT} color="#FBBF24" />
+          <MacroRing label={t('Protein')} current={totalProtein} target={TARGET_PROTEIN} color="#34D399" />
+          <MacroRing label={t('Carbs')} current={totalCarbs} target={TARGET_CARBS} color="#A78BFA" />
+          <MacroRing label={t('Fat')} current={totalFat} target={TARGET_FAT} color="#FBBF24" />
         </View>
 
         {/* Water */}
         <View style={styles.waterCard}>
           <View style={styles.waterTitleRow}>
-            <Text style={styles.waterTitle}>Water</Text>
-            <Text style={styles.waterCount}>{water} / {TARGET_WATER} glasses</Text>
+            <Text style={styles.waterTitle}>{t('Water')}</Text>
+            <Text style={styles.waterCount}>{water} / {TARGET_WATER}{' '}{t('glasses')}</Text>
           </View>
           <View style={styles.waterRow}>
             {Array.from({ length: TARGET_WATER }).map((_, i) => (
@@ -243,12 +245,12 @@ export default function NutritionScreen() {
             ))}
           </View>
           {water === TARGET_WATER && (
-            <Text style={styles.waterDone}>Daily goal reached! 🎉</Text>
+            <Text style={styles.waterDone}>{t('Daily goal reached! 🎉')}</Text>
           )}
         </View>
 
         {/* Maaltijden */}
-        <Text style={styles.sectionTitle}>Meals</Text>
+        <Text style={styles.sectionTitle}>{t('Meals')}</Text>
 
         {MEALS.map((meal) => {
           const mealLogs = logsForMeal(meal.id);
@@ -257,7 +259,7 @@ export default function NutritionScreen() {
           return (
             <View key={meal.id} style={styles.mealCard}>
               <View style={styles.mealHeader}>
-                <Text style={styles.mealName}>{meal.label}</Text>
+                <Text style={styles.mealName}>{t(meal.label)}</Text>
                 <Text style={[styles.mealCalories, mealCalories > 0 && styles.mealCaloriesActive]}>
                   {mealCalories} kcal
                 </Text>
@@ -302,7 +304,7 @@ export default function NutritionScreen() {
                   style={styles.addFoodButton}
                   onPress={() => router.push(`/nutrition/add-food?meal=${meal.id}` as any)}
                 >
-                  <Text style={styles.addFoodText}>+ Add food</Text>
+                  <Text style={styles.addFoodText}>{t('+ Add food')}</Text>
                 </TouchableOpacity>
               )}
             </View>

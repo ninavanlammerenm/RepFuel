@@ -5,8 +5,11 @@ import { supabase } from '../lib/supabase';
 
 import { useOnboarding } from '../lib/OnboardingContext';
 import { t, useLanguage } from '../lib/i18n';
+import { Colors, useColors, useStyles } from '../lib/theme';
 
 export default function RegisterScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const [name, setName] = useState('');
@@ -59,14 +62,14 @@ export default function RegisterScreen() {
       <TextInput
         style={styles.input}
         placeholder={t('Full name')}
-        placeholderTextColor="#9CA3AF"
+        placeholderTextColor={colors.muted}
         value={name}
         onChangeText={setName}
       />
       <TextInput
         style={styles.input}
         placeholder={t('Email address')}
-        placeholderTextColor="#9CA3AF"
+        placeholderTextColor={colors.muted}
         keyboardType="email-address"
         value={email}
         onChangeText={setEmail}
@@ -75,7 +78,7 @@ export default function RegisterScreen() {
       <TextInput
         style={styles.input}
         placeholder={t('Password')}
-        placeholderTextColor="#9CA3AF"
+        placeholderTextColor={colors.muted}
         secureTextEntry
         value={password}
         onChangeText={setPassword}
@@ -83,7 +86,7 @@ export default function RegisterScreen() {
       <TextInput
         style={styles.input}
         placeholder={t('Confirm password')}
-        placeholderTextColor="#9CA3AF"
+        placeholderTextColor={colors.muted}
         secureTextEntry
         value={confirmPassword}
         onChangeText={setConfirmPassword}
@@ -107,10 +110,11 @@ export default function RegisterScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -121,24 +125,24 @@ const styles = StyleSheet.create({
     left: 24,
   },
   backText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 16,
   },
   title: {
     fontSize: 28, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     marginBottom: 40,
   },
   input: {
     width: '100%',
-    backgroundColor: '#374151',
-    color: '#FFFFFF',
+    backgroundColor: colors.secondary,
+    color: colors.text,
     padding: 16,
     borderRadius: 12,
     marginBottom: 16,
@@ -158,11 +162,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   loginText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 14,
   },
   loginLink: {
-    color: '#22C55E',
+    color: colors.greenText,
     fontWeight: 'bold',
   },
 });

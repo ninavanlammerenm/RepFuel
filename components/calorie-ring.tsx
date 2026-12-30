@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
+import { Colors, useColors, useStyles } from '../lib/theme';
 
 const SIZE = 196;
 const STROKE = 14;
@@ -7,6 +8,8 @@ const RADIUS = (SIZE - STROKE) / 2;
 const LENGTH = 2 * Math.PI * RADIUS;
 
 export function CalorieRing({ eaten, target, value, label }: { eaten: number; target: number; value: number; label: string }) {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   const progress = target > 0 ? Math.min(eaten / target, 1) : 0;
 
   return (
@@ -18,7 +21,7 @@ export function CalorieRing({ eaten, target, value, label }: { eaten: number; ta
             <Stop offset="1" stopColor="#16A34A" />
           </LinearGradient>
         </Defs>
-        <Circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke="#2D3748" strokeWidth={STROKE} fill="none" />
+        <Circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke={colors.border} strokeWidth={STROKE} fill="none" />
         {progress > 0 && (
           <Circle
             cx={SIZE / 2}
@@ -42,9 +45,10 @@ export function CalorieRing({ eaten, target, value, label }: { eaten: number; ta
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   wrap: { alignItems: 'center', justifyContent: 'center', marginVertical: 8 },
   center: { position: 'absolute', alignItems: 'center' },
-  value: { color: '#FFFFFF', fontSize: 44, fontWeight: 'bold', letterSpacing: -1, fontVariant: ['tabular-nums'] },
-  label: { color: '#9CA3AF', fontSize: 13 },
+  value: { color: colors.text, fontSize: 44, fontWeight: 'bold', letterSpacing: -1, fontVariant: ['tabular-nums'] },
+  label: { color: colors.muted, fontSize: 13 },
 });

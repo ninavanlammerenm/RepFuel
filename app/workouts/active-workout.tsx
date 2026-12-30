@@ -19,6 +19,7 @@ import {
 import { t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
 import * as Haptics from 'expo-haptics';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -82,6 +83,8 @@ const createAnimatedSet = (
 };
 
 export default function ActiveWorkoutScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const { routineId } = useLocalSearchParams();
@@ -357,7 +360,7 @@ export default function ActiveWorkoutScreen() {
           style={[styles.timerPill, timerActive && styles.timerPillActive]}
           onPress={() => setShowTimer(true)}
         >
-          <Text style={styles.timerPillText}>{timerActive ? `⏱ ${formatTime(timer)}` : t('Timer')}</Text>
+          <Text style={[styles.timerPillText, timerActive && styles.onGreen]}>{timerActive ? `⏱ ${formatTime(timer)}` : t('Timer')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.finishButton} onPress={finishWorkout}>
           <Text style={styles.finishText}>{t('Finish')}</Text>
@@ -367,7 +370,7 @@ export default function ActiveWorkoutScreen() {
       <TextInput
         style={styles.workoutNameInput}
         placeholder={t('Workout name...')}
-        placeholderTextColor="#4B5563"
+        placeholderTextColor={colors.faint}
         value={workoutName}
         onChangeText={setWorkoutName}
       />
@@ -384,10 +387,10 @@ export default function ActiveWorkoutScreen() {
                   style={styles.exerciseName}
                   value={exercise.name}
                   onChangeText={(value) => updateExerciseName(exercise.id, value)}
-                  placeholderTextColor="#4B5563"
+                  placeholderTextColor={colors.faint}
                 />
                 <TouchableOpacity onPress={() => removeExercise(exercise.id)}>
-                  <Icon name="close" color="#6B7280" />
+                  <Icon name="close" color={colors.subtle} />
                 </TouchableOpacity>
               </View>
 
@@ -414,7 +417,7 @@ export default function ActiveWorkoutScreen() {
                   <TextInput
                     style={styles.setInput}
                     placeholder={set.lastWeight || '0'}
-                    placeholderTextColor="#4B5563"
+                    placeholderTextColor={colors.faint}
                     keyboardType="numeric"
                     value={set.weight}
                     onChangeText={(v) => updateSet(exercise.id, set.id, 'weight', v)}
@@ -422,7 +425,7 @@ export default function ActiveWorkoutScreen() {
                   <TextInput
                     style={styles.setInput}
                     placeholder={set.lastReps || '0'}
-                    placeholderTextColor="#4B5563"
+                    placeholderTextColor={colors.faint}
                     keyboardType="numeric"
                     value={set.reps}
                     onChangeText={(v) => updateSet(exercise.id, set.id, 'reps', v)}
@@ -434,7 +437,7 @@ export default function ActiveWorkoutScreen() {
                       toggleSet(exercise.id, set.id);
                     }}
                   >
-                    <Icon name="checkmark" color="#FFFFFF" />
+                    <Icon name="checkmark" color={set.done ? '#FFFFFF' : colors.subtle} />
                   </TouchableOpacity>
                 </Animated.View>
               ))}
@@ -485,7 +488,7 @@ export default function ActiveWorkoutScreen() {
               <TextInput
                 style={styles.searchInput}
                 placeholder={t('Search exercises...')}
-                placeholderTextColor="#4B5563"
+                placeholderTextColor={colors.faint}
                 value={search}
                 onChangeText={setSearch}
               />
@@ -548,7 +551,7 @@ export default function ActiveWorkoutScreen() {
                   style={[styles.presetButton, timer === sec && timerActive && styles.presetButtonActive]}
                   onPress={() => startTimer(sec)}
                 >
-                  <Text style={styles.presetText}>{sec < 120 ? `${sec}s` : `${sec / 60}m`}</Text>
+                  <Text style={[styles.presetText, timer === sec && timerActive && styles.onGreen]}>{sec < 120 ? `${sec}s` : `${sec / 60}m`}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -556,7 +559,7 @@ export default function ActiveWorkoutScreen() {
               <TextInput
                 style={styles.customInput}
                 placeholder={t('Custom seconds...')}
-                placeholderTextColor="#4B5563"
+                placeholderTextColor={colors.faint}
                 keyboardType="numeric"
                 value={customTime}
                 onChangeText={setCustomTime}
@@ -579,71 +582,73 @@ export default function ActiveWorkoutScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 20, paddingTop: 60 },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  onGreen: { color: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: 60 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
-  cancelText: { color: '#F87171', fontSize: 15, fontWeight: '600' },
-  timerPill: { backgroundColor: '#1C2333', paddingVertical: 8, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, borderColor: '#2D3748' },
+  cancelText: { color: colors.redText, fontSize: 15, fontWeight: '600' },
+  timerPill: { backgroundColor: colors.card, paddingVertical: 8, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, borderColor: colors.border },
   timerPillActive: { backgroundColor: '#22C55E', borderColor: '#22C55E' },
-  timerPillText: { color: '#FFFFFF', fontWeight: 'bold', fontSize: 14 },
+  timerPillText: { color: colors.text, fontWeight: 'bold', fontSize: 14 },
   finishButton: { backgroundColor: '#22C55E', paddingVertical: 8, paddingHorizontal: 20, borderRadius: 20 },
   finishText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
-  workoutNameInput: { fontSize: 26, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20, borderBottomWidth: 1, borderBottomColor: '#1C2333', paddingBottom: 10 },
-  exerciseCard: { backgroundColor: '#1C2333', borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
+  workoutNameInput: { fontSize: 26, fontWeight: 'bold', color: colors.text, marginBottom: 20, borderBottomWidth: 1, borderBottomColor: colors.card, paddingBottom: 10 },
+  exerciseCard: { backgroundColor: colors.card, borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
   exerciseHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16, gap: 10 },
   exerciseNumberBadge: { width: 28, height: 28, borderRadius: 8, backgroundColor: '#22C55E', alignItems: 'center', justifyContent: 'center' },
   exerciseNumberText: { color: '#FFFFFF', fontSize: 13, fontWeight: 'bold' },
-  exerciseName: { flex: 1, fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' },
-  removeText: { color: '#4B5563', fontSize: 16 },
+  exerciseName: { flex: 1, fontSize: 16, fontWeight: 'bold', color: colors.text },
+  removeText: { color: colors.faint, fontSize: 16 },
   setHeader: { flexDirection: 'row', marginBottom: 8, paddingHorizontal: 4 },
-  setHeaderText: { color: '#4B5563', fontSize: 11, fontWeight: 'bold', flex: 1, textAlign: 'center', letterSpacing: 0.5 },
+  setHeaderText: { color: colors.faint, fontSize: 11, fontWeight: 'bold', flex: 1, textAlign: 'center', letterSpacing: 0.5 },
   setRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8, paddingVertical: 2 },
   setRowDone: { opacity: 0.4 },
-  setNumber: { color: '#6B7280', fontSize: 14, flex: 1, textAlign: 'center' },
-  setInput: { flex: 1, backgroundColor: '#0D1117', color: '#FFFFFF', padding: 8, borderRadius: 8, textAlign: 'center', fontSize: 15, marginHorizontal: 4, borderWidth: 1, borderColor: '#2D3748' },
-  checkButton: { flex: 1, backgroundColor: '#0D1117', padding: 8, borderRadius: 8, alignItems: 'center', marginHorizontal: 4, borderWidth: 1, borderColor: '#2D3748' },
+  setNumber: { color: colors.subtle, fontSize: 14, flex: 1, textAlign: 'center' },
+  setInput: { flex: 1, backgroundColor: colors.background, color: colors.text, padding: 8, borderRadius: 8, textAlign: 'center', fontSize: 15, marginHorizontal: 4, borderWidth: 1, borderColor: colors.border },
+  checkButton: { flex: 1, backgroundColor: colors.background, padding: 8, borderRadius: 8, alignItems: 'center', marginHorizontal: 4, borderWidth: 1, borderColor: colors.border },
   checkButtonDone: { backgroundColor: '#22C55E', borderColor: '#22C55E' },
-  checkText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
+  checkText: { color: colors.text, fontSize: 15, fontWeight: 'bold' },
   setActionRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  addSetButton: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 8, borderWidth: 1, borderColor: '#2D3748', borderStyle: 'dashed' },
-  addSetText: { color: '#6B7280', fontSize: 13 },
+  addSetButton: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 8, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' },
+  addSetText: { color: colors.subtle, fontSize: 13 },
   removeSetButton: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 8, borderWidth: 1, borderColor: '#F87171', borderStyle: 'dashed' },
-  removeSetText: { color: '#F87171', fontSize: 13 },
-  addExerciseButton: { borderWidth: 1, borderColor: '#2D3748', borderStyle: 'dashed', borderRadius: 16, padding: 18, alignItems: 'center', marginBottom: 40 },
-  addExerciseText: { color: '#6B7280', fontSize: 15 },
+  removeSetText: { color: colors.redText, fontSize: 13 },
+  addExerciseButton: { borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed', borderRadius: 16, padding: 18, alignItems: 'center', marginBottom: 40 },
+  addExerciseText: { color: colors.subtle, fontSize: 15 },
   modalWrapper: { flex: 1, justifyContent: 'flex-end' },
   overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.6)' },
-  pickerSheet: { height: '85%', backgroundColor: '#1C2333', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, borderTopWidth: 1, borderColor: '#2D3748' },
+  pickerSheet: { height: '85%', backgroundColor: colors.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, borderTopWidth: 1, borderColor: colors.border },
   dragHandleWrapper: { alignItems: 'center', marginBottom: 20 },
-  dragHandle: { width: 40, height: 4, backgroundColor: '#2D3748', borderRadius: 2 },
-  pickerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center', marginBottom: 16 },
-  createOwnButton: { backgroundColor: '#0D1117', borderRadius: 12, padding: 14, alignItems: 'center', marginBottom: 12, borderWidth: 1, borderColor: '#22C55E' },
-  createOwnButtonText: { color: '#22C55E', fontSize: 14, fontWeight: '600' },
-  searchInput: { backgroundColor: '#0D1117', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 15, borderWidth: 1, borderColor: '#2D3748', marginBottom: 12 },
+  dragHandle: { width: 40, height: 4, backgroundColor: colors.border, borderRadius: 2 },
+  pickerTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text, textAlign: 'center', marginBottom: 16 },
+  createOwnButton: { backgroundColor: colors.background, borderRadius: 12, padding: 14, alignItems: 'center', marginBottom: 12, borderWidth: 1, borderColor: '#22C55E' },
+  createOwnButtonText: { color: colors.greenText, fontSize: 14, fontWeight: '600' },
+  searchInput: { backgroundColor: colors.background, borderRadius: 12, padding: 14, color: colors.text, fontSize: 15, borderWidth: 1, borderColor: colors.border, marginBottom: 12 },
   groupScroll: { marginBottom: 12, flexGrow: 0, flexShrink: 0 },
   groupContent: { gap: 8, paddingRight: 20 },
-  groupPill: { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 20, backgroundColor: '#0D1117', borderWidth: 1, borderColor: '#2D3748', alignSelf: 'flex-start', height: 38, justifyContent: 'center' },
+  groupPill: { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 20, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, alignSelf: 'flex-start', height: 38, justifyContent: 'center' },
   groupPillActive: { backgroundColor: '#22C55E', borderColor: '#22C55E' },
-  groupPillText: { color: '#6B7280', fontSize: 13, fontWeight: '600' },
+  groupPillText: { color: colors.subtle, fontSize: 13, fontWeight: '600' },
   groupPillTextActive: { color: '#FFFFFF' },
-  exerciseRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 4, borderBottomWidth: 1, borderBottomColor: '#0D1117' },
-  exerciseRowPressed: { backgroundColor: '#2D3748', borderRadius: 10 },
+  exerciseRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 4, borderBottomWidth: 1, borderBottomColor: colors.background },
+  exerciseRowPressed: { backgroundColor: colors.border, borderRadius: 10 },
   exerciseRowLeft: { flex: 1 },
-  exerciseRowName: { fontSize: 15, fontWeight: '600', color: '#FFFFFF', marginBottom: 2 },
-  exerciseRowMeta: { fontSize: 12, color: '#6B7280' },
-  exerciseRowPlusBadge: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#0D1117', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#2D3748' },
-  exerciseRowPlus: { color: '#22C55E', fontSize: 18, fontWeight: 'bold' },
-  bottomSheet: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#1C2333', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 48, borderTopWidth: 1, borderColor: '#2D3748' },
-  timerTitle: { fontSize: 14, color: '#6B7280', textAlign: 'center', marginBottom: 8, letterSpacing: 1, textTransform: 'uppercase' },
-  timerDisplay: { fontSize: 72, fontWeight: 'bold', color: '#22C55E', textAlign: 'center', marginBottom: 24, letterSpacing: 2 },
+  exerciseRowName: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 2 },
+  exerciseRowMeta: { fontSize: 12, color: colors.subtle },
+  exerciseRowPlusBadge: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  exerciseRowPlus: { color: colors.greenText, fontSize: 18, fontWeight: 'bold' },
+  bottomSheet: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 48, borderTopWidth: 1, borderColor: colors.border },
+  timerTitle: { fontSize: 14, color: colors.subtle, textAlign: 'center', marginBottom: 8, letterSpacing: 1, textTransform: 'uppercase' },
+  timerDisplay: { fontSize: 72, fontWeight: 'bold', color: colors.greenText, textAlign: 'center', marginBottom: 24, letterSpacing: 2 },
   presetRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  presetButton: { flex: 1, backgroundColor: '#0D1117', paddingVertical: 12, borderRadius: 12, alignItems: 'center', borderWidth: 1, borderColor: '#2D3748' },
+  presetButton: { flex: 1, backgroundColor: colors.background, paddingVertical: 12, borderRadius: 12, alignItems: 'center', borderWidth: 1, borderColor: colors.border },
   presetButtonActive: { backgroundColor: '#22C55E', borderColor: '#22C55E' },
-  presetText: { color: '#FFFFFF', fontSize: 14, fontWeight: 'bold' },
+  presetText: { color: colors.text, fontSize: 14, fontWeight: 'bold' },
   customRow: { flexDirection: 'row', gap: 12, marginBottom: 16 },
-  customInput: { flex: 1, backgroundColor: '#0D1117', color: '#FFFFFF', padding: 14, borderRadius: 12, fontSize: 15, borderWidth: 1, borderColor: '#2D3748' },
+  customInput: { flex: 1, backgroundColor: colors.background, color: colors.text, padding: 14, borderRadius: 12, fontSize: 15, borderWidth: 1, borderColor: colors.border },
   customButton: { backgroundColor: '#22C55E', paddingHorizontal: 20, borderRadius: 12, justifyContent: 'center' },
   customButtonText: { color: '#FFFFFF', fontWeight: 'bold', fontSize: 15 },
   skipButton: { paddingVertical: 14, alignItems: 'center' },
-  skipText: { color: '#F87171', fontSize: 15 },
+  skipText: { color: colors.redText, fontSize: 15 },
 });

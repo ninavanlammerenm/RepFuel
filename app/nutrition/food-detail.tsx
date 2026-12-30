@@ -17,10 +17,13 @@ import {
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 const MEAL_OPTIONS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 export default function FoodDetailScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -132,7 +135,7 @@ export default function FoodDetailScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('e.g. Chicken breast')}
-                placeholderTextColor="#4B5563"
+                placeholderTextColor={colors.faint}
                 value={manualName}
                 onChangeText={setManualName}
               />
@@ -143,7 +146,7 @@ export default function FoodDetailScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('0')}
-                placeholderTextColor="#4B5563"
+                placeholderTextColor={colors.faint}
                 keyboardType="numeric"
                 value={manualCalories}
                 onChangeText={setManualCalories}
@@ -153,15 +156,15 @@ export default function FoodDetailScreen() {
             <View style={styles.macroRow}>
               <View style={[styles.inputCard, { flex: 1 }]}>
                 <Text style={styles.inputLabel}>{t('Protein (g)')}</Text>
-                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor="#4B5563" keyboardType="numeric" value={manualProtein} onChangeText={setManualProtein} />
+                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor={colors.faint} keyboardType="numeric" value={manualProtein} onChangeText={setManualProtein} />
               </View>
               <View style={[styles.inputCard, { flex: 1 }]}>
                 <Text style={styles.inputLabel}>{t('Carbs (g)')}</Text>
-                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor="#4B5563" keyboardType="numeric" value={manualCarbs} onChangeText={setManualCarbs} />
+                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor={colors.faint} keyboardType="numeric" value={manualCarbs} onChangeText={setManualCarbs} />
               </View>
               <View style={[styles.inputCard, { flex: 1 }]}>
                 <Text style={styles.inputLabel}>{t('Fat (g)')}</Text>
-                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor="#4B5563" keyboardType="numeric" value={manualFat} onChangeText={setManualFat} />
+                <TextInput style={styles.input} placeholder={t('0')} placeholderTextColor={colors.faint} keyboardType="numeric" value={manualFat} onChangeText={setManualFat} />
               </View>
             </View>
 
@@ -171,7 +174,7 @@ export default function FoodDetailScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('100')}
-                placeholderTextColor="#4B5563"
+                placeholderTextColor={colors.faint}
                 keyboardType="numeric"
                 value={amount}
                 onChangeText={setAmount}
@@ -182,22 +185,22 @@ export default function FoodDetailScreen() {
             {manualCalories ? (
               <View style={styles.macrosCard}>
                 <View style={styles.macroItem}>
-                  <Text style={[styles.macroNumber, { color: '#22C55E' }]}>{manualCalcCalories}</Text>
+                  <Text style={[styles.macroNumber, { color: colors.greenText }]}>{manualCalcCalories}</Text>
                   <Text style={styles.macroLabel}>{t('Calories')}</Text>
                 </View>
                 <View style={styles.macroDivider} />
                 <View style={styles.macroItem}>
-                  <Text style={[styles.macroNumber, { color: '#A78BFA' }]}>{manualCalcCarbs}</Text>
+                  <Text style={[styles.macroNumber, { color: colors.violet }]}>{manualCalcCarbs}</Text>
                   <Text style={styles.macroLabel}>{t('Carbs (g)')}</Text>
                 </View>
                 <View style={styles.macroDivider} />
                 <View style={styles.macroItem}>
-                  <Text style={[styles.macroNumber, { color: '#34D399' }]}>{manualCalcProtein}</Text>
+                  <Text style={[styles.macroNumber, { color: colors.mint }]}>{manualCalcProtein}</Text>
                   <Text style={styles.macroLabel}>{t('Protein (g)')}</Text>
                 </View>
                 <View style={styles.macroDivider} />
                 <View style={styles.macroItem}>
-                  <Text style={[styles.macroNumber, { color: '#FBBF24' }]}>{manualCalcFat}</Text>
+                  <Text style={[styles.macroNumber, { color: colors.amber }]}>{manualCalcFat}</Text>
                   <Text style={styles.macroLabel}>{t('Fat (g)')}</Text>
                 </View>
               </View>
@@ -225,22 +228,22 @@ export default function FoodDetailScreen() {
             {/* Macro's groot */}
             <View style={styles.macrosCard}>
               <View style={styles.macroItem}>
-                <Text style={[styles.macroNumber, { color: '#22C55E' }]}>{calcCalories}</Text>
+                <Text style={[styles.macroNumber, { color: colors.greenText }]}>{calcCalories}</Text>
                 <Text style={styles.macroLabel}>{t('Calories')}</Text>
               </View>
               <View style={styles.macroDivider} />
               <View style={styles.macroItem}>
-                <Text style={[styles.macroNumber, { color: '#A78BFA' }]}>{calcCarbs}</Text>
+                <Text style={[styles.macroNumber, { color: colors.violet }]}>{calcCarbs}</Text>
                 <Text style={styles.macroLabel}>{t('Carbs (g)')}</Text>
               </View>
               <View style={styles.macroDivider} />
               <View style={styles.macroItem}>
-                <Text style={[styles.macroNumber, { color: '#34D399' }]}>{calcProtein}</Text>
+                <Text style={[styles.macroNumber, { color: colors.mint }]}>{calcProtein}</Text>
                 <Text style={styles.macroLabel}>{t('Protein (g)')}</Text>
               </View>
               <View style={styles.macroDivider} />
               <View style={styles.macroItem}>
-                <Text style={[styles.macroNumber, { color: '#FBBF24' }]}>{calcFat}</Text>
+                <Text style={[styles.macroNumber, { color: colors.amber }]}>{calcFat}</Text>
                 <Text style={styles.macroLabel}>{t('Fat (g)')}</Text>
               </View>
             </View>
@@ -298,40 +301,41 @@ export default function FoodDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117' },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   backButton: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 8 },
-  backText: { color: '#FFFFFF', fontSize: 32, fontWeight: '300' },
+  backText: { color: colors.text, fontSize: 32, fontWeight: '300' },
   imageContainer: { alignItems: 'center', marginBottom: 16 },
   productImage: { width: 160, height: 160, borderRadius: 16 },
-  imagePlaceholder: { width: 160, height: 160, borderRadius: 16, backgroundColor: '#1C2333', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#2D3748' },
-  imagePlaceholderText: { color: '#4B5563', fontSize: 48 },
-  productName: { fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center', paddingHorizontal: 20, marginBottom: 4 },
-  productBrand: { fontSize: 14, color: '#6B7280', textAlign: 'center', marginBottom: 20 },
-  macrosCard: { flexDirection: 'row', backgroundColor: '#1C2333', marginHorizontal: 20, borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
+  imagePlaceholder: { width: 160, height: 160, borderRadius: 16, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  imagePlaceholderText: { color: colors.faint, fontSize: 48 },
+  productName: { fontSize: 24, fontWeight: 'bold', color: colors.text, textAlign: 'center', paddingHorizontal: 20, marginBottom: 4 },
+  productBrand: { fontSize: 14, color: colors.subtle, textAlign: 'center', marginBottom: 20 },
+  macrosCard: { flexDirection: 'row', backgroundColor: colors.card, marginHorizontal: 20, borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
   macroItem: { flex: 1, alignItems: 'center' },
   macroNumber: { fontSize: 22, fontWeight: 'bold', marginBottom: 4 },
-  macroLabel: { fontSize: 11, color: '#6B7280', textAlign: 'center' },
-  macroDivider: { width: 1, backgroundColor: '#2D3748', marginVertical: 4 },
+  macroLabel: { fontSize: 11, color: colors.subtle, textAlign: 'center' },
+  macroDivider: { width: 1, backgroundColor: colors.border, marginVertical: 4 },
   amountRow: { flexDirection: 'row', marginHorizontal: 20, gap: 10, marginBottom: 12 },
-  amountInput: { width: 80, backgroundColor: '#1C2333', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', textAlign: 'center', borderWidth: 1, borderColor: '#2D3748' },
-  unitBox: { flex: 1, backgroundColor: '#1C2333', borderRadius: 12, padding: 14, justifyContent: 'center', borderWidth: 1, borderColor: '#2D3748' },
-  unitText: { color: '#FFFFFF', fontSize: 15 },
-  mealSelector: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#1C2333', marginHorizontal: 20, borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#2D3748', marginBottom: 4 },
-  mealSelectorText: { color: '#FFFFFF', fontSize: 15 },
-  dropdownArrow: { color: '#6B7280', fontSize: 12 },
-  mealPicker: { backgroundColor: '#1C2333', marginHorizontal: 20, borderRadius: 12, borderWidth: 1, borderColor: '#2D3748', overflow: 'hidden', marginBottom: 12 },
-  mealOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, borderBottomWidth: 1, borderBottomColor: '#2D3748' },
-  mealOptionText: { color: '#FFFFFF', fontSize: 15 },
-  mealCheck: { color: '#22C55E', fontSize: 16, fontWeight: 'bold' },
-  bottomBar: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 20, paddingBottom: 36, backgroundColor: '#0D1117' },
+  amountInput: { width: 80, backgroundColor: colors.card, borderRadius: 12, padding: 14, color: colors.text, fontSize: 18, fontWeight: 'bold', textAlign: 'center', borderWidth: 1, borderColor: colors.border },
+  unitBox: { flex: 1, backgroundColor: colors.card, borderRadius: 12, padding: 14, justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  unitText: { color: colors.text, fontSize: 15 },
+  mealSelector: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.card, marginHorizontal: 20, borderRadius: 12, padding: 16, borderWidth: 1, borderColor: colors.border, marginBottom: 4 },
+  mealSelectorText: { color: colors.text, fontSize: 15 },
+  dropdownArrow: { color: colors.subtle, fontSize: 12 },
+  mealPicker: { backgroundColor: colors.card, marginHorizontal: 20, borderRadius: 12, borderWidth: 1, borderColor: colors.border, overflow: 'hidden', marginBottom: 12 },
+  mealOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border },
+  mealOptionText: { color: colors.text, fontSize: 15 },
+  mealCheck: { color: colors.greenText, fontSize: 16, fontWeight: 'bold' },
+  bottomBar: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 20, paddingBottom: 36, backgroundColor: colors.background },
   addButton: { backgroundColor: '#22C55E', borderRadius: 16, paddingVertical: 18, alignItems: 'center' },
   addButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
   manualContainer: { padding: 20 },
-  manualTitle: { fontSize: 22, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 6 },
-  manualSubtitle: { color: '#6B7280', fontSize: 13, marginBottom: 20 },
-  inputCard: { backgroundColor: '#1C2333', borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: '#2D3748' },
-  inputLabel: { color: '#6B7280', fontSize: 11, fontWeight: 'bold', letterSpacing: 0.5, marginBottom: 6, textTransform: 'uppercase' },
-  input: { color: '#FFFFFF', fontSize: 17, fontWeight: 'bold' },
+  manualTitle: { fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 6 },
+  manualSubtitle: { color: colors.subtle, fontSize: 13, marginBottom: 20 },
+  inputCard: { backgroundColor: colors.card, borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: colors.border },
+  inputLabel: { color: colors.subtle, fontSize: 11, fontWeight: 'bold', letterSpacing: 0.5, marginBottom: 6, textTransform: 'uppercase' },
+  input: { color: colors.text, fontSize: 17, fontWeight: 'bold' },
   macroRow: { flexDirection: 'row', gap: 8 },
 });

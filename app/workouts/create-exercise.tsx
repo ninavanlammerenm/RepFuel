@@ -11,6 +11,7 @@ import {
     View,
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 const CATEGORY_OPTIONS = [
   'Chest', 'Back', 'Legs', 'Shoulders', 'Biceps', 'Triceps', 'Core', 'Cardio'
@@ -21,6 +22,8 @@ const EQUIPMENT_OPTIONS = [
 ];
 
 export default function CreateExerciseScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const { from } = useLocalSearchParams();
@@ -97,7 +100,7 @@ export default function CreateExerciseScreen() {
         <TextInput
           style={styles.nameInput}
           placeholder={t('e.g. Bulgarian Split Squat')}
-          placeholderTextColor="#4B5563"
+          placeholderTextColor={colors.faint}
           value={name}
           onChangeText={setName}
           autoFocus
@@ -143,10 +146,11 @@ export default function CreateExerciseScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 20,
     paddingTop: 60,
   },
@@ -156,12 +160,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 32,
   },
-  cancelText: { color: '#F87171', fontSize: 15, fontWeight: '600' },
-  title: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' },
-  saveText: { color: '#22C55E', fontSize: 15, fontWeight: 'bold' },
-  saveTextDisabled: { color: '#4B5563' },
+  cancelText: { color: colors.redText, fontSize: 15, fontWeight: '600' },
+  title: { fontSize: 18, fontWeight: 'bold', color: colors.text },
+  saveText: { color: colors.greenText, fontSize: 15, fontWeight: 'bold' },
+  saveTextDisabled: { color: colors.faint },
   sectionLabel: {
-    color: '#4B5563',
+    color: colors.faint,
     fontSize: 11,
     fontWeight: 'bold',
     letterSpacing: 1,
@@ -169,15 +173,15 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   formCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     paddingHorizontal: 16,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   nameInput: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 16,
     paddingVertical: 16,
   },
@@ -191,16 +195,16 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 20,
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   pillActive: {
     backgroundColor: '#22C55E',
     borderColor: '#22C55E',
   },
   pillText: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -208,21 +212,21 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   tipCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 16,
     marginBottom: 40,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   tipTitle: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 14,
     fontWeight: 'bold',
     marginBottom: 6,
   },
   tipText: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 13,
     lineHeight: 20,
   },

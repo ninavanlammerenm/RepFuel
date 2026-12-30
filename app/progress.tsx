@@ -3,11 +3,13 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useRecords } from '../lib/useRecords';
 import { locale, t, useLanguage } from '../lib/i18n';
 import { LineChart } from '../components/line-chart';
+import { Colors, useStyles } from '../lib/theme';
 
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function ProgressScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -42,20 +44,21 @@ export default function ProgressScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
-  back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 4 },
-  subtitle: { fontSize: 14, color: '#9CA3AF', marginBottom: 20 },
-  card: { backgroundColor: '#1C2333', borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24, paddingTop: 60 },
+  back: { color: colors.muted, fontSize: 16, marginBottom: 16 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: colors.text, marginBottom: 4 },
+  subtitle: { fontSize: 14, color: colors.muted, marginBottom: 20 },
+  card: { backgroundColor: colors.card, borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 12,
     padding: 14,
-    marginBottom: 8, borderWidth: 1, borderColor: '#2D3748',
+    marginBottom: 8, borderWidth: 1, borderColor: colors.border,
   },
-  rowDate: { color: '#9CA3AF', fontSize: 15 },
-  rowWeight: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
+  rowDate: { color: colors.muted, fontSize: 15 },
+  rowWeight: { color: colors.text, fontSize: 15, fontWeight: 'bold' },
 });

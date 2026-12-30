@@ -325,4 +325,7 @@ export const nl: Record<string, string> = {
   "Email repfuel.help@gmail.com and we will help you.": "Mail naar repfuel.help@gmail.com, dan helpen we je.",
   "Send email": "E-mail sturen",
   "kcal over goal": "kcal boven doel",
+  "Dark": "Donker",
+  "Light": "Licht",
+  "Appearance": "Weergave",
 };

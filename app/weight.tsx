@@ -7,6 +7,7 @@ import { locale, t, useLanguage } from '../lib/i18n';
 import { toNumber } from '../lib/number';
 import { supabase } from '../lib/supabase';
 import { Icon } from '../components/icon';
+import { Colors, useColors, useStyles } from '../lib/theme';
 
 type Entry = { id: string; date: string; weight: number };
 
@@ -17,6 +18,8 @@ function formatDate(date: string) {
 }
 
 export default function WeightScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -106,7 +109,7 @@ export default function WeightScreen() {
           <TextInput
             style={styles.input}
             placeholder={t("Today's weight (kg)")}
-            placeholderTextColor="#6B7280"
+            placeholderTextColor={colors.subtle}
             keyboardType="decimal-pad"
             maxLength={5}
             value={input}
@@ -136,7 +139,7 @@ export default function WeightScreen() {
             <View style={styles.rowRight}>
               <Text style={styles.rowWeight}>{entry.weight} kg</Text>
               <TouchableOpacity onPress={() => remove(entry)} hitSlop={12}>
-                <Icon name="close" color="#6B7280" />
+                <Icon name="close" color={colors.subtle} />
               </TouchableOpacity>
             </View>
           </View>
@@ -146,27 +149,28 @@ export default function WeightScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
-  back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24, paddingTop: 60 },
+  back: { color: colors.muted, fontSize: 16, marginBottom: 16 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: colors.text, marginBottom: 20 },
   inputRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  input: { flex: 1, minWidth: 0, backgroundColor: '#1C2333', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 16, borderWidth: 1, borderColor: '#2D3748' },
+  input: { flex: 1, minWidth: 0, backgroundColor: colors.card, borderRadius: 12, padding: 14, color: colors.text, fontSize: 16, borderWidth: 1, borderColor: colors.border },
   button: { backgroundColor: '#22C55E', borderRadius: 12, paddingHorizontal: 20, justifyContent: 'center' },
   buttonText: { color: '#FFFFFF', fontWeight: 'bold', fontSize: 15 },
-  empty: { color: '#9CA3AF', fontSize: 14, textAlign: 'center', marginTop: 24 },
-  card: { backgroundColor: '#1C2333', borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
-  change: { color: '#9CA3AF', fontSize: 13, textAlign: 'center', marginTop: 8 },
+  empty: { color: colors.muted, fontSize: 14, textAlign: 'center', marginTop: 24 },
+  card: { backgroundColor: colors.card, borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
+  change: { color: colors.muted, fontSize: 13, textAlign: 'center', marginTop: 8 },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 12,
     padding: 14,
-    marginBottom: 8, borderWidth: 1, borderColor: '#2D3748',
+    marginBottom: 8, borderWidth: 1, borderColor: colors.border,
   },
-  rowDate: { color: '#9CA3AF', fontSize: 15 },
+  rowDate: { color: colors.muted, fontSize: 15 },
   rowRight: { flexDirection: 'row', gap: 16 },
-  rowWeight: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
-  remove: { color: '#6B7280', fontSize: 15 },
+  rowWeight: { color: colors.text, fontSize: 15, fontWeight: 'bold' },
+  remove: { color: colors.subtle, fontSize: 15 },
 });

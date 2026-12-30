@@ -5,10 +5,12 @@ import { monthGrid } from '../lib/calendar';
 import { localDate } from '../lib/date';
 import { locale, t, useLanguage } from '../lib/i18n';
 import { supabase } from '../lib/supabase';
+import { Colors, useStyles } from '../lib/theme';
 
 type Workout = { id: string; name: string; date: string };
 
 export default function CalendarScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const [workouts, setWorkouts] = useState<Workout[]>([]);
@@ -73,7 +75,7 @@ export default function CalendarScreen() {
                 <View key={d} style={styles.cell}>
                   {day !== null && (
                     <View style={[styles.day, trained.has(dayKey(day)) && styles.dayTrained, dayKey(day) === today && styles.dayToday]}>
-                      <Text style={styles.dayText}>{day}</Text>
+                      <Text style={[styles.dayText, trained.has(dayKey(day)) && styles.dayTextTrained]}>{day}</Text>
                     </View>
                   )}
                 </View>
@@ -101,24 +103,26 @@ export default function CalendarScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
-  back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
-  card: { backgroundColor: '#1C2333', borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  dayTextTrained: { color: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24, paddingTop: 60 },
+  back: { color: colors.muted, fontSize: 16, marginBottom: 16 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: colors.text, marginBottom: 20 },
+  card: { backgroundColor: colors.card, borderRadius: 16, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
   monthRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, paddingHorizontal: 8 },
-  month: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold', textTransform: 'capitalize' },
-  arrow: { color: '#FFFFFF', fontSize: 28 },
-  arrowDisabled: { color: '#374151' },
+  month: { color: colors.text, fontSize: 16, fontWeight: 'bold', textTransform: 'capitalize' },
+  arrow: { color: colors.text, fontSize: 28 },
+  arrowDisabled: { color: colors.secondary },
   week: { flexDirection: 'row' },
-  weekday: { flex: 1, textAlign: 'center', color: '#6B7280', fontSize: 12, marginBottom: 4 },
+  weekday: { flex: 1, textAlign: 'center', color: colors.subtle, fontSize: 12, marginBottom: 4 },
   cell: { flex: 1, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
   day: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: 'transparent' },
   dayTrained: { backgroundColor: '#22C55E' },
-  dayToday: { borderColor: '#FFFFFF' },
-  dayText: { color: '#FFFFFF', fontSize: 14 },
-  count: { color: '#9CA3AF', fontSize: 14, marginBottom: 8 },
-  row: { backgroundColor: '#1C2333', borderRadius: 12, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#2D3748' },
-  rowName: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold', marginBottom: 2 },
-  rowDate: { color: '#9CA3AF', fontSize: 13 },
+  dayToday: { borderColor: colors.text },
+  dayText: { color: colors.text, fontSize: 14 },
+  count: { color: colors.muted, fontSize: 14, marginBottom: 8 },
+  row: { backgroundColor: colors.card, borderRadius: 12, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: colors.border },
+  rowName: { color: colors.text, fontSize: 15, fontWeight: 'bold', marginBottom: 2 },
+  rowDate: { color: colors.muted, fontSize: 13 },
 });

@@ -3,9 +3,12 @@ import { useEffect } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
 import { t, useLanguage } from '../lib/i18n';
+import { ThemePicker } from '../components/theme-picker';
 import { LanguagePicker } from '../components/language-picker';
+import { Colors, useStyles } from '../lib/theme';
 
 export default function StartScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
 
@@ -33,21 +36,24 @@ export default function StartScreen() {
         style={styles.buttonRegister}
         onPress={() => router.push('/register')}
       >
-        <Text style={styles.buttonText}>{t('Create account')}</Text>
+        <Text style={styles.buttonRegisterText}>{t('Create account')}</Text>
       </TouchableOpacity>
 
       <View style={styles.language}>
         <LanguagePicker />
+        <ThemePicker />
       </View>
 
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  buttonRegisterText: { color: colors.text, fontSize: 16, fontWeight: 'bold' },
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -57,12 +63,12 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 48, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 8,
   },
   tagline: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     marginBottom: 60,
   },
   buttonLogin: {
@@ -73,7 +79,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   buttonRegister: {
-    backgroundColor: '#374151',
+    backgroundColor: colors.secondary,
     paddingVertical: 14,
     paddingHorizontal: 60,
     borderRadius: 30,

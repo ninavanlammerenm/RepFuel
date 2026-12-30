@@ -3,12 +3,14 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
 import { t, useLanguage } from '../../lib/i18n';
+import { Colors, useStyles } from '../../lib/theme';
 
 const days = Array.from({ length: 31 }, (_, i) => i + 1);
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const years = Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i);
 
 export default function AgeScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const { setData } = useOnboarding();
@@ -96,10 +98,11 @@ export default function AgeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingBottom: 48,
     paddingTop: 100,
@@ -110,7 +113,7 @@ const styles = StyleSheet.create({
     left: 24,
   },
   backText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 16,
   },
   content: {
@@ -120,12 +123,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 40, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 12,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     marginBottom: 32,
   },
   pickerRow: {
@@ -136,13 +139,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   pickerLabel: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 13,
     textAlign: 'center',
     marginBottom: 8,
   },
   picker: {
-    backgroundColor: '#374151',
+    backgroundColor: colors.secondary,
     borderRadius: 12,
     height: 180,
   },
@@ -155,7 +158,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#22C55E',
   },
   pickerText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 15,
   },
   pickerTextSelected: {
@@ -174,7 +177,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonDisabled: {
-    backgroundColor: '#6B7280',
+    backgroundColor: colors.subtle,
   },
   continueText: {
     color: '#FFFFFF',
@@ -183,7 +186,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   footer: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 12,
     textAlign: 'center',
   },

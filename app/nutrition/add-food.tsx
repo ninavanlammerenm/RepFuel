@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 type FoodResult = {
   id: string;
@@ -25,6 +26,8 @@ type FoodResult = {
 };
 
 export default function AddFoodScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -82,7 +85,7 @@ export default function AddFoodScreen() {
         <TextInput
           style={styles.searchInput}
           placeholder={t('Search food...')}
-          placeholderTextColor="#4B5563"
+          placeholderTextColor={colors.faint}
           value={search}
           onChangeText={searchFood}
           returnKeyType="search"
@@ -183,29 +186,30 @@ export default function AddFoodScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingTop: 60 },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background, paddingTop: 60 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10, marginBottom: 8 },
-  closeText: { color: '#FFFFFF', fontSize: 20, fontWeight: 'bold', width: 28 },
-  searchInput: { flex: 1, backgroundColor: '#1C2333', borderRadius: 12, padding: 12, color: '#FFFFFF', fontSize: 15, borderWidth: 1, borderColor: '#2D3748' },
-  mealLabel: { color: '#6B7280', fontSize: 12, textAlign: 'center', marginBottom: 12, textTransform: 'uppercase', letterSpacing: 1 },
+  closeText: { color: colors.text, fontSize: 20, fontWeight: 'bold', width: 28 },
+  searchInput: { flex: 1, backgroundColor: colors.card, borderRadius: 12, padding: 12, color: colors.text, fontSize: 15, borderWidth: 1, borderColor: colors.border },
+  mealLabel: { color: colors.subtle, fontSize: 12, textAlign: 'center', marginBottom: 12, textTransform: 'uppercase', letterSpacing: 1 },
   emptyWrapper: { alignItems: 'center', paddingVertical: 40, gap: 12 },
-  emptyText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
-  emptySubText: { color: '#6B7280', fontSize: 14 },
-  resultRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: '#1C2333', gap: 12 },
-  resultRowPressed: { backgroundColor: '#1C2333' },
+  emptyText: { color: colors.text, fontSize: 16, fontWeight: 'bold' },
+  emptySubText: { color: colors.subtle, fontSize: 14 },
+  resultRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: colors.card, gap: 12 },
+  resultRowPressed: { backgroundColor: colors.card },
   foodLetterBadge: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#22C55E22', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#22C55E44' },
-  foodLetterText: { color: '#22C55E', fontSize: 18, fontWeight: 'bold' },
+  foodLetterText: { color: colors.greenText, fontSize: 18, fontWeight: 'bold' },
   resultInfo: { flex: 1 },
-  resultName: { color: '#FFFFFF', fontSize: 15, fontWeight: '600', marginBottom: 2 },
-  resultBrand: { color: '#6B7280', fontSize: 12, marginBottom: 2 },
+  resultName: { color: colors.text, fontSize: 15, fontWeight: '600', marginBottom: 2 },
+  resultBrand: { color: colors.subtle, fontSize: 12, marginBottom: 2 },
   resultMeta: { fontSize: 13 },
-  resultCalories: { color: '#22C55E', fontWeight: 'bold' },
-  resultDot: { color: '#4B5563' },
-  resultPer: { color: '#4B5563' },
-  arrow: { color: '#4B5563', fontSize: 22 },
-  barcodeButton: { width: 44, height: 44, backgroundColor: '#1C2333', borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#2D3748' },
-  manualButton: { backgroundColor: '#1C2333', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 24, borderWidth: 1, borderColor: '#22C55E' },
-  manualButtonBottom: { margin: 16, backgroundColor: '#1C2333', borderRadius: 12, paddingVertical: 14, alignItems: 'center', borderWidth: 1, borderColor: '#2D3748' },
-  manualButtonText: { color: '#22C55E', fontWeight: 'bold', fontSize: 14 },
+  resultCalories: { color: colors.greenText, fontWeight: 'bold' },
+  resultDot: { color: colors.faint },
+  resultPer: { color: colors.faint },
+  arrow: { color: colors.faint, fontSize: 22 },
+  barcodeButton: { width: 44, height: 44, backgroundColor: colors.card, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  manualButton: { backgroundColor: colors.card, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 24, borderWidth: 1, borderColor: '#22C55E' },
+  manualButtonBottom: { margin: 16, backgroundColor: colors.card, borderRadius: 12, paddingVertical: 14, alignItems: 'center', borderWidth: 1, borderColor: colors.border },
+  manualButtonText: { color: colors.greenText, fontWeight: 'bold', fontSize: 14 },
 });

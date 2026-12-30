@@ -6,8 +6,10 @@ import { useOnboarding } from '../../lib/OnboardingContext';
 import { supabase } from '../../lib/supabase';
 import { t, useLanguage } from '../../lib/i18n';
 import { calculateTargets } from '../../lib/targets';
+import { Colors, useStyles } from '../../lib/theme';
 
 export default function ResultsScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const { data } = useOnboarding();
@@ -104,10 +106,11 @@ export default function ResultsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingTop: 100,
     paddingBottom: 48,
@@ -118,17 +121,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 40, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 12,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     marginBottom: 16,
   },
   methodNote: {
     fontSize: 13,
-    color: '#22C55E',
+    color: colors.greenText,
     marginBottom: 20,
   },
   card: {
@@ -151,7 +154,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   note: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 13,
     textAlign: 'center',
     marginTop: 8,

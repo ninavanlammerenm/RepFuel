@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { locale, t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 type Workout = {
   id: string;
@@ -19,6 +20,8 @@ type Routine = {
 };
 
 export default function WorkoutsScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const [workouts, setWorkouts] = useState<Workout[]>([]);
@@ -140,7 +143,7 @@ export default function WorkoutsScreen() {
                   style={styles.deleteRoutineButton}
                   onPress={() => deleteRoutine(routine)}
                 >
-                  <Icon name="close" color="#6B7280" />
+                  <Icon name="close" color={colors.subtle} />
                 </TouchableOpacity>
                 <Text style={styles.routineCardName}>{routine.name}</Text>
                 <Text style={styles.routineCardMeta}>{routine.exercise_count}{' '}{t('exercises')}</Text>
@@ -194,17 +197,18 @@ export default function WorkoutsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 20,
     paddingTop: 60,
   },
   title: {
     fontSize: 34,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 20,
     letterSpacing: 0.5,
   },
@@ -227,35 +231,35 @@ const styles = StyleSheet.create({
   },
   routineButton: {
     flex: 1,
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     paddingVertical: 18,
     borderRadius: 16,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   routineButtonText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 15,
     fontWeight: 'bold',
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 14,
   },
   routineScroll: {
     marginBottom: 32,
   },
   routineCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 16,
     marginRight: 12,
     width: 150,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
     borderTopColor: '#22C55E',
     borderTopWidth: 3,
   },
@@ -269,20 +273,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   deleteRoutineText: {
-    color: '#4B5563',
+    color: colors.faint,
     fontSize: 14,
     fontWeight: 'bold',
   },
   routineCardName: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 4,
     marginTop: 20,
   },
   routineCardMeta: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subtle,
     marginBottom: 16,
   },
   routineCardButtons: {
@@ -291,15 +295,15 @@ const styles = StyleSheet.create({
   },
   editRoutineButton: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     borderRadius: 8,
     paddingVertical: 6,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   editRoutineText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 12,
     fontWeight: 'bold',
   },
@@ -316,7 +320,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   workoutCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 16,
     marginBottom: 10,
@@ -324,17 +328,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   workoutName: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 4,
   },
   workoutMeta: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subtle,
   },
   workoutRight: {
     alignItems: 'flex-end',
@@ -342,30 +346,30 @@ const styles = StyleSheet.create({
   },
   workoutDuration: {
     fontSize: 13,
-    color: '#22C55E',
+    color: colors.greenText,
     fontWeight: 'bold',
   },
   arrow: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 16,
   },
   emptyCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 32,
     marginBottom: 24,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   emptyText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 4,
   },
   emptySubText: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 14,
   },
 });

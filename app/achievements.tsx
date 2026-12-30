@@ -6,8 +6,11 @@ import { t, useLanguage } from '../lib/i18n';
 import { longestStreak } from '../lib/streak';
 import { supabase } from '../lib/supabase';
 import { IconBadge } from '../components/icon';
+import { Colors, useColors, useStyles } from '../lib/theme';
 
 export default function AchievementsScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const [stats, setStats] = useState<Stats | null>(null);
@@ -51,7 +54,7 @@ export default function AchievementsScreen() {
           const earned = item.current >= item.target;
           return (
             <View key={item.id} style={[styles.card, earned && styles.cardEarned]}>
-              <IconBadge name={item.icon} color={earned ? '#22C55E' : '#6B7280'} size={44} />
+              <IconBadge name={item.icon} color={earned ? colors.greenText : colors.subtle} size={44} />
               <View style={styles.info}>
                 <Text style={styles.name}>{t(item.title)}</Text>
                 <Text style={styles.description}>{t(item.description)}</Text>
@@ -68,16 +71,17 @@ export default function AchievementsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
-  back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 4 },
-  subtitle: { fontSize: 14, color: '#9CA3AF', marginBottom: 20 },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24, paddingTop: 60 },
+  back: { color: colors.muted, fontSize: 16, marginBottom: 16 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: colors.text, marginBottom: 4 },
+  subtitle: { fontSize: 14, color: colors.muted, marginBottom: 20 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 14,
     marginBottom: 8,
@@ -86,9 +90,9 @@ const styles = StyleSheet.create({
   },
   cardEarned: { borderColor: '#22C55E' },
   info: { flex: 1 },
-  name: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
-  description: { color: '#9CA3AF', fontSize: 13, marginBottom: 8 },
-  bar: { height: 4, backgroundColor: '#374151', borderRadius: 2 },
+  name: { color: colors.text, fontSize: 15, fontWeight: 'bold' },
+  description: { color: colors.muted, fontSize: 13, marginBottom: 8 },
+  bar: { height: 4, backgroundColor: colors.secondary, borderRadius: 2 },
   fill: { height: 4, backgroundColor: '#22C55E', borderRadius: 2 },
-  progress: { color: '#9CA3AF', fontSize: 13, fontWeight: 'bold', minWidth: 36, textAlign: 'right' },
+  progress: { color: colors.muted, fontSize: 13, fontWeight: 'bold', minWidth: 36, textAlign: 'right' },
 });

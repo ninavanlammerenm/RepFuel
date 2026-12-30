@@ -3,8 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
 import { t, useLanguage } from '../lib/i18n';
+import { Colors, useColors, useStyles } from '../lib/theme';
 
 export default function LoginScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -66,7 +69,7 @@ export default function LoginScreen() {
         <TextInput
           style={styles.input}
           placeholder={t('Email address')}
-          placeholderTextColor="#9CA3AF"
+          placeholderTextColor={colors.muted}
           keyboardType="email-address"
           value={email}
           onChangeText={setEmail}
@@ -76,7 +79,7 @@ export default function LoginScreen() {
         <TextInput
           style={styles.input}
           placeholder={t('Password')}
-          placeholderTextColor="#9CA3AF"
+          placeholderTextColor={colors.muted}
           secureTextEntry
           value={password}
           onChangeText={setPassword}
@@ -100,10 +103,11 @@ export default function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -114,31 +118,31 @@ const styles = StyleSheet.create({
     left: 24,
   },
   backText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 16,
   },
   title: {
     fontSize: 28, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     marginBottom: 40,
   },
   input: {
     width: '100%',
-    backgroundColor: '#374151',
-    color: '#FFFFFF',
+    backgroundColor: colors.secondary,
+    color: colors.text,
     padding: 16,
     borderRadius: 12,
     marginBottom: 16,
     fontSize: 16,
   },
   forgotPassword: {
-    color: '#22C55E',
+    color: colors.greenText,
     fontSize: 14,
     marginBottom: 24,
   },

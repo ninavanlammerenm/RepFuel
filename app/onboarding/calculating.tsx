@@ -2,8 +2,10 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Colors, useStyles } from '../../lib/theme';
 
 export default function CalculatingScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const spinAnim = useRef(new Animated.Value(0)).current;
@@ -41,10 +43,11 @@ export default function CalculatingScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -52,13 +55,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 40, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 16,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     textAlign: 'center',
     marginBottom: 60,
   },
@@ -67,7 +70,7 @@ const styles = StyleSheet.create({
     height: 60,
     borderRadius: 30,
     borderWidth: 4,
-    borderColor: '#374151',
+    borderColor: colors.secondary,
     borderTopColor: '#22C55E',
   },
 });

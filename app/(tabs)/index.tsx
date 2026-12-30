@@ -8,8 +8,10 @@ import { useProfile } from '../../lib/useProfile';
 import { locale, t, useLanguage } from '../../lib/i18n';
 import { CalorieRing } from '../../components/calorie-ring';
 import { IconBadge, IconName } from '../../components/icon';
+import { Colors, useStyles } from '../../lib/theme';
 
 function ProgressBar({ current, target, color }: { current: number; target: number; color: string }) {
+  const styles = useStyles(makeStyles);
   const percentage = Math.min((current / target) * 100, 100);
   return (
     <View style={styles.progressBarBackground}>
@@ -25,6 +27,7 @@ function MacroCard({ icon, label, current, target, color }: {
   target: number;
   color: string;
 }) {
+  const styles = useStyles(makeStyles);
   return (
     <View style={styles.macroCard}>
       <IconBadge name={icon} color={color} size={32} />
@@ -36,6 +39,7 @@ function MacroCard({ icon, label, current, target, color }: {
 }
 
 export default function HomeScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const { profile } = useProfile();
@@ -173,10 +177,11 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingTop: 60,
   },
@@ -185,23 +190,23 @@ const styles = StyleSheet.create({
   },
   greeting: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
   },
   name: {
     fontSize: 32, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
   },
   date: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subtle,
     marginTop: 2,
   },
   calorieCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
-    marginBottom: 24, borderWidth: 1, borderColor: '#2D3748',
+    marginBottom: 24, borderWidth: 1, borderColor: colors.border,
   },
   calorieRow: {
     flexDirection: 'row',
@@ -212,26 +217,26 @@ const styles = StyleSheet.create({
   calorieLabel: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
   },
   calorieValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#22C55E',
+    color: colors.greenText,
   },
   calorieTarget: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontWeight: 'normal',
   },
   calorieRemaining: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 13,
     marginTop: 8,
     textAlign: 'right',
   },
   progressBarBackground: {
     height: 8,
-    backgroundColor: '#374151',
+    backgroundColor: colors.secondary,
     borderRadius: 4,
     overflow: 'hidden',
   },
@@ -242,7 +247,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 12,
   },
   macroRow: {
@@ -252,52 +257,52 @@ const styles = StyleSheet.create({
   },
   macroCard: {
     flex: 1,
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 12,
     alignItems: 'center',
-    gap: 4, borderWidth: 1, borderColor: '#2D3748',
+    gap: 4, borderWidth: 1, borderColor: colors.border,
   },
   macroEmoji: {
     fontSize: 20,
   },
   macroLabel: {
     fontSize: 12,
-    color: '#9CA3AF',
+    color: colors.muted,
   },
   macroValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
   },
   macroTarget: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subtle,
     fontWeight: 'normal',
   },
   workoutCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   workoutTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#9CA3AF',
+    color: colors.muted,
   },
   workoutSubtitle: {
     fontSize: 14,
-    color: '#22C55E',
+    color: colors.greenText,
     marginTop: 4,
   },
   progressCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
-    marginBottom: 32, borderWidth: 1, borderColor: '#2D3748',
+    marginBottom: 32, borderWidth: 1, borderColor: colors.border,
   },
   progressRow: {
     flexDirection: 'row',
@@ -307,15 +312,15 @@ const styles = StyleSheet.create({
   },
   progressLabel: {
     fontSize: 15,
-    color: '#9CA3AF',
+    color: colors.muted,
   },
   progressValue: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
   },
   divider: {
     height: 1,
-    backgroundColor: '#374151',
+    backgroundColor: colors.secondary,
   },
 });

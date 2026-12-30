@@ -6,10 +6,13 @@ import { useProfile } from '../../lib/useProfile';
 import { useRecords } from '../../lib/useRecords';
 import { locale, t, useLanguage } from '../../lib/i18n';
 import { GOAL_LABELS } from '../../lib/targets';
+import { ThemePicker } from '../../components/theme-picker';
 import { LanguagePicker } from '../../components/language-picker';
 import { IconBadge } from '../../components/icon';
+import { Colors, useStyles } from '../../lib/theme';
 
 export default function ProfileScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
@@ -178,6 +181,9 @@ export default function ProfileScreen() {
         <Text style={styles.sectionTitle}>{t('Language')}</Text>
         <LanguagePicker />
 
+        <Text style={styles.sectionTitle}>{t('Appearance')}</Text>
+        <ThemePicker />
+
         <Text style={styles.sectionTitle}>{t('About')}</Text>
 
         <View style={styles.infoCard}>
@@ -206,28 +212,29 @@ export default function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   labelRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingTop: 60,
   },
   title: {
     fontSize: 32, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 24,
   },
   avatarCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
     marginBottom: 24,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16, borderWidth: 1, borderColor: '#2D3748',
+    gap: 16, borderWidth: 1, borderColor: colors.border,
   },
   avatar: {
     width: 60,
@@ -245,24 +252,24 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 4,
   },
   email: {
     fontSize: 14,
-    color: '#9CA3AF',
+    color: colors.muted,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 12,
   },
   infoCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 4,
-    marginBottom: 24, borderWidth: 1, borderColor: '#2D3748',
+    marginBottom: 24, borderWidth: 1, borderColor: colors.border,
   },
   infoRow: {
     flexDirection: 'row',
@@ -273,23 +280,23 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 15,
-    color: '#FFFFFF',
+    color: colors.text,
   },
   infoValue: {
     fontSize: 15,
-    color: '#9CA3AF',
+    color: colors.muted,
   },
   arrow: {
-    color: '#22C55E',
+    color: colors.greenText,
     fontSize: 18,
   },
   divider: {
     height: 1,
-    backgroundColor: '#374151',
+    backgroundColor: colors.secondary,
     marginHorizontal: 16,
   },
   logoutButton: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     paddingVertical: 16,
     borderRadius: 16,
     alignItems: 'center',
@@ -303,11 +310,11 @@ const styles = StyleSheet.create({
     marginBottom: 40,
   },
   deleteText: {
-    color: '#F87171',
+    color: colors.redText,
     fontSize: 14,
   },
   logoutText: {
-    color: '#F87171',
+    color: colors.redText,
     fontSize: 16,
     fontWeight: 'bold',
   },

@@ -1,5 +1,6 @@
 import { useWindowDimensions } from 'react-native';
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
+import { useColors } from '../lib/theme';
 
 const HEIGHT = 220;
 const LEFT = 40;
@@ -7,6 +8,7 @@ const PAD = 14;
 
 // Simpele lijngrafiek, oudste punt links.
 export function LineChart({ points }: { points: { date: string; weight: number }[] }) {
+  const colors = useColors();
   // 24px schermrand en 12px kaartrand aan beide kanten
   const width = useWindowDimensions().width - 72;
   const weights = points.map((point) => point.weight);
@@ -21,10 +23,10 @@ export function LineChart({ points }: { points: { date: string; weight: number }
   return (
     <Svg width={width} height={HEIGHT}>
       {lines.map((weight) => (
-        <Line key={`line${weight}`} x1={LEFT} x2={width} y1={y(weight)} y2={y(weight)} stroke="#374151" />
+        <Line key={`line${weight}`} x1={LEFT} x2={width} y1={y(weight)} y2={y(weight)} stroke={colors.secondary} />
       ))}
       {lines.map((weight) => (
-        <SvgText key={`label${weight}`} x={0} y={y(weight) + 4} fill="#9CA3AF" fontSize={12}>
+        <SvgText key={`label${weight}`} x={0} y={y(weight) + 4} fill={colors.muted} fontSize={12}>
           {weight}
         </SvgText>
       ))}

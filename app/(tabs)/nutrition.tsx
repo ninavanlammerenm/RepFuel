@@ -9,6 +9,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { locale, t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
 import * as Haptics from 'expo-haptics';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 const TARGET_WATER = 8;
 
@@ -31,6 +32,7 @@ type NutritionLog = {
 };
 
 function ProgressBar({ current, target, color }: { current: number; target: number; color: string }) {
+  const styles = useStyles(makeStyles);
   const percentage = Math.min((current / target) * 100, 100);
   return (
     <View style={styles.progressBarBackground}>
@@ -40,6 +42,8 @@ function ProgressBar({ current, target, color }: { current: number; target: numb
 }
 
 function MacroRing({ label, current, target, color }: { label: string; current: number; target: number; color: string }) {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   const size = 80;
   const strokeWidth = 7;
   const radius = (size - strokeWidth) / 2;
@@ -55,7 +59,7 @@ function MacroRing({ label, current, target, color }: { label: string; current: 
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke="#2D3748"
+            stroke={colors.border}
             strokeWidth={strokeWidth}
             fill="none"
           />
@@ -104,6 +108,8 @@ function getDateString(date: Date): string {
 }
 
 export default function NutritionScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const { profile } = useProfile();
@@ -206,7 +212,7 @@ export default function NutritionScreen() {
             </View>
             <View style={styles.calorieDivider} />
             <View style={styles.calorieBlock}>
-              <Text style={[styles.calorieBigNumber, { color: caloriesRemaining >= 0 ? '#22C55E' : '#F87171' }]}>
+              <Text style={[styles.calorieBigNumber, { color: caloriesRemaining >= 0 ? colors.greenText : colors.redText }]}>
                 {Math.abs(caloriesRemaining)}
               </Text>
               <Text style={styles.calorieSubLabel}>
@@ -224,9 +230,9 @@ export default function NutritionScreen() {
 
         {/* Macro cirkels */}
         <View style={styles.macroRingRow}>
-          <MacroRing label={t('Protein')} current={totalProtein} target={TARGET_PROTEIN} color="#34D399" />
-          <MacroRing label={t('Carbs')} current={totalCarbs} target={TARGET_CARBS} color="#A78BFA" />
-          <MacroRing label={t('Fat')} current={totalFat} target={TARGET_FAT} color="#FBBF24" />
+          <MacroRing label={t('Protein')} current={totalProtein} target={TARGET_PROTEIN} color={colors.mint} />
+          <MacroRing label={t('Carbs')} current={totalCarbs} target={TARGET_CARBS} color={colors.violet} />
+          <MacroRing label={t('Fat')} current={totalFat} target={TARGET_FAT} color={colors.amber} />
         </View>
 
         {/* Water */}
@@ -245,7 +251,7 @@ export default function NutritionScreen() {
                   addWater(i);
                 }}
               >
-                <Icon name={i < water ? 'water' : 'water-outline'} color={i < water ? '#60A5FA' : '#6B7280'} />
+                <Icon name={i < water ? 'water' : 'water-outline'} color={i < water ? '#60A5FA' : colors.subtle} />
               </TouchableOpacity>
             ))}
           </View>
@@ -287,18 +293,18 @@ export default function NutritionScreen() {
                   <View style={styles.foodInfo}>
                     <Text style={styles.foodName} numberOfLines={1}>{log.food_name}</Text>
                     <View style={styles.foodMacroRow}>
-                      <Text style={[styles.foodMacroTag, { color: '#22C55E' }]}>{log.calories} kcal</Text>
+                      <Text style={[styles.foodMacroTag, { color: colors.greenText }]}>{log.calories} kcal</Text>
                       <Text style={styles.foodMacroDot}>·</Text>
-                      <Text style={[styles.foodMacroTag, { color: '#34D399' }]}>P {log.protein}g</Text>
+                      <Text style={[styles.foodMacroTag, { color: colors.mint }]}>P {log.protein}g</Text>
                       <Text style={styles.foodMacroDot}>·</Text>
-                      <Text style={[styles.foodMacroTag, { color: '#A78BFA' }]}>C {log.carbs}g</Text>
+                      <Text style={[styles.foodMacroTag, { color: colors.violet }]}>C {log.carbs}g</Text>
                       <Text style={styles.foodMacroDot}>·</Text>
-                      <Text style={[styles.foodMacroTag, { color: '#FBBF24' }]}>F {log.fat}g</Text>
+                      <Text style={[styles.foodMacroTag, { color: colors.amber }]}>F {log.fat}g</Text>
                     </View>
                   </View>
 
                   <TouchableOpacity onPress={() => deleteLog(log.id)} style={styles.deleteButton}>
-                    <Icon name="close" color="#6B7280" />
+                    <Icon name="close" color={colors.subtle} />
                   </TouchableOpacity>
                 </View>
               ))}
@@ -322,71 +328,72 @@ export default function NutritionScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 20, paddingTop: 60 },
-  title: { fontSize: 34, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 16, letterSpacing: 0.5 },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: 60 },
+  title: { fontSize: 34, fontWeight: 'bold', color: colors.text, marginBottom: 16, letterSpacing: 0.5 },
 
   // Datum navigator
-  dateNav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#1C2333', borderRadius: 14, paddingVertical: 10, paddingHorizontal: 16, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
+  dateNav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.card, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 16, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
   dateNavArrow: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
   dateNavArrowDisabled: { opacity: 0.3 },
-  dateNavArrowText: { color: '#FFFFFF', fontSize: 26, fontWeight: '300' },
-  dateNavArrowTextDisabled: { color: '#4B5563' },
-  dateNavLabel: { fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' },
+  dateNavArrowText: { color: colors.text, fontSize: 26, fontWeight: '300' },
+  dateNavArrowTextDisabled: { color: colors.faint },
+  dateNavLabel: { fontSize: 16, fontWeight: 'bold', color: colors.text },
 
   // Calorie kaart
-  calorieCard: { backgroundColor: '#1C2333', borderRadius: 20, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: '#2D3748' },
+  calorieCard: { backgroundColor: colors.card, borderRadius: 20, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: colors.border },
   calorieTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   calorieBlock: { flex: 1, alignItems: 'center' },
-  calorieBigNumber: { fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },
-  calorieSubLabel: { fontSize: 11, color: '#6B7280', textAlign: 'center', marginTop: 2 },
-  calorieDivider: { width: 1, height: 40, backgroundColor: '#2D3748' },
+  calorieBigNumber: { fontSize: 24, fontWeight: 'bold', color: colors.text, textAlign: 'center' },
+  calorieSubLabel: { fontSize: 11, color: colors.subtle, textAlign: 'center', marginTop: 2 },
+  calorieDivider: { width: 1, height: 40, backgroundColor: colors.border },
 
   // Progress bar
-  progressBarBackground: { height: 8, backgroundColor: '#2D3748', borderRadius: 4, overflow: 'hidden' },
+  progressBarBackground: { height: 8, backgroundColor: colors.border, borderRadius: 4, overflow: 'hidden' },
   progressBarFill: { height: 8, borderRadius: 4 },
 
   // Macro ringen
   macroRingRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 16, gap: 10 },
-  macroRingItem: { flex: 1, backgroundColor: '#1C2333', borderRadius: 16, padding: 14, alignItems: 'center', borderWidth: 1, borderColor: '#2D3748' },
+  macroRingItem: { flex: 1, backgroundColor: colors.card, borderRadius: 16, padding: 14, alignItems: 'center', borderWidth: 1, borderColor: colors.border },
   macroRingNumber: { fontSize: 15, fontWeight: 'bold' },
-  macroRingUnit: { fontSize: 10, color: '#6B7280' },
-  macroRingLabel: { fontSize: 12, fontWeight: 'bold', color: '#FFFFFF', marginTop: 8, marginBottom: 2 },
-  macroRingTarget: { fontSize: 11, color: '#4B5563' },
+  macroRingUnit: { fontSize: 10, color: colors.subtle },
+  macroRingLabel: { fontSize: 12, fontWeight: 'bold', color: colors.text, marginTop: 8, marginBottom: 2 },
+  macroRingTarget: { fontSize: 11, color: colors.faint },
 
   // Water
-  waterCard: { backgroundColor: '#1C2333', borderRadius: 20, padding: 16, marginBottom: 24, borderWidth: 1, borderColor: '#2D3748' },
+  waterCard: { backgroundColor: colors.card, borderRadius: 20, padding: 16, marginBottom: 24, borderWidth: 1, borderColor: colors.border },
   waterTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
-  waterTitle: { fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' },
-  waterCount: { fontSize: 13, color: '#6B7280' },
+  waterTitle: { fontSize: 16, fontWeight: 'bold', color: colors.text },
+  waterCount: { fontSize: 13, color: colors.subtle },
   waterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 4 },
-  waterGlass: { width: 40, height: 40, borderRadius: 10, backgroundColor: '#242D3F', alignItems: 'center', justifyContent: 'center' },
-  waterGlassFilled: { backgroundColor: '#1E3A8A' },
-  waterDone: { color: '#22C55E', fontSize: 13, marginTop: 10, fontWeight: 'bold', textAlign: 'center' },
+  waterGlass: { width: 40, height: 40, borderRadius: 10, backgroundColor: colors.waterEmpty, alignItems: 'center', justifyContent: 'center' },
+  waterGlassFilled: { backgroundColor: colors.waterFull },
+  waterDone: { color: colors.greenText, fontSize: 13, marginTop: 10, fontWeight: 'bold', textAlign: 'center' },
 
   // Maaltijden
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 12 },
-  mealCard: { backgroundColor: '#1C2333', borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#2D3748' },
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text, marginBottom: 12 },
+  mealCard: { backgroundColor: colors.card, borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
   mealHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  mealName: { fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' },
-  mealCalories: { fontSize: 13, color: '#4B5563' },
-  mealCaloriesActive: { color: '#22C55E' },
+  mealName: { fontSize: 16, fontWeight: 'bold', color: colors.text },
+  mealCalories: { fontSize: 13, color: colors.faint },
+  mealCaloriesActive: { color: colors.greenText },
 
   // Food rij
-  foodRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#2D3748', gap: 12 },
+  foodRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.border, gap: 12 },
   foodImageWrapper: { width: 44, height: 44 },
   foodImage: { width: 44, height: 44, borderRadius: 10 },
   foodImagePlaceholder: { width: 44, height: 44, borderRadius: 10, backgroundColor: '#22C55E22', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#22C55E44' },
-  foodImagePlaceholderText: { color: '#22C55E', fontSize: 18, fontWeight: 'bold' },
+  foodImagePlaceholderText: { color: colors.greenText, fontSize: 18, fontWeight: 'bold' },
   foodInfo: { flex: 1 },
-  foodName: { fontSize: 14, fontWeight: '600', color: '#FFFFFF', marginBottom: 4 },
+  foodName: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 4 },
   foodMacroRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4 },
   foodMacroTag: { fontSize: 11, fontWeight: '600' },
-  foodMacroDot: { fontSize: 11, color: '#4B5563' },
+  foodMacroDot: { fontSize: 11, color: colors.faint },
   deleteButton: { padding: 4 },
-  deleteText: { color: '#4B5563', fontSize: 14 },
+  deleteText: { color: colors.faint, fontSize: 14 },
 
   // Add food
-  addFoodButton: { marginTop: 10, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: '#2D3748', borderStyle: 'dashed', alignItems: 'center' },
-  addFoodText: { color: '#6B7280', fontSize: 13 },
+  addFoodButton: { marginTop: 10, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed', alignItems: 'center' },
+  addFoodText: { color: colors.subtle, fontSize: 13 },
 });

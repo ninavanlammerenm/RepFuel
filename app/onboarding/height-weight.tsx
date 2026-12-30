@@ -3,8 +3,11 @@ import { useState } from 'react';
 import { Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
 import { t, useLanguage } from '../../lib/i18n';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 export default function HeightWeightScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const { setData } = useOnboarding();
@@ -34,7 +37,7 @@ export default function HeightWeightScreen() {
           <TextInput
             style={styles.input}
             placeholder={t('e.g. 180')}
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={colors.muted}
             keyboardType="numeric"
             value={height}
             onChangeText={setHeight}
@@ -45,7 +48,7 @@ export default function HeightWeightScreen() {
           <TextInput
             style={styles.input}
             placeholder={t('e.g. 75')}
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={colors.muted}
             keyboardType="decimal-pad"
             value={weight}
             onChangeText={setWeight}
@@ -68,10 +71,11 @@ export default function HeightWeightScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingBottom: 48,
     paddingTop: 100,
@@ -82,7 +86,7 @@ const styles = StyleSheet.create({
     left: 24,
   },
   backText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 16,
   },
   content: {
@@ -92,23 +96,23 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 40, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 12,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     marginBottom: 32,
   },
   label: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 14,
     marginBottom: 8,
   },
   input: {
     width: '100%',
-    backgroundColor: '#374151',
-    color: '#FFFFFF',
+    backgroundColor: colors.secondary,
+    color: colors.text,
     padding: 16,
     borderRadius: 12,
     fontSize: 24,
@@ -127,7 +131,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonDisabled: {
-    backgroundColor: '#6B7280',
+    backgroundColor: colors.subtle,
   },
   continueText: {
     color: '#FFFFFF',
@@ -136,7 +140,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   footer: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 12,
     textAlign: 'center',
   },

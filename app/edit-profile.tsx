@@ -6,6 +6,7 @@ import { t, useLanguage } from '../lib/i18n';
 import { toNumber } from '../lib/number';
 import { supabase } from '../lib/supabase';
 import { ACTIVITY_LABELS, calculateTargets, GOAL_LABELS } from '../lib/targets';
+import { Colors, useColors, useStyles } from '../lib/theme';
 
 type Form = {
   name: string;
@@ -26,6 +27,8 @@ function Field({ label, value, onChange, numeric = true }: {
   onChange: (value: string) => void;
   numeric?: boolean;
 }) {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -36,7 +39,7 @@ function Field({ label, value, onChange, numeric = true }: {
         keyboardType={numeric ? 'decimal-pad' : 'default'}
         maxLength={numeric ? 5 : 40}
         placeholder="-"
-        placeholderTextColor="#6B7280"
+        placeholderTextColor={colors.subtle}
       />
     </View>
   );
@@ -47,11 +50,12 @@ function Choices({ options, selected, onSelect }: {
   selected: string;
   onSelect: (id: string) => void;
 }) {
+  const styles = useStyles(makeStyles);
   return (
     <View style={styles.choices}>
       {Object.entries(options).map(([id, label]) => (
         <TouchableOpacity key={id} style={[styles.choice, selected === id && styles.choiceSelected]} onPress={() => onSelect(id)}>
-          <Text style={styles.choiceText}>{t(label)}</Text>
+          <Text style={[styles.choiceText, selected === id && styles.choiceTextSelected]}>{t(label)}</Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -59,6 +63,7 @@ function Choices({ options, selected, onSelect }: {
 }
 
 export default function EditProfileScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
   const [form, setForm] = useState<Form | null>(null);
@@ -193,20 +198,22 @@ export default function EditProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D1117', paddingHorizontal: 24, paddingTop: 60 },
-  back: { color: '#9CA3AF', fontSize: 16, marginBottom: 16 },
-  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 20 },
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
+  choiceTextSelected: { color: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24, paddingTop: 60 },
+  back: { color: colors.muted, fontSize: 16, marginBottom: 16 },
+  title: { fontSize: 32, letterSpacing: -0.5, fontWeight: 'bold', color: colors.text, marginBottom: 20 },
   field: { marginBottom: 12 },
-  label: { color: '#9CA3AF', fontSize: 13, marginBottom: 6 },
-  input: { backgroundColor: '#1C2333', borderRadius: 12, padding: 14, color: '#FFFFFF', fontSize: 16, borderWidth: 1, borderColor: '#2D3748' },
-  section: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', marginTop: 12, marginBottom: 12 },
+  label: { color: colors.muted, fontSize: 13, marginBottom: 6 },
+  input: { backgroundColor: colors.card, borderRadius: 12, padding: 14, color: colors.text, fontSize: 16, borderWidth: 1, borderColor: colors.border },
+  section: { color: colors.text, fontSize: 18, fontWeight: 'bold', marginTop: 12, marginBottom: 12 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  choice: { backgroundColor: '#374151', borderRadius: 20, paddingVertical: 8, paddingHorizontal: 16 },
+  choice: { backgroundColor: colors.secondary, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 16 },
   choiceSelected: { backgroundColor: '#22C55E' },
-  choiceText: { color: '#FFFFFF', fontSize: 14 },
-  secondary: { backgroundColor: '#374151', borderRadius: 12, padding: 14, alignItems: 'center', marginBottom: 16 },
-  secondaryText: { color: '#FFFFFF', fontWeight: 'bold', fontSize: 15 },
+  choiceText: { color: colors.text, fontSize: 14 },
+  secondary: { backgroundColor: colors.secondary, borderRadius: 12, padding: 14, alignItems: 'center', marginBottom: 16 },
+  secondaryText: { color: colors.text, fontWeight: 'bold', fontSize: 15 },
   button: { backgroundColor: '#22C55E', borderRadius: 30, padding: 16, alignItems: 'center', marginTop: 16, marginBottom: 48 },
   buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
 });

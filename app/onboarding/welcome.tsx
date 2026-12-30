@@ -1,8 +1,10 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
+import { Colors, useStyles } from '../../lib/theme';
 
 export default function WelcomeScreen() {
+  const styles = useStyles(makeStyles);
   useLanguage();
   const router = useRouter();
 
@@ -29,10 +31,11 @@ export default function WelcomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     justifyContent: 'space-between',
     paddingBottom: 48,
@@ -45,12 +48,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 42, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 16,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9CA3AF',
+    color: colors.muted,
     lineHeight: 24,
   },
   bottom: {
@@ -72,7 +75,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   footer: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 12,
     textAlign: 'center',
   },

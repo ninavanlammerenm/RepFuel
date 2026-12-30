@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { t, useLanguage } from '../../lib/i18n';
 import { Icon } from '../../components/icon';
+import { Colors, useColors, useStyles } from '../../lib/theme';
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -30,6 +31,8 @@ type Exercise = {
 };
 
 export default function WorkoutDetailScreen() {
+  const styles = useStyles(makeStyles);
+  const colors = useColors();
   useLanguage();
   const router = useRouter();
   const { id, name: workoutName } = useLocalSearchParams();
@@ -156,7 +159,7 @@ export default function WorkoutDetailScreen() {
           style={styles.titleInput}
           value={editedName}
           onChangeText={setEditedName}
-          placeholderTextColor="#4B5563"
+          placeholderTextColor={colors.faint}
         />
       ) : (
         <Text style={styles.title}>{workoutName || t('Workout')}</Text>
@@ -178,10 +181,10 @@ export default function WorkoutDetailScreen() {
                     value={exercise.name}
                     onChangeText={(value) => updateExercise(exercise.id, 'name', value)}
                     placeholder={t('Exercise name')}
-                    placeholderTextColor="#4B5563"
+                    placeholderTextColor={colors.faint}
                   />
                   <TouchableOpacity onPress={() => removeExercise(exercise.id)}>
-                    <Icon name="close" color="#6B7280" />
+                    <Icon name="close" color={colors.subtle} />
                   </TouchableOpacity>
                 </View>
                 <View style={styles.row}>
@@ -192,7 +195,7 @@ export default function WorkoutDetailScreen() {
                       value={String(exercise.sets)}
                       onChangeText={(value) => updateExercise(exercise.id, 'sets', value)}
                       keyboardType="numeric"
-                      placeholderTextColor="#4B5563"
+                      placeholderTextColor={colors.faint}
                     />
                   </View>
                   <View style={styles.statInput}>
@@ -202,7 +205,7 @@ export default function WorkoutDetailScreen() {
                       value={String(exercise.reps)}
                       onChangeText={(value) => updateExercise(exercise.id, 'reps', value)}
                       keyboardType="numeric"
-                      placeholderTextColor="#4B5563"
+                      placeholderTextColor={colors.faint}
                     />
                   </View>
                   <View style={styles.statInput}>
@@ -212,7 +215,7 @@ export default function WorkoutDetailScreen() {
                       value={String(exercise.weight)}
                       onChangeText={(value) => updateExercise(exercise.id, 'weight', value)}
                       keyboardType="numeric"
-                      placeholderTextColor="#4B5563"
+                      placeholderTextColor={colors.faint}
                     />
                   </View>
                 </View>
@@ -256,10 +259,11 @@ export default function WorkoutDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Colors) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     paddingHorizontal: 20,
     paddingTop: 60,
   },
@@ -270,7 +274,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   backText: {
-    color: '#9CA3AF',
+    color: colors.muted,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -280,7 +284,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelText: {
-    color: '#F87171',
+    color: colors.redText,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -296,52 +300,52 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   editButton: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     paddingVertical: 8,
     paddingHorizontal: 20,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   editButtonText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 15,
     fontWeight: 'bold',
   },
   title: {
     fontSize: 28, letterSpacing: -0.5,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 24,
   },
   titleInput: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 24,
     borderBottomWidth: 1,
-    borderBottomColor: '#1C2333',
+    borderBottomColor: colors.card,
     paddingBottom: 10,
   },
   loadingText: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 16,
     textAlign: 'center',
     marginTop: 40,
   },
   emptyText: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 16,
     textAlign: 'center',
     marginTop: 40,
   },
   exerciseCard: {
-    backgroundColor: '#1C2333',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   exerciseHeader: {
     flexDirection: 'row',
@@ -366,16 +370,16 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
   },
   exerciseNameInput: {
     flex: 1,
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
   },
   removeText: {
-    color: '#4B5563',
+    color: colors.faint,
     fontSize: 16,
   },
   statsRow: {
@@ -384,22 +388,22 @@ const styles = StyleSheet.create({
   },
   statBadge: {
     flex: 1,
-    backgroundColor: '#0D1117',
+    backgroundColor: colors.background,
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   statValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text,
     marginBottom: 2,
   },
   statLabel: {
     fontSize: 11,
-    color: '#6B7280',
+    color: colors.subtle,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -411,7 +415,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   inputLabel: {
-    color: '#4B5563',
+    color: colors.faint,
     fontSize: 11,
     fontWeight: 'bold',
     letterSpacing: 0.5,
@@ -419,18 +423,18 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   input: {
-    backgroundColor: '#0D1117',
-    color: '#FFFFFF',
+    backgroundColor: colors.background,
+    color: colors.text,
     padding: 10,
     borderRadius: 10,
     fontSize: 15,
     textAlign: 'center',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
   },
   addButton: {
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: colors.border,
     borderStyle: 'dashed',
     borderRadius: 16,
     padding: 18,
@@ -438,7 +442,7 @@ const styles = StyleSheet.create({
     marginBottom: 40,
   },
   addButtonText: {
-    color: '#6B7280',
+    color: colors.subtle,
     fontSize: 15,
   },
 });

@@ -23,6 +23,10 @@ const SECTIONS = [
     text: 'The camera is only used to scan barcodes. No photos are saved. When a product is not yet known, the barcode is sent to Open Food Facts to look up the product.',
   },
   {
+    title: 'Product data',
+    text: 'Part of the product list comes from Open Food Facts (openfoodfacts.org), available under the Open Database License (ODbL). It is filled in by volunteers, so check the label if in doubt.',
+  },
+  {
     title: 'Deleting your data',
     text: 'You can delete your account at any time via Profile > Delete account. This removes your account and your data from our database.',
   },

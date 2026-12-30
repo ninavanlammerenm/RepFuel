@@ -92,6 +92,8 @@ export const nl: Record<string, string> = {
   "Check these values": "Controleer deze waarden",
   "Per 100 g this cannot be right. Did you make a typo?": "Per 100 g kan dit niet kloppen. Zit er een typfout in?",
   "Added by you": "Door jou toegevoegd",
+  "Product data": "Productgegevens",
+  "Part of the product list comes from Open Food Facts (openfoodfacts.org), available under the Open Database License (ODbL). It is filled in by volunteers, so check the label if in doubt.": "Een deel van de productlijst komt van Open Food Facts (openfoodfacts.org), beschikbaar onder de Open Database License (ODbL). Vrijwilligers vullen die in, dus check bij twijfel het etiket.",
   "Start typing to search...": "Typ om te zoeken...",
   "+ Add manually": "+ Zelf invoeren",
   "No results found": "Niets gevonden",

@@ -129,19 +129,9 @@ export default function ProfileScreen() {
           ))}
         </View>
 
-        <Text style={styles.sectionTitle}>Settings</Text>
+        <Text style={styles.sectionTitle}>About</Text>
 
         <View style={styles.infoCard}>
-          <TouchableOpacity style={styles.infoRow}>
-            <Text style={styles.infoLabel}>🔔 Notifications</Text>
-            <Text style={styles.arrow}>→</Text>
-          </TouchableOpacity>
-          <View style={styles.divider} />
-          <TouchableOpacity style={styles.infoRow}>
-            <Text style={styles.infoLabel}>🌍 Language</Text>
-            <Text style={styles.infoValue}>English</Text>
-          </TouchableOpacity>
-          <View style={styles.divider} />
           <TouchableOpacity style={styles.infoRow} onPress={() => router.push('/privacy' as any)}>
             <Text style={styles.infoLabel}>🔒 Privacy</Text>
             <Text style={styles.arrow}>→</Text>

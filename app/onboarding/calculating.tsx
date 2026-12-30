@@ -31,7 +31,7 @@ export default function CalculatingScreen() {
     <View style={styles.container}>
 
       <Text style={styles.title}>Calculating your{'\n'}daily targets..</Text>
-      <Text style={styles.subtitle}>Based on your data we're{'\n'}creating your plan</Text>
+      <Text style={styles.subtitle}>Based on your data we&apos;re{'\n'}creating your plan</Text>
 
       <Animated.View style={[styles.spinner, { transform: [{ rotate: spin }] }]} />
 

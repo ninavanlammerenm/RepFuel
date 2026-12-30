@@ -24,7 +24,7 @@ export default function BodyFatScreen() {
           <Text style={styles.title}>Body fat{'\n'}percentage</Text>
           <Text style={styles.subtitle}>
             If you know your body fat %, we can calculate your targets more accurately.{'\n\n'}
-            Don't know it? No problem — just skip this step.
+            Don&apos;t know it? No problem — just skip this step.
           </Text>
 
           <Text style={styles.label}>Body fat % (optional)</Text>

@@ -105,7 +105,7 @@ export default function ResultsScreen() {
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>Your daily{'\n'}targets</Text>
-        <Text style={styles.subtitle}>Based on your data, here's what you should aim for every day:</Text>
+        <Text style={styles.subtitle}>Based on your data, here&apos;s what you should aim for every day:</Text>
 
         {data.bodyFat && parseFloat(data.bodyFat) > 0 && (
           <Text style={styles.methodNote}>✓ Calculated using Katch-McArdle (body fat %)</Text>

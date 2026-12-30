@@ -23,7 +23,7 @@ export default function GenderScreen() {
       </TouchableOpacity>
 
       <View style={styles.content}>
-        <Text style={styles.title}>What's your{'\n'}gender?</Text>
+        <Text style={styles.title}>What&apos;s your{'\n'}gender?</Text>
         <Text style={styles.subtitle}>We use this to calculate your calories and daily targets.</Text>
 
         {options.map((option) => (

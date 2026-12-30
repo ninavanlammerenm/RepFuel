@@ -44,7 +44,7 @@ export default function GoalScreen() {
       </TouchableOpacity>
 
       <View style={styles.content}>
-        <Text style={styles.title}>What's your{'\n'}goal?</Text>
+        <Text style={styles.title}>What&apos;s your{'\n'}goal?</Text>
         <Text style={styles.subtitle}>Choose your main focus so we can adjust your calorie targets.</Text>
 
         <ScrollView showsVerticalScrollIndicator={false}>

@@ -10,7 +10,7 @@ export default function WelcomeScreen() {
       <View style={styles.center}>
         <Text style={styles.title}>Welcome to{'\n'}RepFuel</Text>
         <Text style={styles.subtitle}>
-          Let's set up your profile so we{'\n'}can calculate your goals.
+          Let&apos;s set up your profile so we{'\n'}can calculate your goals.
         </Text>
       </View>
 
@@ -19,7 +19,7 @@ export default function WelcomeScreen() {
           style={styles.button}
           onPress={() => router.push('/onboarding/gender')}
         >
-          <Text style={styles.buttonText}>LET'S GET STARTED →</Text>
+          <Text style={styles.buttonText}>LET&apos;S GET STARTED →</Text>
         </TouchableOpacity>
 
         <Text style={styles.footer}>

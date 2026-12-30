@@ -84,7 +84,7 @@ export default function HomeScreen() {
           <MacroCard emoji="🥑" label="Fat" current={CURRENT_FAT} target={TARGET_FAT} color="#F59E0B" />
         </View>
 
-        <Text style={styles.sectionTitle}>Today's workout</Text>
+        <Text style={styles.sectionTitle}>Today&apos;s workout</Text>
 
         <TouchableOpacity style={styles.workoutCard}>
           <Text style={styles.workoutTitle}>No workout planned</Text>

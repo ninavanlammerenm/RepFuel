@@ -47,6 +47,15 @@ export default function BarcodeScannerScreen() {
     setScanned(true);
     setLoading(true);
 
+    // Alleen echte streepjescodes, geen andere tekst uit bijvoorbeeld een QR-code.
+    if (!/^\d{8,14}$/.test(data)) {
+      Alert.alert(t('Product not found'), t('Try another product or add it manually.'), [
+        { text: t('OK'), onPress: () => setScanned(false) },
+      ]);
+      setLoading(false);
+      return;
+    }
+
     try {
       // Check local cache first (fast path)
       const { data: cached } = await supabase

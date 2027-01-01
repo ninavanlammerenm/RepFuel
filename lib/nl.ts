@@ -102,6 +102,7 @@ export const nl: Record<string, string> = {
   "Log food for a day to see your average.": "Log een dag eten om je gemiddelde te zien.",
   "Goal: {count} kcal. Orange means over your goal.": "Doel: {count} kcal. Oranje betekent boven je doel.",
   "Delete this item?": "Dit verwijderen?",
+  "Use a password of at least 8 characters": "Gebruik een wachtwoord van minstens 8 tekens",
   "Start typing to search...": "Typ om te zoeken...",
   "+ Add manually": "+ Zelf invoeren",
   "No results found": "Niets gevonden",

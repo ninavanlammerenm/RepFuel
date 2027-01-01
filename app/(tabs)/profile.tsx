@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, Share } from 'react-native';
+import { exportMyData } from '../../lib/export-data';
 import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../lib/useProfile';
 import { useRecords } from '../../lib/useRecords';
@@ -16,6 +17,7 @@ export default function ProfileScreen() {
   useLanguage();
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const { profile, email } = useProfile();
   const records = useRecords();
   const birthYear = parseInt(profile?.birth_date?.split(' ')[2] ?? '');
@@ -25,6 +27,16 @@ export default function ProfileScreen() {
   async function logOut() {
     await supabase.auth.signOut({ scope: 'local' });
     router.replace('/');
+  }
+
+  async function exportData() {
+    setExporting(true);
+    try {
+      await Share.share({ message: await exportMyData() });
+    } catch {
+      Alert.alert(t('Something went wrong, try again.'));
+    }
+    setExporting(false);
   }
 
   async function deleteAccount() {
@@ -191,6 +203,20 @@ export default function ProfileScreen() {
             <View style={styles.labelRow}>
               <IconBadge name="lock-closed-outline" size={28} />
               <Text style={styles.infoLabel}>{t('Privacy')}</Text>
+            </View>
+            <Text style={styles.arrow}>→</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.infoRow} onPress={() => router.push('/terms' as any)}>
+            <View style={styles.labelRow}>
+              <IconBadge name="document-text-outline" size={28} />
+              <Text style={styles.infoLabel}>{t('Terms of use')}</Text>
+            </View>
+            <Text style={styles.arrow}>→</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.infoRow} onPress={exportData} disabled={exporting}>
+            <View style={styles.labelRow}>
+              <IconBadge name="download-outline" size={28} />
+              <Text style={styles.infoLabel}>{exporting ? t('Exporting...') : t('Export my data')}</Text>
             </View>
             <Text style={styles.arrow}>→</Text>
           </TouchableOpacity>

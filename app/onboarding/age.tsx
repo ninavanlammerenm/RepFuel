@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useOnboarding } from '../../lib/OnboardingContext';
+import { ageInYears, MIN_AGE } from '../../lib/age';
 import { t, useLanguage } from '../../lib/i18n';
 import { Colors, useStyles } from '../../lib/theme';
 
@@ -22,6 +23,10 @@ export default function AgeScreen() {
 
   function handleContinue() {
     if (!isComplete) return;
+    if (ageInYears(year, months.indexOf(month), day) < MIN_AGE) {
+      Alert.alert(t('You must be at least 16 to use RepFuel'));
+      return;
+    }
     setData({ birthDate: `${day} ${month} ${year}` });
     router.push('/onboarding/height-weight');
   }

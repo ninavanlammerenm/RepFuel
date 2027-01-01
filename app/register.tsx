@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Checkbox } from '../components/checkbox';
+import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View, ScrollView } from 'react-native';
 import { supabase } from '../lib/supabase';
 
 import { useOnboarding } from '../lib/OnboardingContext';
@@ -18,6 +19,8 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [healthConsent, setHealthConsent] = useState(false);
 
   async function handleRegister() {
     if (!name || !email || !password || !confirmPassword) {
@@ -34,9 +37,19 @@ export default function RegisterScreen() {
       return;
     }
 
+    if (!agreed || !healthConsent) {
+      Alert.alert(t('Tick both boxes to continue'));
+      return;
+    }
+
     setLoading(true);
 
-    const { error: signUpError } = await supabase.auth.signUp({ email, password });
+    // Bewaart wanneer en waarmee iemand akkoord ging.
+    const { error: signUpError } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { accepted_terms_at: new Date().toISOString(), terms_version: '2027-01-01', health_consent: true } },
+    });
 
     if (signUpError) {
       Alert.alert(t('Error'), signUpError.message);
@@ -56,7 +69,11 @@ export default function RegisterScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
         <Text style={styles.backText}>{t('← Back')}</Text>
       </TouchableOpacity>
@@ -97,6 +114,25 @@ export default function RegisterScreen() {
         onChangeText={setConfirmPassword}
       />
 
+      <Checkbox
+        checked={agreed}
+        onToggle={() => setAgreed(!agreed)}
+        label={t('I am 16 or older and agree to the terms of use and privacy policy')}
+      />
+      <Checkbox
+        checked={healthConsent}
+        onToggle={() => setHealthConsent(!healthConsent)}
+        label={t('I give permission to process my weight, body fat and nutrition data')}
+      />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginBottom: 16 }}>
+        <TouchableOpacity onPress={() => router.push('/terms' as any)}>
+          <Text style={styles.loginLink}>{t('Read the terms')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => router.push('/privacy' as any)}>
+          <Text style={styles.loginLink}>{t('Read the privacy policy')}</Text>
+        </TouchableOpacity>
+      </View>
+
       <TouchableOpacity
         style={styles.button}
         onPress={handleRegister}
@@ -111,15 +147,17 @@ export default function RegisterScreen() {
         <Text style={styles.loginText}>{t('Already have an account?')}{' '}<Text style={styles.loginLink}>{t('Log in')}</Text>
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const makeStyles = (colors: Colors) =>
   StyleSheet.create({
+  scroll: { flex: 1, backgroundColor: colors.background },
   container: {
-    flex: 1,
-    backgroundColor: colors.background,
+    flexGrow: 1,
+    paddingTop: 110,
+    paddingBottom: 40,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
